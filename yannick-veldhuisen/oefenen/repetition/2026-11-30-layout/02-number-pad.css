@@ -1,0 +1,13 @@
+/* 02 · Fill the three ⬜ lines: turn .pad into a grid, give it 3 equal columns, put 0.5rem between the keys. */
+
+.pad {
+  max-width: 15rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.key {
+  padding: 1rem;
+  font-size: 1.5rem;
+}

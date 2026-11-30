@@ -1,0 +1,14 @@
+/* 03 · From blank, below this comment.
+   The planner shows the seven days next to each other in ONE row of 7 equally wide columns,
+   with 0.25rem of space between the days.
+   Give each day a visible background colour so you can see the columns.
+   Done when: Mon to Sun in one row, same width, space only between them. */
+.week {
+   display: grid;
+   grid-template-columns: repeat(7, 1fr);
+   gap: 0.25rem;
+}
+
+.day{
+   background-color: orange;
+}

@@ -1,0 +1,16 @@
+/* 01 · Fill the ⬜ with the one line that makes 4 columns of equal width. */
+
+/* why: the grid goes on the PARENT; the children (.frame) are placed by it automatically */
+.wall {
+  display: grid;
+  /* why: four columns, each one equal share (fr = fraction) of the free width */
+  grid-template-columns: repeat(4, 1fr);
+  /* why: gap only adds space BETWEEN items, never around the outside edge like margin would */
+  gap: 1rem;
+}
+
+.frame {
+  padding: 3rem 1rem;
+  background-color: lightsteelblue;
+  text-align: center;
+}
