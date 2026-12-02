@@ -210,8 +210,8 @@ VERBETERPUNT: Definitieve kleur- en animatieafwerking kan later plaatsvinden.
 - Meerdere producten: 3 cappuccino's en 1 espresso, totaal € 13,00.
 - Na verwijderen espresso: totaal € 10,50.
 - Screenshots vastgelegd:
-  - Test_Aantal_Wijzigen_Voor.png
-  - Test_Aantal_Wijzigen_Na.png
+  - [Test_Aantal_Wijzigen_Voor.png](docs/testing/functionele-tests/Test_Aantal_Wijzigen_Voor.png)
+  - [Test_Aantal_Wijzigen_Na.png](docs/testing/functionele-tests/Test_Aantal_Wijzigen_Na.png)
 
 STATUS: Uitgevoerde tests geslaagd en screenshots vastgelegd.
 
@@ -225,3 +225,790 @@ STATUS: Uitgevoerde tests geslaagd en screenshots vastgelegd.
 
 STATUS: Functionele verbeteringen en uitgevoerde controles geslaagd.
 VOLGENDE FASE: Responsive eindcontrole en GitHub-update.
+
+---
+
+## 12. Functionele en responsive eindcontrole
+
+### 12.1 Homepage
+
+#### 12.1.1 Doel van de eindcontrole
+
+Het controleren van de functionaliteit, vormgeving,
+responsive weergave en toegankelijkheid van de homepage
+van CozyBrew Upgrade 1.0.
+
+De controles zijn lokaal uitgevoerd met Live Server,
+Chrome DevTools en handmatige gebruikersinteracties.
+
+#### 12.1.2 Visuele desktopcontrole (12.1A)
+
+De volgende onderdelen zijn gecontroleerd:
+
+- Openingstijden.
+- Positionering van het CozyBrew-logo.
+- Dark-Mode en Makkelijker lezen.
+- Wisselende bannerafbeeldingen.
+- Uitlijning van de zes navigatieknoppen.
+- Typewriter-effect.
+- Welkomsttekst.
+- Fotocarrousel.
+- Contactgegevens en footer.
+
+RESULTAAT: Geslaagd.
+
+**Testbewijs:**
+
+- [Header en banner](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1A-homepage-desktop-header.png)
+- [Navigatie en welkomstgedeelte](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1A-homepage-desktop-content.png)
+- [Fotocarrousel en footer](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1A-homepage-desktop-footer.png)
+
+#### 12.1.3 Animaties (12.1B)
+
+Handmatig gecontroleerd:
+
+- Bannerafbeeldingen wisselen automatisch.
+- Overgangen tussen afbeeldingen verlopen vloeiend.
+- Het typewriter-effect schrijft en verwijdert teksten.
+- De fotocarrousel beweegt automatisch van rechts
+  naar links.
+
+RESULTAAT: Geslaagd.
+
+De bewegingen zijn handmatig beoordeeld, omdat
+statische screenshots geen volledige animatie
+kunnen aantonen.
+
+#### 12.1.4 Navigatie (12.1C)
+
+Alle zes navigatieknoppen zijn getest:
+
+- Home.
+- Menu.
+- Contact us.
+- Reservering.
+- Werken bij.
+- Bestelling plaatsen.
+
+Alle knoppen openen de bijbehorende pagina.
+Terugkeren naar de homepage werkt correct.
+
+RESULTAAT: Geslaagd.
+
+#### 12.1.5 Dark-Mode (12.1D)
+
+Gecontroleerd op alle zes pagina's.
+
+- Dark-Mode kan worden geactiveerd en gedeactiveerd.
+- Achtergrondkleuren worden aangepast.
+- Navigatieknoppen blijven leesbaar.
+- Afbeeldingen blijven zichtbaar.
+- Welkomsttekst en footer blijven leesbaar.
+
+RESULTAAT: Functioneel geslaagd.
+
+VERBETERPUNT VP-01:
+
+De bruine letters van het CozyBrew-logo hebben
+weinig contrast met de donkere achtergrond.
+Dit wordt tijdens de visuele verbeterfase onderzocht.
+
+**Testbewijs:**
+
+- [Dark-Mode bovenkant](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1D-homepage-dark-mode.png)
+- [Dark-Mode onderkant](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1D-homepage-dark-mode-footer.png)
+
+#### 12.1.6 Makkelijker lezen (12.1E)
+
+Gecontroleerd op alle zes pagina's.
+
+- Tekstgrootte wordt aangepast.
+- Letterafstand wordt vergroot.
+- Navigatieknoppen passen zich aan de tekst aan.
+- Teksten blijven binnen de zichtbare elementen.
+
+RESULTAAT: Functioneel geslaagd.
+
+**Testbewijs:**
+
+- [Makkelijker lezen](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1E-homepage-makkelijker-lezen.png)
+
+#### 12.1.7 Toetsenbordbediening (12.1F)
+
+De toetsenbordbediening is handmatig gecontroleerd
+op alle pagina's en invoervelden.
+
+- Navigeren met Tab.
+- Terugnavigeren met Shift + Tab.
+- Activeren van navigatieknoppen met Enter.
+- Zichtbare focusindicatie.
+- Logische focusvolgorde.
+
+RESULTAAT: Geslaagd.
+
+**Testbewijs:**
+
+- [Zichtbare toetsenbordfocus](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1F-homepage-tabfocus.png)
+
+#### 12.1.8 Responsive weergave (12.1G)
+
+De homepage is gecontroleerd met de
+Responsive Device Toolbar van Chrome DevTools.
+
+| Schermformaat | Apparaat | Resultaat |
+|---|---|---|
+| 1440 x 900 px | Desktop | Geslaagd |
+| 1024 x 768 px | Kleine laptop | Geslaagd |
+| 768 x 1024 px | Tablet | Geslaagd |
+| 375 x 812 px | Smartphone | Geslaagd |
+| 320 x 568 px | Kleine smartphone | Geslaagd |
+
+**Bevindingen:**
+
+- De header past zich aan de schermbreedte aan.
+- Het logo blijft gecentreerd.
+- De navigatie verandert van zes naar twee
+  en vervolgens naar één kolom.
+- Op 320 px worden de toegankelijkheidsknoppen
+  onder elkaar geplaatst.
+- De bannerafbeeldingen passen zich aan.
+- De welkomsttekst blijft leesbaar.
+- De fotocarrousel blijft zichtbaar.
+- De footer blijft binnen de mobiele schermweergave.
+
+RESULTAAT: Geslaagd voor de homepage.
+
+**Testbewijs:**
+
+- [Desktop 1440 px](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1G-homepage-1440px.png)
+- [Laptop 1024 px](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1G-homepage-1024px.png)
+- [Tablet 768 px](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1G-homepage-768px.png)
+- [Smartphone 375 px](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1G-homepage-375px.png)
+- [Smartphone 320 px](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1G-homepage-320px.png)
+- [Mobiele footer 320 px](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1G-homepage-320px-footer.png)
+
+#### 12.1.9 Consolecontrole en debugging (12.1H)
+
+Tijdens de consolecontrole zijn twee externe
+foutmeldingen aangetroffen.
+
+**Foutmelding 1:**
+
+- Melding: Permissions policy violation:
+  unload is not allowed in this document.
+- Bestand: NSSS_CS.js.
+- Herkomst: Norton Safe Search.
+
+**Foutmelding 2:**
+
+- Melding: CS WAX not initialized.
+- Bestand: ContentIsolatedWorld.js.
+- Herkomst: Norton AntiTrack.
+
+**Uitgevoerd debuggingonderzoek:**
+
+1. Foutmeldingen in de Console onderzocht.
+2. Call Stack van de eerste melding bekeken.
+3. Bijbehorende JavaScript-bestanden geopend
+   in het tabblad Sources.
+4. De herkomst gecontroleerd via Content scripts.
+5. Vastgesteld dat beide bestanden afkomstig
+   zijn van externe browserextensies.
+
+De precieze interne oorzaak van de tweede
+foutmelding is niet vastgesteld.
+
+In de eigen CozyBrew-code zijn tijdens deze
+consolecontrole geen foutmeldingen waargenomen.
+
+Er zijn geen wijzigingen aangebracht aan de
+websitecode of de beveiligingssoftware.
+
+RESULTAAT: Geslaagd voor de eigen applicatie.
+
+**Testbewijs:**
+
+- [Consoleoverzicht](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1H-homepage-console.png)
+- [Onderzoek Norton Safe Search](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1H-homepage-console-norton-safe-search.png)
+- [Onderzoek Norton AntiTrack](docs/testing/upgrade-1.0-eindcontrole/12.1-homepage/12.1H-homepage-console-norton-antitrack.png)
+
+#### 12.1.10 Samenvatting testresultaten
+
+| Test | Onderdeel | Resultaat |
+|---|---|---|
+| 12.1A | Visuele desktopcontrole | Geslaagd |
+| 12.1B | Animaties | Geslaagd |
+| 12.1C | Navigatie | Geslaagd |
+| 12.1D | Dark-Mode | Geslaagd met verbeterpunt |
+| 12.1E | Makkelijker lezen | Geslaagd |
+| 12.1F | Toetsenbordbediening | Geslaagd |
+| 12.1G | Responsive weergave | Geslaagd |
+| 12.1H | Consolecontrole | Geslaagd voor eigen applicatie |
+
+#### 12.1.11 Openstaande verbeterpunten
+
+| Code | Onderdeel | Bevinding | Status |
+|---|---|---|---|
+| VP-01 | Dark-Mode | Laag contrast van het logo | Open |
+| VP-02 | Menukaart | Productkaarten te smal op mobiele schermen | Open |
+
+Tijdens de aanvullende mobiele controle is
+vastgesteld dat de productkaarten op de menukaart
+bij 320 px te smal worden, waardoor teksten
+en prijzen worden afgesneden.
+
+Dit probleem wordt behandeld in hoofdstuk 12.2.
+
+**Foutbewijs VP-02:**
+
+- [Menukaart 320 px vóór verbetering](docs/testing/upgrade-1.0-eindcontrole/12.2-menukaart/12.2G-menukaart-320px-voor.png)
+
+#### 12.1.12 Conclusie
+
+De functionele en responsive eindcontrole van
+de homepage is uitgevoerd.
+
+Alle acht testonderdelen zijn beoordeeld.
+Er zijn zestien screenshots vastgelegd.
+
+De eigen applicatie vertoonde tijdens de
+consolecontrole geen foutmeldingen.
+
+Het logocontrast in Dark-Mode blijft een
+openstaand visueel verbeterpunt.
+
+Een responsive probleem op de menukaart is
+vastgesteld en afzonderlijk gedocumenteerd.
+
+De websitecode is tijdens deze testfase
+niet gewijzigd.
+
+STATUS: Homepage getest en gedocumenteerd.
+
+VOLGENDE FASE: 12.2 Menukaart.
+
+---
+
+### 12.2 Menukaart
+
+#### 12.2.1 Vastgestelde responsive fout (VP-02)
+
+Tijdens de responsive eindcontrole is vastgesteld
+dat de productkaarten op kleine schermen te smal
+werden weergegeven.
+
+Op een schermbreedte van 320 px bleven vier
+productkaarten naast elkaar staan.
+
+Hierdoor waren productnamen, omschrijvingen,
+afbeeldingen en prijzen onvoldoende zichtbaar.
+
+**Foutbewijs:**
+
+- [Menukaart 320 px vóór verbetering](docs/testing/upgrade-1.0-eindcontrole/12.2-menukaart/12.2G-menukaart-320px-voor.png)
+
+#### 12.2.2 Oorzaak
+
+De CSS-selector `.producten-grid` gebruikte
+een vaste indeling van vier kolommen.
+
+De bestaande responsive CSS paste deze
+kolomindeling onvoldoende aan op kleinere
+schermformaten.
+
+#### 12.2.3 Uitgevoerde verbetering
+
+Bestand: `code/css/style.css`.
+
+Aan het einde van de stylesheet zijn media
+queries toegevoegd voor `.producten-grid`.
+
+De productkaarten worden nu als volgt weergegeven:
+
+- Boven 1024 px: vier kolommen.
+- Vanaf 769 tot en met 1024 px: drie kolommen.
+- Vanaf 481 tot en met 768 px: twee kolommen.
+- Tot en met 480 px: één kolom.
+
+Daarnaast is de padding van `.menu-categorie`
+op kleine schermen aangepast naar 15 px.
+
+De bestaande desktopindeling is behouden.
+
+#### 12.2.4 Responsive hertest (12.2G)
+
+| Schermformaat | Verwachte kolommen | Werkelijke kolommen | Resultaat |
+|---|---|---|---|
+| 1440 x 900 px | 4 | 4 | Geslaagd |
+| 1024 x 768 px | 3 | 3 | Geslaagd |
+| 768 x 1024 px | 2 | 2 | Geslaagd |
+| 375 x 812 px | 1 | 1 | Geslaagd |
+| 320 x 568 px | 1 | 1 | Geslaagd |
+
+De kolomindeling is op alle vijf schermformaten
+visueel gecontroleerd.
+
+**Testbewijs:**
+
+- [Desktop 1440 px](docs/testing/upgrade-1.0-eindcontrole/12.2-menukaart/12.2G-menukaart-1440px-na.png)
+- [Laptop 1024 px](docs/testing/upgrade-1.0-eindcontrole/12.2-menukaart/12.2G-menukaart-1024px-na.png)
+- [Tablet 768 px](docs/testing/upgrade-1.0-eindcontrole/12.2-menukaart/12.2G-menukaart-768px-na.png)
+- [Smartphone 375 px](docs/testing/upgrade-1.0-eindcontrole/12.2-menukaart/12.2G-menukaart-375px-na.png)
+- [Smartphone 320 px](docs/testing/upgrade-1.0-eindcontrole/12.2-menukaart/12.2G-menukaart-320px-na.png)
+
+#### 12.2.5 Hertest oorspronkelijke fout
+
+De categorie Frisdrank & andere dranken is
+opnieuw gecontroleerd op 320 x 568 px.
+
+| Controlepunt | Vóór verbetering | Na verbetering |
+|---|---|---|
+| Kolomindeling | Vier kolommen | Eén kolom |
+| Productafbeelding | Te smal | Goed zichtbaar |
+| Productnaam | Afgesneden | Volledig leesbaar |
+| Omschrijving | Afgesneden | Volledig leesbaar |
+| Prijs | Onvoldoende zichtbaar | Volledig zichtbaar |
+| Winkelwagenknop | Onvoldoende ruimte | Volledig zichtbaar |
+
+RESULTAAT: Geslaagd.
+
+**Vergelijkend testbewijs:**
+
+- [Vóór verbetering](docs/testing/upgrade-1.0-eindcontrole/12.2-menukaart/12.2G-menukaart-320px-voor.png)
+- [Na verbetering](docs/testing/upgrade-1.0-eindcontrole/12.2-menukaart/12.2G-menukaart-320px-frisdrank-na.png)
+
+VP-02: Responsive weergavefout opgelost.
+
+De functionele werking van de winkelwagenknoppen
+wordt afzonderlijk getest.
+
+#### 12.2.6 Toekomstige CSS-refactoring (VP-03)
+
+Tijdens het onderzoeken van de stylesheet is
+besloten om op een later moment een afzonderlijke
+CSS-refactoring uit te voeren.
+
+Doel: de stylesheet overzichtelijker,
+onderhoudbaarder en eenvoudiger maken.
+
+Geplande werkzaamheden:
+
+- Dubbele CSS-regels opsporen en samenvoegen.
+- Overbodige CSS-regels identificeren en verwijderen.
+- Media queries logisch organiseren.
+- Terugkerende kleuren en waarden centraliseren
+  met CSS-variabelen.
+- CSS structureren per pagina en component.
+- Bestaande functionaliteit en vormgeving behouden.
+- Na iedere wijziging regressietests uitvoeren.
+- Alle vijf schermformaten opnieuw controleren.
+
+Deze werkzaamheden worden uitgevoerd tijdens
+een afzonderlijke verbeterfase.
+
+#### 12.2.7 Overzicht verbeterpunten
+
+| Code | Verbeterpunt | Status |
+|---|---|---|
+| VP-01 | Logocontrast in Dark-Mode | Open |
+| VP-02 | Responsive productkaarten | Opgelost |
+| VP-03 | CSS-refactoring en vereenvoudiging | Gepland |
+
+STATUS: Responsive verbetering menukaart
+uitgevoerd en gedocumenteerd.
+
+Zeven screenshots vastgelegd.
+
+VOLGENDE STAP: Functionele controle menukaart
+en winkelwagenintegratie.
+
+### 12.3 Bestelpagina — Centrale productgegevens
+
+#### 12.3.1 Doel
+
+Het doel van deze verbetering is om de bestelpagina
+gebruik te laten maken van één centrale gegevensbron
+voor alle producten, categorieën en prijzen.
+
+Hierdoor hoeven productgegevens niet langer op
+meerdere plaatsen handmatig te worden onderhouden.
+
+#### 12.3.2 Beginsituatie
+
+De bestelpagina bevatte oorspronkelijk:
+
+- 19 handmatig vastgelegde producten in bestelling.html.
+- Drie handmatig aangemaakte productcategorieën.
+- Een afzonderlijk prijsobject in bestellen.js.
+- Dubbele opslag van productgegevens.
+- Een beperkt productaanbod ten opzichte van de menukaart.
+
+Deze situatie vergrootte de kans op verschillen tussen
+productnamen, prijzen en het beschikbare assortiment.
+
+#### 12.3.3 Uitgevoerde verbeteringen
+
+- Productgegevens ophalen vanuit json/menu-groep.json.
+- Het assortiment uitbreiden van 19 naar 40 producten.
+- Vijf productcategorieën dynamisch aanmaken.
+- Unieke categorieën verzamelen met map(), new Set()
+  en de spread-operator.
+- Producten per categorie selecteren met filter().
+- Productopties aanmaken met geneste for...of-loops.
+- HTML-elementen veilig aanmaken met createElement()
+  en textContent.
+- Productgegevens en prijzen ophalen met find().
+- Controleren of het gekozen product bestaat.
+- Foutmeldingen weergeven wanneer de JSON niet geladen
+  kan worden.
+- De toegankelijkheid van de productkeuzelijst behouden.
+- De 19 oude productopties uit de HTML verwijderen.
+- Het oude prijsobject uit JavaScript verwijderen.
+
+De bestelpagina maakt hierdoor gebruik van één centrale
+gegevensbron (Single Source of Truth).
+
+#### 12.3.4 Overzicht productcategorieën
+
+| Categorie | Aantal producten |
+|---|---:|
+| Koffie | 8 |
+| Thee | 8 |
+| Dranken | 7 |
+| Gebak | 12 |
+| Andere dranken | 5 |
+| **Totaal** | **40** |
+
+#### 12.3.5 Functionele tests en regressietests
+
+Na de implementatie van de centrale productgegevens
+is gecontroleerd of de bestaande functionaliteiten
+van de bestelpagina correct blijven werken.
+
+##### Test A — Productgegevens ophalen
+
+- De centrale JSON wordt succesvol geladen.
+- Alle 40 producten zijn beschikbaar.
+- De producten worden verdeeld over vijf categorieën.
+
+Resultaat: Geslaagd.
+
+[Screenshot test A](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3A-bestelling-json-40-producten.png)
+
+##### Test B — Bestaand product bestellen
+
+- Drie cappuccino's toegevoegd.
+- Stukprijs: €3,50.
+- Verwacht totaal: €10,50.
+- Werkelijk totaal: €10,50.
+
+Resultaat: Geslaagd.
+
+[Screenshot test B](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3B-bestelling-bestaand-product.png)
+
+##### Test C — Nieuw JSON-product bestellen
+
+- Twee Verse Jus d'Orange toegevoegd.
+- Stukprijs: €3,00.
+- Subtotaal: €6,00.
+- Totaal inclusief de drie cappuccino's: €16,50.
+
+Resultaat: Geslaagd.
+
+[Screenshot test C](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3C-bestelling-nieuw-json-product.png)
+
+##### Test D1 — Hetzelfde product opnieuw toevoegen
+
+- Eén extra cappuccino toegevoegd via de productkeuzelijst.
+- Het product verschijnt als afzonderlijke bestelregel.
+- Het totaalbedrag wordt aangepast naar €20,00.
+
+Resultaat: Geslaagd.
+
+[Screenshot test D1](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3D1-bestelling-product-opnieuw-toevoegen.png)
+
+##### Test D2 — Aantal wijzigen in het winkelmandje
+
+- De afzonderlijke extra cappuccino-regel verwijderd.
+- Het oorspronkelijke aantal cappuccino's gewijzigd
+  van drie naar vier.
+- Subtotaal cappuccino's: €14,00.
+- Subtotaal Verse Jus d'Orange: €6,00.
+- Totaal bestelling: €20,00.
+
+Resultaat: Geslaagd.
+
+[Screenshot test D2](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3D2-bestelling-aantal-wijzigen.png)
+
+##### Test E — Product verwijderen
+
+- De twee Verse Jus d'Orange verwijderd.
+- De vier cappuccino's blijven behouden.
+- Het totaalbedrag wordt aangepast naar €14,00.
+
+Resultaat: Geslaagd.
+
+[Screenshot test E](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3E-bestelling-product-verwijderen.png)
+
+##### Test F — Winkelmandje volledig leegmaken
+
+- De laatste bestelregel verwijderd.
+- Het winkelmandje bevat geen bestelregels meer.
+- Het totaalbedrag wordt teruggezet naar €0,00.
+
+Resultaat: Geslaagd.
+
+[Screenshot test F](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3F-bestelling-winkelmandje-leeg.png)
+
+#### 12.3.6 Hertests na het opruimen
+
+Na het verwijderen van de 19 handmatig vastgelegde
+producten uit bestelling.html en het oude prijsobject
+uit bestellen.js zijn aanvullende hertests uitgevoerd.
+
+Het doel hiervan is om te controleren of de bestelpagina
+volledig zelfstandig werkt vanuit de centrale JSON-bron.
+
+##### Test G1 — Productkeuzelijst na het opruimen
+
+- De bestelpagina opnieuw geladen.
+- De vijf productcategorieën zijn beschikbaar.
+- Alle 40 producten zijn aanwezig.
+- Productnamen en prijzen worden correct weergegeven.
+- De keuzelijst werkt zonder handmatig vastgelegde
+  productopties in de HTML.
+
+Resultaat: Geslaagd.
+
+[Screenshot test G1](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3G1-bestelling-keuzelijst-na-opruimen.png)
+
+Opmerking: vanwege de lengte van de productkeuzelijst
+kunnen niet alle 40 producten tegelijkertijd op één
+screenshot worden weergegeven. De volledige lijst
+is handmatig gecontroleerd.
+
+##### Test G2 — Prijsberekening na het opruimen
+
+Twee producten geselecteerd die niet in de oorspronkelijke
+handmatig vastgelegde prijslijst aanwezig waren.
+
+| Product | Aantal | Stukprijs | Subtotaal |
+|---|---:|---:|---:|
+| Cinnamon roll | 2 | €3,75 | €7,50 |
+| Matcha Latte | 3 | €3,50 | €10,50 |
+| **Totaal** | **5** | | **€18,00** |
+
+- Verwacht totaalbedrag: €18,00.
+- Werkelijk totaalbedrag: €18,00.
+- De prijsberekening werkt zonder het oude prijsobject.
+
+Resultaat: Geslaagd.
+
+[Screenshot test G2](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3G2-bestelling-prijsberekening-na-opruimen.png)
+
+Beide hertests bevestigen dat de productkeuzelijst
+en de prijsberekening functioneren vanuit één centrale
+gegevensbron (Single Source of Truth).
+
+#### 12.3.7 Negatieve test en foutafhandeling
+
+Om de betrouwbaarheid van de centrale JSON-koppeling
+te controleren, is bewust een fout veroorzaakt.
+
+Het oorspronkelijke bestandspad in de fetch-aanroep
+is tijdelijk gewijzigd van json/menu-groep.json
+naar json/menu-test.json.
+
+Het oorspronkelijke JSON-bestand is hierbij niet
+gewijzigd of verwijderd.
+
+##### Test H1 — Zichtbare foutmelding
+
+Verwacht resultaat:
+
+- De productgegevens worden niet geladen.
+- De standaardoptie blijft beschikbaar.
+- Het formulier blijft zichtbaar.
+- De gebruiker ontvangt een begrijpelijke foutmelding.
+
+Werkelijk resultaat:
+
+De productkeuzelijst bevat uitsluitend de standaardoptie.
+Onder de keuzelijst verschijnt de volgende foutmelding:
+
+"De producten konden niet worden geladen."
+
+De foutmelding wordt veilig weergegeven met textContent.
+Het foutmeldingselement beschikt over role="alert"
+en is via aria-describedby gekoppeld aan de keuzelijst.
+
+Resultaat: Geslaagd.
+
+[Screenshot test H1](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3H1-bestelling-json-foutmelding.png)
+
+##### Test H2 — Consolecontrole bij JSON-fout
+
+De ontwikkelaarstools zijn geopend om te controleren
+of de technische fout correct wordt afgehandeld.
+
+De volgende verwachte foutmeldingen zijn vastgesteld:
+
+- HTTP 404 (Not Found).
+- Error: Productgegevens konden niet worden geladen.
+
+De HTTP 404-fout wordt veroorzaakt door het tijdelijk
+gebruikte, niet-bestaande JSON-bestand.
+
+De eigen JavaScript-foutmelding bevestigt dat de
+foutafhandeling via try...catch wordt uitgevoerd.
+
+Daarnaast zijn enkele meldingen zichtbaar die
+vermoedelijk afkomstig zijn van browserextensies.
+Deze zijn niet opnieuw afzonderlijk onderzocht.
+
+Resultaat: Geslaagd.
+
+[Screenshot test H2](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3H2-bestelling-json-console-fout.png)
+
+De negatieve test bevestigt dat een ontbrekend
+JSON-bestand wordt opgevangen en dat de gebruiker
+een begrijpelijke foutmelding ontvangt.
+
+Na afloop van de negatieve test is het oorspronkelijke
+bestandspad onmiddellijk hersteld.
+
+#### 12.3.8 Hersteltest en consolecontrole
+
+Na het uitvoeren van de negatieve test is het
+oorspronkelijke bestandspad in de fetch-aanroep
+hersteld naar json/menu-groep.json.
+
+Vervolgens is de bestelpagina opnieuw geladen
+om te controleren of de applicatie correct herstelt.
+
+##### Test H3 — Herstel van de productgegevens
+
+Verwacht resultaat:
+
+- De centrale JSON wordt opnieuw geladen.
+- Alle 40 producten zijn weer beschikbaar.
+- De vijf productcategorieën worden opnieuw weergegeven.
+- Productnamen en prijzen zijn zichtbaar.
+- De eerdere JSON-foutmelding is verdwenen.
+
+Werkelijk resultaat:
+
+De productkeuzelijst wordt opnieuw dynamisch gevuld
+met de productgegevens uit de centrale JSON-bron.
+
+Resultaat: Geslaagd.
+
+[Screenshot test H3](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3H3-bestelling-json-herstel.png)
+
+##### Test H4 — Consolecontrole na herstel
+
+Na het herstellen van het oorspronkelijke bestandspad
+is de console opnieuw gecontroleerd.
+
+De volgende foutmeldingen zijn niet meer zichtbaar:
+
+- HTTP 404 (Not Found) voor het tijdelijke JSON-bestand.
+- Error: Productgegevens konden niet worden geladen.
+
+De twee eerder onderzochte meldingen van
+Norton-browserextensies zijn nog wel zichtbaar:
+
+- NSSS_CS.js:33 - Permissions policy violation.
+- ContentIsolatedWorld.js:2 - CS WAX not initialized.
+
+Deze meldingen zijn eerder onderzocht en beschreven
+bij de consolecontrole van de homepage in hoofdstuk 12.1.
+
+In de getoonde console zijn geen nieuwe fouten
+van de eigen JavaScript-code vastgesteld.
+
+Resultaat: Geslaagd.
+
+[Screenshot test H4](docs/testing/upgrade-1.0-eindcontrole/12.3-bestelling/12.3H4-bestelling-json-console-herstel.png)
+
+De hersteltest bevestigt dat de productgegevens
+opnieuw beschikbaar zijn nadat de oorzaak van
+de laadfout is weggenomen en de pagina opnieuw
+is geladen.
+
+#### 12.3.9 Samenvatting testresultaten
+
+| Test | Onderdeel | Resultaat |
+|---|---|---|
+| A | 40 producten ophalen uit JSON | Geslaagd |
+| B | Bestaand product bestellen | Geslaagd |
+| C | Nieuw JSON-product bestellen | Geslaagd |
+| D1 | Hetzelfde product opnieuw toevoegen | Geslaagd |
+| D2 | Aantal wijzigen in het winkelmandje | Geslaagd |
+| E | Product verwijderen | Geslaagd |
+| F | Winkelmandje volledig leegmaken | Geslaagd |
+| G1 | Productkeuzelijst na het opruimen | Geslaagd |
+| G2 | Prijsberekening na het opruimen | Geslaagd |
+| H1 | Zichtbare JSON-foutmelding | Geslaagd |
+| H2 | Consolecontrole bij JSON-fout | Geslaagd |
+| H3 | Herstel van de productgegevens | Geslaagd |
+| H4 | Consolecontrole na herstel | Geslaagd |
+
+Totaal uitgevoerde testcontroles: 13.
+
+- Geslaagd: 13.
+- Mislukt: 0.
+- Vastgelegde screenshots: 13.
+
+Alle screenshotverwijzingen zijn gecontroleerd
+en functioneren correct in Markdown Preview.
+
+#### 12.3.10 Conclusie en resterende werkzaamheden
+
+De centrale productgegevens zijn succesvol
+geïmplementeerd op de bestelpagina.
+
+De bestelpagina maakt gebruik van dezelfde centrale
+JSON-bron als de menukaart. Hierdoor worden
+productnamen, categorieën en prijzen vanuit één
+gegevensbron onderhouden.
+
+Het productaanbod is uitgebreid van 19 naar 40
+producten, verdeeld over vijf categorieën.
+
+De dubbele productgegevens in HTML en JavaScript
+zijn verwijderd.
+
+De uitgevoerde functionele tests, regressietests,
+negatieve tests en hersteltests bevestigen dat de
+geteste functionaliteiten correct werken.
+
+De foutafhandeling zorgt ervoor dat de gebruiker
+een begrijpelijke melding ontvangt wanneer de
+productgegevens niet geladen kunnen worden.
+
+De verbetering draagt bij aan:
+
+- Onderhoudbaarheid.
+- Schaalbaarheid.
+- Consistentie van productgegevens.
+- Betrouwbaarheid.
+- Veilige verwerking van gegevens in de DOM.
+- Toegankelijkheid van foutmeldingen.
+
+Resterende werkzaamheden:
+
+- Functionele koppeling tussen menukaart en bestelling.
+- Overdracht van geselecteerde producten.
+- Controle op dubbele producten bij de overdracht.
+- Aanvullende integratie- en regressietests.
+- Verdere functionele eindcontrole van de bestelpagina.
+
+STATUS: Centrale productgegevens geïmplementeerd,
+getest en gedocumenteerd.
+
+Dertien testcontroles geslaagd en dertien
+screenshots vastgelegd.
+
+VOLGENDE STAP: Integratie tussen menukaart
+en bestelling.

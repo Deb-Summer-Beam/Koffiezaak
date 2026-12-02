@@ -1585,3 +1585,26 @@ body.donker #contact-form textarea {
 #contact-form .knop:hover {
     background-color: #6D3B1F;
 }
+/* VP-02 - Responsive productkaarten menukaart */
+
+@media (max-width: 1024px) {
+    .producten-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .producten-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .producten-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-categorie {
+        padding: 15px;
+    }
+}
