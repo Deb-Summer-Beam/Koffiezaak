@@ -161,31 +161,88 @@ Gebruikersroute:
 
 Verwacht resultaat: De bezoeker kan het reserveringsformulier invullen en verzenden. De website geeft duidelijk aan of het formulier correct is verwerkt.
 
-## 3.4 Gebruikersroute: Producten bestellen 
+## 3.4 Gebruikersroute: Producten bestellen
 
-Doel: De bezoeker wil via de website van Cozy Brew producten selecteren en een bestelling samenstellen.
+Doel: De bezoeker wil via de website van Cozy Brew
+producten selecteren en een bestelling samenstellen.
 
-Gebruikersroute:
+De bezoeker kan op twee manieren producten toevoegen
+aan het winkelmandje: via de menukaart of rechtstreeks
+via de bestelpagina.
 
-1.  De bezoeker opent de website van Cozy Brew.
+### 3.4.1 Route 1 – Producten toevoegen via de menukaart
 
-2.  De bezoeker gaat naar de bestelpagina.
+1. De bezoeker opent de website van Cozy Brew.
+2. De bezoeker gaat naar de menukaart.
+3. De bezoeker kiest een product.
+4. De bezoeker klikt op "In winkelwagen".
+5. De website toont een bevestigingsmelding.
+6. De bezoeker kan verder winkelen en meerdere
+   producten toevoegen.
+7. Wanneer hetzelfde product opnieuw wordt toegevoegd,
+   wordt het aantal met één verhoogd.
+8. De bezoeker navigeert naar de bestelpagina.
+9. De gekozen producten verschijnen automatisch
+   in het winkelmandje.
+10. De website toont de producten, aantallen en
+    het totaalbedrag.
 
-3.  De bezoeker selecteert een product en vult het gewenste aantal in.
+### 3.4.2 Route 2 – Producten toevoegen via de bestelpagina
 
-4.  De bezoeker voegt het product toe aan het winkelmandje.
+1. De bezoeker opent de website van Cozy Brew.
+2. De bezoeker gaat naar de bestelpagina.
+3. De bezoeker selecteert een product en vult
+   het gewenste aantal in.
+4. De bezoeker klikt op "Toevoegen aan bestelling".
+5. De website voegt het product toe aan het winkelmandje.
+6. De website toont de geselecteerde producten
+   en berekent het totaalbedrag.
 
-5.  De website toont de geselecteerde producten en berekent het totaalbedrag.
+### 3.4.3 Gemeenschappelijk bestelproces
 
-6.  De bezoeker kan de bestelling aanpassen door de aantallen te wijzigen of producten uit het winkelmandje te verwijderen.
+Beide gebruikersroutes kunnen worden gecombineerd
+binnen hetzelfde winkelmandje.
 
-7.  De website berekent na iedere wijziging opnieuw het totaalbedrag.
+1. De bezoeker kan aanvullende producten toevoegen.
+2. De bezoeker kan de bestelling aanpassen door
+   aantallen te wijzigen of producten te verwijderen.
+3. De website berekent na iedere wijziging opnieuw
+   het totaalbedrag.
+4. De bezoeker vult de verplichte persoonsgegevens in.
+5. De bezoeker klikt op "Controleer bestelling".
+6. De bezoeker controleert de persoonsgegevens,
+   geselecteerde producten, aantallen en het totaalbedrag.
+7. Eventuele fouten kunnen vóór de definitieve
+   bevestiging worden aangepast.
+8. De bezoeker klikt op "Bestelling plaatsen".
+9. De website toont een bedankmelding.
+10. Het bestelformulier en het winkelmandje worden
+    gereset voor een nieuwe bestelling.
 
-8.  De bezoeker controleert de ingevulde persoonsgegevens, geselecteerde producten, aantallen en het totaalbedrag. Eventuele fouten kunnen vóór de definitieve bevestiging worden aangepast.
+### 3.4.4 Verwacht resultaat
 
-9.  Nadat de bezoeker alle gegevens heeft gecontroleerd, bevestigt deze de bestelling.
+De bezoeker kan via de menukaart en rechtstreeks
+via de bestelpagina producten toevoegen aan
+hetzelfde winkelmandje.
 
-Verwacht resultaat: De bezoeker kan meerdere producten aan het winkelmandje toevoegen, toevoegen, aantallen aanpassen, het totaalbedrag bekijken, de persoonsgegevens en bestelling controleren en de bestelling bevestigen.
+De bezoeker kan aantallen aanpassen, producten
+verwijderen, het totaalbedrag bekijken, persoonsgegevens
+invullen, de bestelling controleren en de bestelling
+definitief bevestigen.
+
+De inhoud van het winkelmandje blijft binnen dezelfde
+browsersessie behouden wanneer de bestelpagina
+wordt vernieuwd.
+
+Na het succesvol afronden van de bestelling wordt
+het winkelmandje leeggemaakt.
+
+### 3.4.5 Testbewijs
+
+De werking van beide gebruikersroutes is gecontroleerd
+met twaalf functionele tests.
+
+Zie het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md).
 
 ## 3.5 Usecases
 
@@ -230,16 +287,20 @@ Verwacht resultaat: De bezoeker kan meerdere producten aan het winkelmandje toev
 
 ### UC-04: Producten bestellen en bestelling controleren
 
-| Onderdeel            | Beschrijving                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Usecase-ID           | UC-04                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Naam                 | Producten bestellen en bestellingen controleren                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Actor                | Bezoeker van de website                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Doel                 | Producten bestellen en alle gegevens controleren vóór de definitieve bevestiging                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Voorwaarde           | De bezoeker heeft de bestelpagina geopend                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Hoofdscenario        | 1\. De bezoeker selecteert producten en aantallen. 2-De bezoeker voegt producten toe aan het winkelmandje. 3. De website berekent het totaalbedrag. 4. De bezoeker kan aantallen wijzingen of producten verwijderen. 5. De website herberekent het totaalbedrag. 6. De bezoeker vult de persoonsgegevens in. 7. De website toont een overzicht van de bestelling en persoonsgegevens. 8. De bezoeker controleert en corrigeert eventuele fouten. 9. De bezoeker bevestigt de bestelling |
-| Alternatief scenario | Als verplichte gegevens ontbreken, aantallen ongeldig zijn of het winkelmandje leeg is, kan de bezoeker de bestelling niet bevestigen en krijgt deze een duidelijke melding                                                                                                                                                                                                                                                                                                             |
-| Resultaat            | De bezoeker kan een bestelling samenstellen, aanpassen, controleren en bevestigen                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Onderdeel | Beschrijving |
+|---|---|
+| Usecase-ID | UC-04 |
+| Naam | Producten bestellen en bestelling controleren |
+| Actor | Bezoeker van de website |
+| Doel | Producten bestellen via de menukaart of bestelpagina en alle gegevens controleren vóór de definitieve bevestiging. |
+| Voorwaarde | De bezoeker heeft de menukaart of de bestelpagina geopend. |
+| Hoofdscenario | 1. De bezoeker opent de bestelpagina. 2. De bezoeker selecteert producten en aantallen. 3. De bezoeker voegt producten toe aan het winkelmandje. 4. De website berekent het totaalbedrag. 5. De bezoeker kan aantallen wijzigen of producten verwijderen. 6. De website herberekent het totaalbedrag. 7. De bezoeker vult de persoonsgegevens in. 8. De bezoeker klikt op "Controleer bestelling". 9. De website toont een overzicht van de bestelling en persoonsgegevens. 10. De bezoeker controleert en corrigeert eventuele fouten. 11. De bezoeker klikt op "Bestelling plaatsen". 12. De website toont een bedankmelding en reset het bestelformulier en winkelmandje. |
+| Alternatief scenario 1 – Via de menukaart | 1. De bezoeker opent de menukaart. 2. De bezoeker kiest een product en klikt op "In winkelwagen". 3. De website toont een bevestigingsmelding. 4. De bezoeker kan meerdere producten toevoegen. 5. Bij het opnieuw toevoegen van hetzelfde product wordt het aantal verhoogd. 6. De bezoeker navigeert naar de bestelpagina. 7. De opgeslagen producten verschijnen automatisch in het winkelmandje. 8. De bezoeker vervolgt het hoofdscenario vanaf stap 4. |
+| Alternatief scenario 2 – Ongeldige invoer | Als verplichte gegevens ontbreken, aantallen ongeldig zijn of het winkelmandje leeg is, kan de bezoeker de bestelling niet bevestigen en krijgt deze een duidelijke melding. |
+| Resultaat | De bezoeker kan via beide gebruikersroutes een bestelling samenstellen, aanpassen, controleren en bevestigen. Na het afronden van de bestelling is het winkelmandje leeg en het bestelformulier klaar voor een nieuwe bestelling. |
+| Gerelateerde usecase | UC-01 – Menukaart bekijken. |
+| Gerelateerde gebruikersroute | Paragraaf 3.4 – Producten bestellen. |
+| Testbewijs | [Testverslag Issue #60](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md#testverslag--issue-60-winkelwagen-menukaart) – 12 functionele tests geslaagd. |
 
 ### UC-05: Contactbericht versturen
 
@@ -344,13 +405,99 @@ De belangrijkste functie van deze pagina is het informeren en motiveren van bezo
 
 ## 6.7 Bestelpagina en winkelmandje
 
-De bestelpagina biedt bezoekers de mogelijkheid om producten uit het assortiment van Cozy Brew te selecteren en aan een winkelmandje toe te voegen.
+De bestelpagina biedt bezoekers de mogelijkheid om
+producten uit het assortiment van Cozy Brew te
+selecteren en aan een winkelmandje toe te voegen.
 
-Bezoekers kunnen de gewenste producten en aantallen kiezen. Het winkelmandje toont een overzicht van de geselecteerde producten, de bijbehorende prijzen en het totaalbedrag. Daarnaast kunnen bezoekers de aantallen aanpassen of producten verwijderen. Het totaalbedrag wordt hierbij automatisch bijgewerkt.
+### 6.7.1 Koppeling tussen menukaart en bestelpagina
 
-Om een bestelling te plaatsen, vullen bezoekers hun persoonlijke gegevens en de benodigde bestelgegevens in. Het formulier controleert of de verplichte gegevens correct zijn ingevuld voordat de bestelling wordt bevestigd.
+Bezoekers kunnen op twee manieren producten aan
+het winkelmandje toevoegen:
 
-De belangrijkste functie van deze pagina is het aanbieden van een duidelijk en gebruiksvriendelijk bestelproces, waarbij bezoekers hun bestelling kunnen samenstellen, controleren en bevestigen.
+- Via de knop "In winkelwagen" op de menukaart.
+- Rechtstreeks via de productkeuzelijst op de bestelpagina.
+
+Wanneer een bezoeker een product via de menukaart
+toevoegt, toont de website een bevestigingsmelding.
+
+De bezoeker blijft op de menukaart en kan verder
+winkelen. Wanneer hetzelfde product opnieuw wordt
+toegevoegd, wordt het aantal met één verhoogd.
+
+Bij het openen van de bestelpagina verschijnen
+de eerder geselecteerde producten automatisch
+in het winkelmandje.
+
+Beide gebruikersroutes kunnen worden gecombineerd
+binnen hetzelfde bestelproces.
+
+### 6.7.2 Beheer van het winkelmandje
+
+Bezoekers kunnen de gewenste producten en aantallen
+kiezen. Het winkelmandje toont een overzicht van
+de geselecteerde producten, de bijbehorende prijzen
+en het totaalbedrag.
+
+Daarnaast kunnen bezoekers de aantallen aanpassen
+of producten verwijderen. Het totaalbedrag wordt
+hierbij automatisch bijgewerkt.
+
+De inhoud van het winkelmandje wordt tijdelijk
+opgeslagen met sessionStorage.
+
+Hierdoor blijven de producten en aantallen binnen
+dezelfde browsersessie behouden wanneer de bezoeker
+de bestelpagina vernieuwt.
+
+Verwijderde producten verschijnen niet opnieuw
+na het vernieuwen van de bestelpagina.
+
+### 6.7.3 Controleren en bevestigen van de bestelling
+
+Om een bestelling te plaatsen, vullen bezoekers
+hun persoonlijke gegevens en de benodigde
+bestelgegevens in.
+
+Het formulier controleert of de verplichte gegevens
+correct zijn ingevuld voordat de bestelling wordt
+bevestigd.
+
+Via de knop "Controleer bestelling" krijgt de
+bezoeker een overzicht van de persoonsgegevens,
+producten, aantallen en het totaalbedrag.
+
+De bezoeker kan eventuele fouten corrigeren voordat
+de bestelling definitief wordt bevestigd.
+
+### 6.7.4 Afronding en reset
+
+Na het succesvol plaatsen van de bestelling toont
+de website een bedankmelding.
+
+Het winkelmandje wordt leeggemaakt, het totaalbedrag
+wordt teruggezet naar € 0,00 en het bestelformulier
+wordt gereset.
+
+De eerder bestelde producten verschijnen niet opnieuw
+wanneer de bestelpagina wordt vernieuwd.
+
+Het bestelformulier is daarna klaar voor een nieuwe
+bestelling.
+
+### 6.7.5 Functioneel resultaat
+
+De belangrijkste functie van deze pagina is het
+aanbieden van een duidelijk, samenhangend en
+gebruiksvriendelijk bestelproces, waarbij bezoekers
+via beide gebruikersroutes hun bestelling kunnen
+samenstellen, aanpassen, controleren en bevestigen.
+
+De bestaande functionaliteit is gecontroleerd
+met twaalf functionele tests.
+
+Zie het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md#testverslag--issue-60-winkelwagen-menukaart).
+
+
 
 # 7. Testen en acceptatiecriteria
 
@@ -614,6 +761,51 @@ De acceptatiecriteria geven aan welke voorwaarden de website moet vervullen om a
 >
 > **Teststatus:** Geslaagd.
 >
+>
+> **Testscenario Issue #60 – Productoverdracht van menukaart naar bestelpagina (FR-01 en FR-04)**
+>
+> **Doel:** Controleren of bezoekers via de menukaart en rechtstreeks via de bestelpagina producten kunnen toevoegen aan hetzelfde winkelmandje en het volledige bestelproces kunnen doorlopen.
+>
+> **Testgegevens:** Cappuccino (€ 3,50), Espresso (€ 2,50), Flat White (€ 3,75) en fictieve klantgegevens.
+>
+> **Teststappen:**
+>
+> **1.** Open de menukaart van Cozy Brew.
+>
+> **2.** Voeg één cappuccino toe via de knop "In winkelwagen" en controleer de bevestigingsmelding.
+>
+> **3.** Navigeer naar de bestelpagina en controleer of de cappuccino automatisch in het winkelmandje verschijnt.
+>
+> **4.** Ga terug naar de menukaart en voeg opnieuw een cappuccino toe.
+>
+> **5.** Voeg via de menukaart één espresso toe.
+>
+> **6.** Open de bestelpagina en controleer de producten, aantallen en het totaalbedrag van € 9,50.
+>
+> **7.** Vernieuw de bestelpagina en controleer of alle producten behouden blijven.
+>
+> **8.** Voeg rechtstreeks via de bestelpagina één Flat White toe. Controleer het totaalbedrag van € 13,25.
+>
+> **9.** Verwijder de espresso en controleer het aangepaste totaalbedrag van € 10,75.
+>
+> **10.** Vernieuw de bestelpagina en controleer of de espresso verwijderd blijft.
+>
+> **11.** Vul de verplichte klantgegevens in en klik op "Controleer bestelling".
+>
+> **12.** Controleer het besteloverzicht en bevestig de bestelling via "Bestelling plaatsen".
+>
+> **13.** Controleer de bedankmelding en de reset van het bestelformulier.
+>
+> **14.** Vernieuw de bestelpagina en controleer of het winkelmandje leeg blijft.
+>
+> **Verwacht resultaat:** Producten worden via beide gebruikersroutes correct toegevoegd aan hetzelfde winkelmandje. De aantallen en totaalbedragen worden correct verwerkt. Toegevoegde en verwijderde producten worden binnen dezelfde browsersessie correct behouden na het vernieuwen van de pagina. De bezoeker kan de bestelling controleren en bevestigen. Na het afronden van de bestelling blijft het winkelmandje leeg.
+>
+> **Werkelijk resultaat:** Beide gebruikersroutes functioneren correct. De producten, aantallen en totaalbedragen komen overeen met de verwachte resultaten. De bevestigingsmelding, productoverdracht, verwijdering, het controleoverzicht, de bedankmelding en de reset functioneren correct binnen het lokale front-endprototype.
+>
+> **Teststatus:** Geslaagd.
+>
+> **Testbewijs:** Alle twaalf uitgevoerde functionele tests zijn geslaagd. De afzonderlijke testresultaten en screenshots zijn opgenomen in het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md#testverslag--issue-60-winkelwagen-menukaart).
+
 # Literatuurlijst
 
 Wikipedia-bijdragers. (2026, mei 27). *MoSCoW-methode*. Opgeroepen op oktober 19, 2026, van Wikipedia: https://nl.wikipedia.org/wiki/MoSCoW-methode
