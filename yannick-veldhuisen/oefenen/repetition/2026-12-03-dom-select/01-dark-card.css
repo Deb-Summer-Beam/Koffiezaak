@@ -1,0 +1,9 @@
+#recipe-card {
+  padding: 1rem;
+  border: 1px solid gray;
+}
+
+.dark {
+  background-color: #222;
+  color: white;
+}
