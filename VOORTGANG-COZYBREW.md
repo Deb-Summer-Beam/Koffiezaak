@@ -1012,3 +1012,522 @@ screenshots vastgelegd.
 
 VOLGENDE STAP: Integratie tussen menukaart
 en bestelling.
+
+#### 12.3.11 Doel van de menukaart-bestellingintegratie
+
+Het doel van deze verbetering is het realiseren van een
+functionele koppeling tussen de menukaart en de bestelpagina.
+
+Wanneer een bezoeker op de menukaart bij een product op
+"In winkelwagen" klikt, wordt het geselecteerde product
+automatisch overgedragen naar de bestelpagina en toegevoegd
+aan het winkelmandje.
+
+Hierbij wordt gebruikgemaakt van de centrale productgegevens
+uit het JSON-bestand, zodat de productnaam en prijs vanuit
+dezelfde gegevensbron worden verwerkt.
+
+Daarnaast moet de bestaande functionaliteit van de
+bestelpagina behouden blijven.
+
+#### 12.3.12 Beginsituatie
+
+Voorafgaand aan deze verbetering:
+
+- Werden de productkaarten dynamisch opgebouwd vanuit JSON.
+- Was bij iedere productkaart een knop "In winkelwagen"
+  aanwezig.
+- Had deze knop nog geen functionele koppeling met de
+  bestelpagina.
+- Moesten bezoekers producten handmatig selecteren op de
+  bestelpagina.
+- Was de toevoeglogica rechtstreeks opgenomen in de
+  click-eventlistener van de bestelknop.
+- Was er nog geen overdracht van geselecteerde producten
+  tussen de menukaart en de bestelpagina.
+
+#### 12.3.13 Uitgevoerde verbeteringen
+
+De volgende verbeteringen zijn uitgevoerd:
+
+- Toevoegen van een click-eventlistener aan de knop
+  "In winkelwagen" op iedere productkaart.
+- Tijdelijk opslaan van de geselecteerde productnaam
+  in sessionStorage.
+- Automatische doorverwijzing naar de bestelpagina.
+- Ophalen van de opgeslagen productnaam met getItem().
+- Refactoring van de bestaande toevoeglogica naar een
+  herbruikbare functie: voegProductToe().
+- Hergebruik van deze functie voor zowel automatische
+  als handmatige producttoevoeging.
+- Automatisch toevoegen van het geselecteerde product
+  met een standaardaantal van 1.
+- Ophalen van de bijbehorende prijs uit de centrale
+  JSON-productgegevens.
+- Toevoegen van boolean-returnwaarden (true en false)
+  om het resultaat van de toevoeging vast te stellen.
+- Verwijderen van de opgeslagen productnaam uit
+  sessionStorage na succesvolle toevoeging.
+- Voorkomen van herhaalde automatische toevoeging
+  bij het vernieuwen van de bestelpagina.
+- Behoud van de bestaande validatiecontroles.
+- Behoud van de veilige DOM-opbouw met createElement(),
+  textContent en appendChild().
+- Behoud van de functionaliteit voor het wijzigen
+  van aantallen en het verwijderen van producten.
+- Behoud van het controleoverzicht, de bestelbevestiging
+  en het resetten van het bestelformulier.
+
+#### 12.3.14 Technische werking en sessionStorage
+
+De integratie tussen de menukaart en de bestelpagina
+is gerealiseerd in de volgende JavaScript-bestanden:
+
+- code/javascript/script.js
+- code/javascript/bestellen.js
+
+**1. Product selecteren op de menukaart**
+
+Wanneer de bezoeker op "In winkelwagen" klikt,
+wordt de naam van het geselecteerde product tijdelijk
+opgeslagen in sessionStorage met setItem().
+
+Hiervoor wordt de sleutel gekozenProduct gebruikt.
+
+Vervolgens wordt de bezoeker automatisch
+doorverwezen naar bestelling.html.
+
+**2. Productgegevens laden en ophalen**
+
+Op de bestelpagina worden eerst de centrale
+productgegevens uit menu-groep.json geladen.
+
+Nadat de productkeuzelijst is opgebouwd, wordt
+de opgeslagen productnaam opgehaald met getItem().
+
+Hierdoor zijn de centrale productgegevens beschikbaar
+voordat het geselecteerde product wordt verwerkt.
+
+**3. Herbruikbare toevoegfunctie**
+
+De bestaande toevoeglogica is ondergebracht in
+de functie voegProductToe(gekozenProduct, gekozenAantal).
+
+Deze functie wordt vanuit twee routes aangeroepen:
+
+- Handmatig via de knop "Toevoegen aan bestelling".
+- Automatisch na overdracht vanuit de menukaart.
+
+Hierdoor hoeft de toevoeglogica niet dubbel te
+worden geschreven en gebruiken beide routes
+dezelfde validaties en prijsberekeningen.
+
+**4. Boolean-returnwaarden**
+
+De functie voegProductToe() geeft een boolean
+terug om het resultaat van de toevoeging aan te geven:
+
+- return false: de producttoevoeging is niet geslaagd.
+- return true: het product is succesvol toegevoegd.
+
+Bij een ontbrekend product, een ongeldig aantal
+of een onbekende productnaam wordt false teruggegeven.
+
+Na succesvolle toevoeging en verwerking van het
+totaalbedrag wordt true teruggegeven.
+
+**5. Opruimen van sessionStorage**
+
+De opgeslagen productnaam wordt uitsluitend met
+removeItem() verwijderd wanneer voegProductToe()
+de waarde true teruggeeft.
+
+Bij een mislukte toevoeging blijft de opgeslagen
+productnaam behouden.
+
+Hierdoor wordt voorkomen dat een reeds succesvol
+overgedragen product bij het vernieuwen van de
+bestelpagina opnieuw automatisch wordt toegevoegd.
+
+**6. Behoud van bestaande functionaliteit**
+
+De automatisch toegevoegde producten maken gebruik
+van dezelfde functionaliteit als handmatig
+toegevoegde producten:
+
+- Prijsberekening.
+- Wijzigen van aantallen.
+- Verwijderen van producten.
+- Herberekenen van het totaalbedrag.
+- Weergave in het controleoverzicht.
+- Plaatsen van de bestelling.
+- Resetten van het bestelformulier.
+
+**7. Huidige beperking**
+
+SessionStorage wordt momenteel uitsluitend gebruikt
+voor de tijdelijke overdracht van de geselecteerde
+productnaam.
+
+Het volledige winkelmandje wordt nog niet opgeslagen.
+Bij het vernieuwen van de bestelpagina of het
+opnieuw navigeren tussen pagina's kunnen bestaande
+bestelregels daardoor verloren gaan.
+
+Dit wordt als afzonderlijk verbeterpunt opgenomen.
+
+#### 12.3.15 Functionele tests en regressietests
+
+Tijdens de ontwikkeling van de menukaart-bestellingintegratie
+zijn technische controles, functionele tests en
+regressietests uitgevoerd.
+
+Hierbij is gecontroleerd of de nieuwe koppeling correct
+functioneert en of de bestaande bestelfunctionaliteit
+behouden blijft.
+
+**Test I1 — Click-event op de menukaart**
+
+Gecontroleerd of de knop "In winkelwagen" reageert
+op een klik en de juiste productnaam doorgeeft.
+
+Resultaat: geslaagd.
+
+[Testbewijs I1](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I1-integratie-click-event.png)
+
+**Test I2 — Productnaam opslaan in sessionStorage**
+
+Het product Americano is geselecteerd op de menukaart.
+
+In de ontwikkelaarstools is gecontroleerd of de
+productnaam correct wordt opgeslagen onder de
+sleutel gekozenProduct.
+
+Resultaat: geslaagd.
+
+[Testbewijs I2](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I2-integratie-sessionstorage-americano.png)
+
+**Test I3 — Opgeslagen productnaam wijzigen**
+
+Vervolgens is het product IJskoffie geselecteerd.
+
+Gecontroleerd of de eerder opgeslagen productnaam
+Americano wordt vervangen door IJskoffie.
+
+Resultaat: geslaagd.
+
+[Testbewijs I3](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I3-integratie-sessionstorage-ijskoffie.png)
+
+**Test I4 — Automatische doorverwijzing**
+
+Gecontroleerd of de bezoeker na het selecteren van
+een product op de menukaart automatisch wordt
+doorverwezen naar de bestelpagina.
+
+Resultaat: geslaagd.
+
+[Testbewijs I4](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I4-integratie-doorverwijzing-bestelpagina.png)
+
+**Test I5 — Productnaam ophalen met getItem()**
+
+Gecontroleerd of de opgeslagen productnaam op de
+bestelpagina correct wordt opgehaald uit sessionStorage.
+
+In de console zijn zowel de 40 centrale producten
+als de opgeslagen productnaam Cortado zichtbaar.
+
+Resultaat: geslaagd.
+
+[Testbewijs I5](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I5-integratie-sessionstorage-getitem.png)
+
+**Test I6 — Handmatig toevoegen na refactoring**
+
+Na het verplaatsen van de toevoeglogica naar de
+herbruikbare functie voegProductToe() is de bestaande
+handmatige bestelroute opnieuw getest.
+
+- Product: Cappuccino.
+- Aantal: 3.
+- Prijs per product: €3,50.
+- Verwacht totaal: €10,50.
+- Werkelijk totaal: €10,50.
+
+Resultaat: geslaagd.
+
+[Testbewijs I6](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I6-integratie-refactoring-handmatig-toevoegen.png)
+
+**Test I7 — Aantal wijzigen na refactoring**
+
+Het aantal Cappuccino's is gewijzigd van 3 naar 5.
+
+- Verwacht totaal: €17,50.
+- Werkelijk totaal: €17,50.
+
+De bestelregel en het totaalbedrag worden correct
+bijgewerkt.
+
+Resultaat: geslaagd.
+
+[Testbewijs I7](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I7-integratie-refactoring-aantal-wijzigen.png)
+
+**Test I8 — Product verwijderen na refactoring**
+
+De resterende bestelregel met Cappuccino's is verwijderd.
+
+Het winkelmandje is leeg en het totaalbedrag
+wordt teruggezet naar €0,00.
+
+Resultaat: geslaagd.
+
+[Testbewijs I8](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I8-integratie-refactoring-product-verwijderen.png)
+
+**Test I9 — Automatisch product toevoegen**
+
+Op de menukaart is bij Cortado op "In winkelwagen"
+geklikt.
+
+Het product wordt zonder aanvullende handmatige
+handeling toegevoegd aan het winkelmandje.
+
+- Product: Cortado.
+- Automatisch aantal: 1.
+- Verwacht totaal: €3,25.
+- Werkelijk totaal: €3,25.
+
+Resultaat: geslaagd.
+
+[Testbewijs I9](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I9-integratie-automatisch-product-toevoegen.png)
+
+**Test I10 — SessionStorage opruimen met removeItem()**
+
+Na succesvolle toevoeging van Cortado is gecontroleerd
+of de sleutel gekozenProduct uit sessionStorage
+is verwijderd.
+
+Het product blijft ondertussen aanwezig in het
+winkelmandje en het totaalbedrag blijft €3,25.
+
+Resultaat: geslaagd.
+
+[Testbewijs I10](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I10-integratie-sessionstorage-removeitem.png)
+
+**Test I11 — Vernieuwen zonder dubbele toevoeging**
+
+De bestelpagina is vernieuwd nadat de opgeslagen
+productnaam succesvol was verwerkt en verwijderd.
+
+Cortado wordt niet opnieuw automatisch toegevoegd.
+
+Het winkelmandje is leeg en het totaalbedrag
+bedraagt €0,00.
+
+Dit is het verwachte gedrag van de huidige
+implementatie, omdat het volledige winkelmandje
+nog niet wordt opgeslagen.
+
+Resultaat: geslaagd.
+
+[Testbewijs I11](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I11-integratie-vernieuwen-geen-dubbele-toevoeging.png)
+
+**Test I12 — Automatisch en handmatig bestellen combineren**
+
+IJskoffie is automatisch toegevoegd vanuit de
+menukaart. Vervolgens zijn twee Cappuccino's
+handmatig toegevoegd op de bestelpagina.
+
+- 1 x IJskoffie: €3,75.
+- 2 x Cappuccino: €7,00.
+- Verwacht totaal: €10,75.
+- Werkelijk totaal: €10,75.
+
+Beide bestelroutes functioneren correct samen.
+
+Resultaat: geslaagd.
+
+[Testbewijs I12](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I12-integratie-automatisch-handmatig-combineren.png)
+
+**Test I13 — Aantal automatisch toegevoegd product wijzigen**
+
+Het aantal automatisch toegevoegde IJskoffies
+is gewijzigd van 1 naar 3.
+
+De twee handmatig toegevoegde Cappuccino's
+blijven ongewijzigd.
+
+- 3 x IJskoffie: €11,25.
+- 2 x Cappuccino: €7,00.
+- Verwacht totaal: €18,25.
+- Werkelijk totaal: €18,25.
+
+Resultaat: geslaagd.
+
+[Testbewijs I13](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I13-integratie-automatisch-product-aantal-wijzigen.png)
+
+**Test I14 — Automatisch toegevoegd product verwijderen**
+
+De bestelregel met drie IJskoffies is verwijderd.
+
+De twee handmatig toegevoegde Cappuccino's
+blijven aanwezig in het winkelmandje.
+
+- Verwacht totaal: €7,00.
+- Werkelijk totaal: €7,00.
+
+Resultaat: geslaagd.
+
+[Testbewijs I14](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I14-integratie-automatisch-product-verwijderen.png)
+
+**Test I15 — Controleoverzicht**
+
+Een Cortado is automatisch toegevoegd vanuit
+de menukaart. Vervolgens zijn twee Cappuccino's
+handmatig toegevoegd.
+
+Na het invullen van de testgegevens is op
+"Controleer bestelling" geklikt.
+
+Gecontroleerd is of de klantgegevens, bestelregels
+en het totaalbedrag correct worden weergegeven.
+
+- 1 x Cortado: €3,25.
+- 2 x Cappuccino: €7,00.
+- Verwacht totaal: €10,25.
+- Werkelijk totaal: €10,25.
+
+Resultaat: geslaagd.
+
+[Testbewijs I15](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I15-integratie-controleoverzicht.png)
+
+**Test I16 — Bestelling plaatsen**
+
+Na het controleren van de bestelling is op
+"Bestelling plaatsen" geklikt.
+
+De bestaande bestelbevestiging verschijnt:
+
+"Bedankt voor je bestelling!"
+
+Hiermee is de volledige bestelroute binnen de
+frontend getest, vanaf de menukaart tot en met
+de bestelbevestiging.
+
+Er wordt geen daadwerkelijke bestelling naar
+een backend verstuurd.
+
+Resultaat: geslaagd.
+
+[Testbewijs I16](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I16-integratie-bestelling-plaatsen.png)
+
+**Test I17 — Reset na bestelling**
+
+Na het bevestigen van de bestelling is gecontroleerd
+of het bestelformulier correct wordt gereset.
+
+De volgende resultaten zijn vastgesteld:
+
+- De klantgegevens zijn leeggemaakt.
+- De productkeuzelijst toont de standaardkeuze.
+- Het aantal is teruggezet naar 1.
+- Het winkelmandje is leeg.
+- Het totaalbedrag bedraagt €0,00.
+
+Resultaat: geslaagd voor de zichtbare onderdelen.
+
+[Testbewijs I17](docs/testing/upgrade-1.0-eindcontrole/12.3-menukaart-bestelling-integratie/12.3I17-integratie-reset-na-bestelling.png)
+
+#### 12.3.16 Testresultaten
+
+Tijdens de ontwikkeling van de menukaart-bestellingintegratie
+zijn in totaal 17 testcontroles uitgevoerd en vastgelegd.
+
+| Onderdeel | Testnummers | Resultaat |
+| --- | --- | --- |
+| Click-event en productoverdracht | I1 t/m I5 | Geslaagd |
+| Regressietests na refactoring | I6 t/m I8 | Geslaagd |
+| Automatische producttoevoeging | I9 | Geslaagd |
+| Opruimen van sessionStorage | I10 | Geslaagd |
+| Vernieuwen zonder dubbele toevoeging | I11 | Geslaagd |
+| Combineren van bestelroutes | I12 | Geslaagd |
+| Wijzigen van aantallen | I13 | Geslaagd |
+| Verwijderen van producten | I14 | Geslaagd |
+| Controleoverzicht | I15 | Geslaagd |
+| Bestelbevestiging | I16 | Geslaagd |
+| Reset van zichtbare formulieronderdelen | I17 | Geslaagd |
+
+Samenvatting:
+
+- Aantal uitgevoerde testcontroles: 17.
+- Aantal geslaagde testcontroles: 17.
+- Aantal mislukte testcontroles: 0.
+- Aantal vastgelegde screenshots: 17.
+
+Tijdens deze tests zijn geen regressies vastgesteld
+binnen de geteste functionaliteit.
+
+#### 12.3.17 Resterende verbeterpunten
+
+**Bewaren van het volledige winkelmandje**
+
+De huidige implementatie gebruikt sessionStorage
+uitsluitend voor de tijdelijke overdracht van
+een geselecteerde productnaam.
+
+Wanneer de bezoeker terugkeert naar de menukaart
+om een volgend product te selecteren, kunnen de
+eerder toegevoegde bestelregels verloren gaan.
+
+Ook bij het vernieuwen van de bestelpagina wordt
+het huidige winkelmandje niet behouden.
+
+De volgende uitbreiding is daarom gewenst:
+
+- Opslaan van het volledige winkelmandje in sessionStorage.
+- Behouden van meerdere geselecteerde producten.
+- Herstellen van bestaande bestelregels bij het laden
+  van de bestelpagina.
+- Synchroniseren van gewijzigde aantallen.
+- Synchroniseren van verwijderde producten.
+- Voorkomen van onbedoelde dubbele toevoegingen.
+- Leegmaken van het opgeslagen winkelmandje na
+  een succesvol geplaatste bestelling.
+- Uitvoeren van aanvullende integratie- en regressietests.
+
+Daarnaast moet de verdere functionele eindcontrole
+van de bestelpagina nog worden afgerond.
+
+De foutafhandeling bij een onbekende opgeslagen
+productnaam moet nog afzonderlijk worden getest.
+
+#### 12.3.18 Conclusie
+
+De functionele koppeling tussen de menukaart en
+de bestelpagina is succesvol gerealiseerd.
+
+Bezoekers kunnen vanuit de menukaart een product
+selecteren dat automatisch wordt toegevoegd aan
+het winkelmandje op de bestelpagina.
+
+Door de bestaande toevoeglogica onder te brengen
+in de herbruikbare functie voegProductToe() is
+onnodige codeduplicatie voorkomen.
+
+De automatische en handmatige bestelroutes maken
+gebruik van dezelfde centrale productgegevens,
+validatiecontroles, prijsberekeningen en DOM-opbouw.
+
+Met behulp van boolean-returnwaarden wordt vastgesteld
+of een product succesvol is toegevoegd voordat de
+opgeslagen productnaam uit sessionStorage wordt verwijderd.
+
+De uitgevoerde integratie- en regressietests bevestigen
+dat de geteste bestaande bestelfunctionaliteit
+behouden is gebleven.
+
+STATUS: Basisintegratie tussen menukaart en bestelling
+geïmplementeerd, getest en gedocumenteerd.
+
+Zeventien testcontroles geslaagd en zeventien
+screenshots vastgelegd.
+
+VOLGENDE STAP: Het volledige winkelmandje bewaren
+en synchroniseren met sessionStorage.

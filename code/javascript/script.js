@@ -113,6 +113,11 @@ function maakProductKaart(product) {
     const knop = document.createElement("button");
     knop.className = "winkelwagen-knop";
     knop.textContent = "In winkelwagen";
+    knop.addEventListener("click", function () {
+        console.log(product.naam);
+        sessionStorage.setItem("gekozenProduct", product.naam);
+        window.location.href = "bestelling.html";
+    });
     kaart.appendChild(knop);
 
     return kaart;

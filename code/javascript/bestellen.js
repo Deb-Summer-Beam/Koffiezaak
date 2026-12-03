@@ -56,6 +56,16 @@ async function laadMenuProducten() {
          menuProducten = await response.json();//zet de JSON om naar js.-gegevens
          vulProductKeuzeLijst();
          console.log(menuProducten);
+         const opgeslagenProduct = sessionStorage.getItem("gekozenProduct");
+         console.log(opgeslagenProduct);
+
+        if (opgeslagenProduct) {
+            const toegevoegd = voegProductToe(opgeslagenProduct, 1);
+
+            if (toegevoegd) {
+                sessionStorage.removeItem("gekozenProduct");
+            }
+         }   
     }catch (error) {
     productFout.textContent = "De producten konden niet worden geladen.";
     console.error(error);
@@ -64,18 +74,15 @@ async function laadMenuProducten() {
 
 laadMenuProducten();
 
-toevoegenBtn.addEventListener("click", () => {
-
-    const gekozenProduct = product.value;
-    const gekozenAantal = Number(aantal.value);
+function voegProductToe(gekozenProduct, gekozenAantal) {
 
     if (gekozenProduct === "") {
     alert("Kies eerst een product.");
-    return;
+    return false;
     }
     if (!Number.isInteger(gekozenAantal) || gekozenAantal < 1) {
     alert("Kies een geldig heel aantal vanaf 1.");
-    return;
+    return false;
     }
     const gevondenProduct = menuProducten.find(
         menuProduct => menuProduct.naam === gekozenProduct
@@ -83,7 +90,7 @@ toevoegenBtn.addEventListener("click", () => {
 
     if (!gevondenProduct) {
         productFout.textContent = "Het gekozen product is niet gevonden.";
-        return;
+        return false;
     }
     productFout.textContent = "";
     const prijs = gevondenProduct.prijs;
@@ -133,8 +140,8 @@ toevoegenBtn.addEventListener("click", () => {
         "Totaal bestelling: €" + winkelmandTotaal.toFixed(2);
 
     controleOverzicht.textContent = "";
+  
 });
-
 
     const verwijderBtn = document.createElement("button");
     verwijderBtn.type = "button";
@@ -162,7 +169,15 @@ toevoegenBtn.addEventListener("click", () => {
 
     totaalBestelling.textContent =
         "Totaal bestelling: €" + winkelmandTotaal.toFixed(2);
+        return true;
+}
+toevoegenBtn.addEventListener("click", () => {
+    const gekozenProduct = product.value;
+    const gekozenAantal = Number(aantal.value);
+
+    voegProductToe(gekozenProduct, gekozenAantal);
 });
+
 const controleerBtn = document.getElementById("controleerBtn");
 const controleOverzicht = document.getElementById("controleOverzicht");
 
