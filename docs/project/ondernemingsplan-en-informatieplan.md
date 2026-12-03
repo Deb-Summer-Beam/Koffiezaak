@@ -38,15 +38,14 @@ De doelgroep van Cozy Brew bestaat uit mensen met een druk leven, zoals (deeltij
 
 ## 3. Productidentiteit en moodboard
 
-Drie woorden: Rustig, Betrouwbaar, Modern
+Drie woorden: Rustig, Warm, Knus
 
-Toelichting     
+Rustig: De zachte crème- en beigetinten en de mensen die rustig lezen of werken in de zaak geven een ontspannen sfeer.
 
-Rustig: Zachte kleuren, veel witruimte en een eenvoudige lay-out.
+Warm: De bruine houten tafels, het warme licht en de koffie en het gebak zorgen voor een uitnodigende uitstraling.
 
-Betrouwbaar: Strakke typografie, consistente iconen en duidelijke structuur.
-
-Modern: Ronde vormen, subtiele schaduwen en een frisse accentkleur.
+Knus: De planten, gezellige hoekjes en gebak op een schoteltje maken de zaak persoonlijk
+ 
 
 Het moodboard staat in: docs/ontwerp/week03-moodboard.png.
 
