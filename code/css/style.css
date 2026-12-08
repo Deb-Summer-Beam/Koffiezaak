@@ -765,9 +765,17 @@ body.donker #bestelFormulier .verwijderBtn:hover {
   }
 
   #winkelmandje li {
-    flex-wrap: wrap;
+    grid-template-columns: 75px minmax(0, 1fr);
+    gap: 10px;
   }
-
+  #winkelmandje li > span {
+    grid-column: 1 / -1;
+  }
+  #bestelformulier .verwijderBtn {
+    width: 100%;
+    min-width: 0;
+    padding: 6px 8px;
+  }
   #totaalBestelling {
     text-align: center;
   }

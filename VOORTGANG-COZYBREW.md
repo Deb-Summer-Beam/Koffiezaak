@@ -1603,3 +1603,326 @@ De tijdelijke testgegevens zijn na afloop verwijderd.
 
 **VOLGENDE STAP:** Resterende functionele eindcontrole
 van de bestelpagina.
+
+
+---
+
+### 12.5 Functionele en responsive eindcontrole bestelpagina
+
+#### 12.5.1 Doel
+
+Het doel van deze eindcontrole is vaststellen of de
+bestelpagina na de eerdere functionele verbeteringen
+correct wordt weergegeven op verschillende schermformaten.
+
+Daarnaast worden de validatie van verplichte klantgegevens,
+de toetsenbordbediening en de JavaScript-console gecontroleerd.
+
+Eerder uitgevoerde en gedocumenteerde testcontroles
+uit hoofdstuk 11, 12.3 en 12.4 worden niet onnodig herhaald.
+
+#### 12.5.2 Vastgestelde responsive fout (VP-04)
+
+Tijdens de controle op een schermbreedte van 320 px
+is een probleem vastgesteld met de weergave van
+de winkelwagenregels.
+
+De volgende problemen waren zichtbaar:
+
+- Productomschrijvingen werden afgebroken.
+- Aantalvelden overlapten de productomschrijvingen.
+- Verwijderknoppen vielen buiten de winkelwagenregels.
+- De beschikbare ruimte werd niet correct verdeeld.
+
+De header, navigatie, klantgegevens en bestelknoppen
+werden wel correct weergegeven.
+
+#### 12.5.3 Technische oorzaak
+
+De winkelwagen maakt gebruik van CSS Grid met
+drie kolommen.
+
+In de bestaande mobiele media query stond echter
+nog de volgende Flexbox-eigenschap:
+
+```css
+#winkelmandje li {
+  flex-wrap: wrap;
+}
+```
+
+De eigenschap flex-wrap is bedoeld voor Flexbox
+en heeft geen invloed op de indeling van CSS Grid.
+
+Hierdoor bleef de oorspronkelijke indeling met drie
+kolommen actief op kleine mobiele schermen.
+
+#### 12.5.4 Uitgevoerde verbetering
+
+De bestaande media query voor schermbreedtes
+tot en met 480 px is aangepast.
+
+```css
+#winkelmandje li {
+  grid-template-columns: 75px minmax(0, 1fr);
+  gap: 10px;
+}
+
+#winkelmandje li > span {
+  grid-column: 1 / -1;
+}
+
+#bestelFormulier .verwijderBtn {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+}
+```
+
+De productomschrijving krijgt hierdoor de volledige
+breedte van de winkelwagenregel.
+
+Het aantalveld en de verwijderknop worden op
+de volgende rij naast elkaar weergegeven.
+
+De aanpassing is uitsluitend uitgevoerd binnen
+de bestaande mobiele media query.
+
+Er zijn geen wijzigingen aangebracht in JavaScript,
+HTML of de centrale JSON-productgegevens.
+
+#### 12.5.5 Responsive eindtests
+
+##### Test E1 — Mobiele weergave 320 × 568 px
+
+De header, navigatie en klantgegevens zijn gecontroleerd.
+
+Tijdens de eerste controle is een responsive fout
+in de winkelwagen vastgesteld.
+
+Na de CSS-correctie zijn de productomschrijvingen,
+aantalvelden en verwijderknoppen opnieuw gecontroleerd.
+
+Het totaalbedrag van €12,00 bleef correct.
+
+Resultaat: geslaagd na verbetering.
+
+Testbewijzen:
+
+- [E1a – Header en navigatie](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E1a-bestelpagina-responsive-320px-header-geslaagd.png)
+- [E1b – Klantgegevens](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E1b-bestelpagina-responsive-320px-klantgegevens-geslaagd.png)
+- [E1c – Winkelwagen vóór verbetering](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E1c-bestelpagina-responsive-320px-winkelwagen-voor.png)
+- [E1d – Onderste gedeelte vóór verbetering](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E1d-bestelpagina-responsive-320px-footer-voor.png)
+- [E1e – Winkelwagen na verbetering](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E1e-bestelpagina-responsive-320px-na-geslaagd.png)
+
+##### Test E2 — Mobiele weergave 375 × 667 px
+
+De header, navigatie, klantgegevens, productkeuze
+en winkelwagen zijn gecontroleerd.
+
+De aangepaste winkelwagenregels worden correct
+weergegeven. De verwijderknoppen passen binnen
+de beschikbare ruimte.
+
+Resultaat: geslaagd.
+
+Testbewijzen:
+
+- [E2a – Header en navigatie](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E2a-bestelpagina-responsive-375px-header-geslaagd.png)
+- [E2b – Klantgegevens](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E2b-bestelpagina-responsive-375px-klantgegevens-geslaagd.png)
+- [E2c – Productkeuze en winkelwagen](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E2c-bestelpagina-responsive-375px-winkelwagen-geslaagd.png)
+
+##### Test E3 — Tabletweergave 768 × 1024 px
+
+De navigatie en klantgegevens worden weergegeven
+in twee kolommen.
+
+De winkelwagen behoudt de oorspronkelijke indeling
+met drie kolommen.
+
+De bestelknoppen en footer zijn correct uitgelijnd.
+
+Resultaat: geslaagd voor de gecontroleerde onderdelen.
+
+Testbewijzen:
+
+- [E3a – Header en navigatie](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E3a-bestelpagina-responsive-768px-header-geslaagd.png)
+- [E3b – Klantgegevens](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E3b-bestelpagina-responsive-768px-klantgegevens-geslaagd.png)
+- [E3c – Winkelwagen](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E3c-bestelpagina-responsive-768px-winkelwagen-geslaagd.png)
+- [E3d – Bestelknoppen en footer](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E3d-bestelpagina-responsive-768px-footer-geslaagd.png)
+
+##### Test E4 — Weergave 1024 × 768 px
+
+De header, navigatie, klantgegevens, productkeuze,
+winkelwagen en footer zijn gecontroleerd.
+
+De klantgegevens worden correct weergegeven in
+drie kolommen.
+
+De mobiele CSS-correctie heeft geen zichtbare
+negatieve invloed op deze weergave.
+
+Resultaat: geslaagd.
+
+Testbewijzen:
+
+- [E4a – Header en navigatie](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E4a-bestelpagina-responsive-1024px-header-geslaagd.png)
+- [E4b – Bestelformulier](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E4b-bestelpagina-responsive-1024px-formulier-geslaagd.png)
+- [E4c – Winkelwagen en footer](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E4c-bestelpagina-responsive-1024px-winkelwagen-footer-geslaagd.png)
+
+##### Test E5 — Desktopweergave 1440 × 900 px
+
+De volledige bestelpagina is visueel gecontroleerd.
+
+De oorspronkelijke desktopindeling, huisstijl,
+winkelwagenregels en bestelknoppen zijn behouden.
+
+Er zijn geen zichtbare regressies vastgesteld
+als gevolg van de mobiele CSS-correctie.
+
+Resultaat: geslaagd.
+
+Testbewijzen:
+
+- [E5a – Header en navigatie](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E5a-bestelpagina-responsive-1440px-header-geslaagd.png)
+- [E5b – Bestelformulier](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E5b-bestelpagina-responsive-1440px-formulier-geslaagd.png)
+- [E5c – Winkelwagen en footer](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E5c-bestelpagina-responsive-1440px-winkelwagen-footer-geslaagd.png)
+
+#### 12.5.6 Validatie verplichte klantgegevens
+
+##### Test E6 — Onvolledige klantgegevens
+
+De twee bestelroutes zijn afzonderlijk gecontroleerd
+met een gevulde winkelwagen en lege klantgegevens.
+
+Bij het selecteren van Controleer bestelling
+wordt een JavaScript-melding weergegeven.
+
+Bij het selecteren van Bestelling plaatsen
+wordt de ingebouwde HTML-validatie geactiveerd.
+
+De browser verplaatst de focus naar het eerste
+verplichte invoerveld.
+
+Beide routes voorkomen dat een bestelling met
+volledig ontbrekende klantgegevens wordt verwerkt.
+
+Resultaat: geslaagd voor de geteste situaties.
+
+Testbewijzen:
+
+- [E6a – JavaScript-validatie](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E6a-bestelpagina-validatie-lege-klantgegevens.png)
+- [E6b – HTML-validatie verplicht invoerveld](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E6b-bestelpagina-validatie-verplicht-invoerveld-geslaagd.png)
+
+#### 12.5.7 Toegankelijkheid en toetsenbordbediening
+
+##### Test E7 — Toetsenbordbediening en focus
+
+De bestelpagina is gecontroleerd met behulp van
+de Tab-toets en Shift + Tab.
+
+De volgende onderdelen zijn bereikbaar met
+het toetsenbord:
+
+- Navigatieknoppen.
+- Invoervelden voor klantgegevens.
+- Productkeuzelijst.
+- Aantalvelden.
+- Verwijderknoppen.
+- Bestelknoppen.
+
+De actieve focus is duidelijk zichtbaar door
+de bestaande focusrand.
+
+Resultaat: geslaagd.
+
+[Testbewijs E7 – Toetsenbordbediening en focus](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E7-bestelpagina-toetsenbordbediening-focus-geslaagd.png)
+
+#### 12.5.8 Consolecontrole
+
+##### Test E8 — JavaScript-console
+
+Na het vernieuwen van de bestelpagina is de
+JavaScript-console gecontroleerd.
+
+De centrale JSON-bron levert 40 producten op.
+
+In de vastgelegde console-uitvoer zijn geen nieuwe
+JavaScript-fouten vanuit de bestelpagina zichtbaar.
+
+Resultaat: geslaagd voor de gecontroleerde uitvoer.
+
+[Testbewijs E8 – Consolecontrole](docs/testing/upgrade-1.0-eindcontrole/12.5-bestelpagina-eindcontrole/12.5E8-bestelpagina-consolecontrole-geslaagd.png)
+
+#### 12.5.9 Samenvatting testresultaten
+
+| Test | Onderdeel | Eindresultaat | Screenshots |
+| --- | --- | --- | --- |
+| E1 | Responsive 320 px | Geslaagd na verbetering | 5 |
+| E2 | Responsive 375 px | Geslaagd | 3 |
+| E3 | Responsive 768 px | Geslaagd | 4 |
+| E4 | Responsive 1024 px | Geslaagd | 3 |
+| E5 | Responsive 1440 px | Geslaagd | 3 |
+| E6 | Validatie klantgegevens | Geslaagd | 2 |
+| E7 | Toetsenbordbediening | Geslaagd | 1 |
+| E8 | Consolecontrole | Geslaagd | 1 |
+| **Totaal** | | **8 geslaagd** | **22** |
+
+- Aantal uitgevoerde testscenario's: 8.
+- Aantal geslaagde testscenario's na hertest: 8.
+- Aantal resterende mislukte testscenario's: 0.
+- Aantal vastgestelde responsive fouten: 1.
+- Aantal opgeloste responsive fouten: 1.
+- Aantal vastgelegde screenshots: 22.
+
+#### 12.5.10 Totaaloverzicht eindcontrole bestelpagina
+
+| Onderdeel | Testcontroles | Screenshots |
+| --- | --- | --- |
+| Centrale productgegevens | 13 | 13 |
+| Menukaart-bestellingintegratie | 17 | 17 |
+| Winkelwagen en sessionStorage | 6 | 8 |
+| Functionele en responsive eindcontrole | 8 | 22 |
+| **Totaal** | **44** | **60** |
+
+#### 12.5.11 Toekomstige verbeterpunten
+
+De volgende verbeterpunten kunnen tijdens een
+latere ontwikkelfase worden opgepakt:
+
+- Vereenvoudigen en structureren van de CSS.
+- Optimaliseren van de hoogte van de vaste header
+  op tablets.
+- Uniformeren van de validatie van klantgegevens.
+- Vervangen van JavaScript-pop-ups door duidelijke
+  foutmeldingen bij de betreffende invoervelden.
+
+Deze verbeterpunten vallen buiten de huidige
+eindcontrole.
+
+#### 12.5.12 Conclusie
+
+De geplande functionele en responsive eindcontrole
+van de bestelpagina is afgerond.
+
+De vastgestelde responsive fout in de winkelwagen
+is opgelost door de bestaande mobiele CSS Grid-indeling
+te corrigeren.
+
+De gecontroleerde weergave op grotere schermen
+is behouden.
+
+De eindcontrole draagt bij aan:
+
+- Gebruiksvriendelijkheid.
+- Responsive design.
+- Toegankelijkheid.
+- Betrouwbaarheid.
+- Onderhoudbaarheid.
+- Consistentie van de huisstijl.
+
+In totaal zijn binnen hoofdstuk 12.3, 12.4 en 12.5
+44 testcontroles en 60 screenshots vastgelegd.
+
+STATUS: Functionele en responsive eindcontrole
+van de bestelpagina afgerond.
