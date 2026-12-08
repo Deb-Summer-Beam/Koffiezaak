@@ -1531,3 +1531,75 @@ screenshots vastgelegd.
 
 VOLGENDE STAP: Het volledige winkelmandje bewaren
 en synchroniseren met sessionStorage.
+
+### 12.4 Winkelwagen bewaren met sessionStorage
+
+#### 12.4.1 Doel
+
+Het volledige winkelmandje behouden wanneer de bezoeker
+de bestelpagina vernieuwt of terugkeert naar de menukaart.
+
+#### 12.4.2 Uitgevoerde werkzaamheden
+
+In `bestellen.js` is de bestaande bestelfunctionaliteit
+uitgebreid met:
+
+- Een array voor de inhoud van de winkelwagen.
+- De functie `bewaarWinkelwagen()`.
+- De functie `herstelWinkelwagen()`.
+- Het opslaan van productnamen en aantallen.
+- Synchronisatie bij het wijzigen van aantallen.
+- Synchronisatie bij het verwijderen van producten.
+- Herstellen van bestelregels bij het laden van de pagina.
+- Voorkomen van dubbele toevoegingen tijdens het herstellen.
+- Leegmaken van sessionStorage na een succesvolle bestelling.
+
+De actuele productprijzen worden opnieuw opgehaald uit
+het centrale JSON-bestand.
+
+De bestaande functie `voegProductToe()` wordt hergebruikt,
+zodat onnodige codeduplicatie wordt voorkomen.
+
+#### 12.4.3 Testresultaten
+
+| Test | Onderdeel | Resultaat |
+| --- | --- | --- |
+| W1 | Winkelwagen behouden na herladen | Geslaagd |
+| W2 | Extra product toevoegen vanuit menukaart | Geslaagd |
+| W3 | Gewijzigd aantal behouden na herladen | Geslaagd |
+| W4 | Verwijderd product blijft verwijderd | Geslaagd |
+| W5 | Winkelwagen leegmaken na bestelling | Geslaagd |
+| W6 | Foutafhandeling onbekende productnaam | Geslaagd |
+
+#### 12.4.4 Testbewijzen
+
+- [W1 – Winkelwagen herladen](docs/testing/upgrade-1.0-eindcontrole/12.4-winkelwagen-sessionstorage/12.4W1-winkelwagen-herladen-geslaagd.png)
+- [W2 – Menukaartintegratie](docs/testing/upgrade-1.0-eindcontrole/12.4-winkelwagen-sessionstorage/12.4W2-winkelwagen-menukaart-integratie-geslaagd.png)
+- [W3 – Aantal wijzigen](docs/testing/upgrade-1.0-eindcontrole/12.4-winkelwagen-sessionstorage/12.4W3-winkelwagen-aantal-wijzigen-geslaagd.png)
+- [W4 – Product verwijderen](docs/testing/upgrade-1.0-eindcontrole/12.4-winkelwagen-sessionstorage/12.4W4-winkelwagen-verwijderen-geslaagd.png)
+- [W5 – Reset na bestelling](docs/testing/upgrade-1.0-eindcontrole/12.4-winkelwagen-sessionstorage/12.4W5-winkelwagen-reset-na-bestelling-geslaagd.png)
+- [W6a – Onbekend product simuleren](docs/testing/upgrade-1.0-eindcontrole/12.4-winkelwagen-sessionstorage/12.4W6a-onbekend-product-testcode.png)
+- [W6b – Foutafhandeling](docs/testing/upgrade-1.0-eindcontrole/12.4-winkelwagen-sessionstorage/12.4W6b-onbekend-product-foutafhandeling-geslaagd.png)
+- [W6c – Testgegevens opgeruimd](docs/testing/upgrade-1.0-eindcontrole/12.4-winkelwagen-sessionstorage/12.4W6c-onbekend-product-testgegevens-opgeruimd.png)
+
+#### 12.4.5 Conclusie
+
+Het volledige winkelmandje wordt succesvol opgeslagen
+en hersteld via sessionStorage.
+
+De geteste functionaliteit voor het toevoegen, wijzigen,
+verwijderen en bestellen van producten blijft behouden.
+
+Bij een onbekende opgeslagen productnaam wordt een
+gebruikersvriendelijke foutmelding weergegeven.
+De tijdelijke testgegevens zijn na afloop verwijderd.
+
+- Uitgevoerde tests: 6.
+- Geslaagde tests: 6.
+- Mislukte tests: 0.
+- Vastgelegde screenshots: 8.
+
+**STATUS:** Geïmplementeerd, getest en gedocumenteerd.
+
+**VOLGENDE STAP:** Resterende functionele eindcontrole
+van de bestelpagina.

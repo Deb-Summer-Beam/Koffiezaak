@@ -11,6 +11,50 @@ const winkelmandje = document.getElementById("winkelmandje");
 const totaalBestelling = document.getElementById("totaalBestelling");
 
 let winkelmandTotaal = 0;
+
+//volledig inhoud van de winkelwagen
+let winkelwagen =[];
+
+//winkelwagen bewaren in sessionStorage
+function bewaarWinkelwagen(){
+    sessionStorage.setItem("winkelwagen", JSON.stringify(winkelwagen));
+}
+
+//opgeslagen winkelwagen herstellen
+function herstelWinkelwagen(){
+    const opgeslagenWinkelwagen =
+    sessionStorage.getItem("winkelwagen");
+
+    if(!opgeslagenWinkelwagen) {
+        return;
+    }
+
+    try {
+        const opgeslagenRegels =
+        JSON.parse(opgeslagenWinkelwagen);
+
+        if(!Array.isArray(opgeslagenRegels)) {
+            throw new Error("Ongeldige opgeslagen winkelwagen");
+        }
+
+        for (const regel of opgeslagenRegels) {
+            if (
+                regel &&
+                typeof regel.naam === "string" &&
+                Number.isInteger(regel.aantal) &&
+                regel.aantal >= 1
+            ) {
+                voegProductToe(regel.naam, regel.aantal, false);
+            }
+        }
+        bewaarWinkelwagen();
+
+    } catch (error) {
+        console.error("Winkelwagen herstellen mislukt", error);
+
+    }
+}
+
 //centrale producten uit JSON
 let menuProducten = [];
 
@@ -56,6 +100,9 @@ async function laadMenuProducten() {
          menuProducten = await response.json();//zet de JSON om naar js.-gegevens
          vulProductKeuzeLijst();
          console.log(menuProducten);
+
+         herstelWinkelwagen();
+
          const opgeslagenProduct = sessionStorage.getItem("gekozenProduct");
          console.log(opgeslagenProduct);
 
@@ -74,7 +121,7 @@ async function laadMenuProducten() {
 
 laadMenuProducten();
 
-function voegProductToe(gekozenProduct, gekozenAantal) {
+function voegProductToe(gekozenProduct, gekozenAantal, opslaan = true) {
 
     if (gekozenProduct === "") {
     alert("Kies eerst een product.");
@@ -94,6 +141,10 @@ function voegProductToe(gekozenProduct, gekozenAantal) {
     }
     productFout.textContent = "";
     const prijs = gevondenProduct.prijs;
+    const winkelwagenRegel = {
+        naam: gekozenProduct,
+        aantal: gekozenAantal
+    };
 
     let totaal = berekenTotaal(prijs, gekozenAantal);
 
@@ -132,6 +183,9 @@ function voegProductToe(gekozenProduct, gekozenAantal) {
     winkelmandTotaal = winkelmandTotaal - totaal + nieuwTotaal;
     totaal = nieuwTotaal;
 
+    winkelwagenRegel.aantal = nieuwAantal;
+    bewaarWinkelwagen();
+
     regelSpan.textContent =
         nieuwAantal + " x " + gekozenProduct +
         " - €" + totaal.toFixed(2);
@@ -154,6 +208,12 @@ function voegProductToe(gekozenProduct, gekozenAantal) {
     regel.remove();
     winkelmandTotaal = winkelmandTotaal - totaal;
 
+    winkelwagen = winkelwagen.filter(
+        item => item !== winkelwagenRegel
+    );
+
+    bewaarWinkelwagen();
+
     totaalBestelling.textContent =
         "Totaal bestelling: €" + winkelmandTotaal.toFixed(2);
 
@@ -169,6 +229,13 @@ function voegProductToe(gekozenProduct, gekozenAantal) {
 
     totaalBestelling.textContent =
         "Totaal bestelling: €" + winkelmandTotaal.toFixed(2);
+
+        winkelwagen.push(winkelwagenRegel);
+
+        if (opslaan) {
+        bewaarWinkelwagen();
+        }
+
         return true;
 }
 toevoegenBtn.addEventListener("click", () => {
@@ -447,6 +514,9 @@ if (
 
     winkelmandje.textContent = "";//leegt winkelwagen
     winkelmandTotaal = 0;
+    winkelwagen = [];
+    sessionStorage.removeItem("winkelwagen");
+    sessionStorage.removeItem("gekozenProduct");
     totaalBestelling.textContent = "Totaal bestelling: €0.00";//leegt totaal bestellingen
     controleOverzicht.textContent = "";//controleoverzicht leegmaken
 
