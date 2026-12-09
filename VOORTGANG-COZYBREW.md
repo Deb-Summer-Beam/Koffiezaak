@@ -1926,3 +1926,312 @@ In totaal zijn binnen hoofdstuk 12.3, 12.4 en 12.5
 
 STATUS: Functionele en responsive eindcontrole
 van de bestelpagina afgerond.
+
+## 12.6 Functionele en responsive eindcontrole reserveringspagina
+
+### 12.6.1 Doel
+
+Het doel van deze eindcontrole is om vast te stellen of de
+reserveringspagina correct functioneert op verschillende
+schermformaten en of de bestaande reserveringslogica,
+formuliervalidatie en gebruikersfeedback correct werken.
+
+### 12.6.2 Geteste bestanden
+
+- `code/reservering.html`
+- `code/javascript/reserveren.js`
+- `code/css/style.css`
+- `code/javascript/script.js`
+
+### 12.6.3 Responsive controle mobiel — 320 px
+
+De reserveringspagina is getest op een schermformaat van
+320 × 568 pixels.
+
+Gecontroleerde onderdelen:
+
+- Header en logo.
+- Openingstijden en toegankelijkheidsknoppen.
+- Navigatie in één kolom.
+- Reserveringsgegevens.
+- Klantgegevens en opmerkingenveld.
+- Reserveringsknop.
+- Footer.
+
+Er zijn geen zichtbare overlappende elementen of horizontale
+overflow geconstateerd.
+
+**Resultaat: Geslaagd.**
+
+**Testbewijs:**
+
+- [12.6E1a - Header](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E1a-reserveringspagina-responsive-320px-header-geslaagd.png)
+- [12.6E1b - Navigatie](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E1b-reserveringspagina-responsive-320px-navigatie-geslaagd.png)
+- [12.6E1c - Reserveringsgegevens](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E1c-reserveringspagina-responsive-320px-reserveringsgegevens-geslaagd.png)
+- [12.6E1d - Klantgegevens](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E1d-reserveringspagina-responsive-320px-klantgegevens-geslaagd.png)
+- [12.6E1e - Footer](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E1e-reserveringspagina-responsive-320px-footer-geslaagd.png)
+
+### 12.6.4 Responsive controle tablet — 768 px
+
+De reserveringspagina is getest op een schermformaat van
+768 × 1024 pixels.
+
+De navigatie en klantgegevens worden in twee kolommen weergegeven.
+De invoervelden, reserveringsknop en footer zijn correct uitgelijnd.
+
+De relatief hoge sticky header blijft een bekend verbeterpunt
+voor een latere ontwikkelfase.
+
+**Resultaat: Geslaagd.**
+
+**Testbewijs:**
+
+- [12.6E2a - Header](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E2a-reserveringspagina-responsive-768px-header-geslaagd.png)
+- [12.6E2b - Reserveringsgegevens](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E2b-reserveringspagina-responsive-768px-reserveringsgegevens-geslaagd.png)
+- [12.6E2c - Klantgegevens](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E2c-reserveringspagina-responsive-768px-klantgegevens-geslaagd.png)
+- [12.6E2d - Footer](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E2d-reserveringspagina-responsive-768px-footer-geslaagd.png)
+
+### 12.6.5 Responsive controle desktop — 1440 px
+
+De reserveringspagina is getest op een schermformaat van
+1440 × 900 pixels.
+
+De reserveringsgegevens en klantgegevens worden in drie
+kolommen weergegeven. Het opmerkingenveld gebruikt de
+volledige beschikbare formulierbreedte.
+
+De header, navigatie, reserveringsknop en footer worden
+correct weergegeven.
+
+**Resultaat: Geslaagd.**
+
+**Testbewijs:**
+
+- [12.6E3a - Header](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E3a-reserveringspagina-responsive-1440px-header-geslaagd.png)
+- [12.6E3b - Formulier](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E3b-reserveringspagina-responsive-1440px-formulier-geslaagd.png)
+- [12.6E3c - Footer](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E3c-reserveringspagina-responsive-1440px-footer-geslaagd.png)
+
+### 12.6.6 Datumvalidatie en openingstijden
+
+De datumvalidatie is gecontroleerd via de kalender en
+door handmatige invoer.
+
+Datums in het verleden kunnen niet via de kalender worden
+geselecteerd. Bij handmatige invoer wordt een ongeldige
+datum door de browser afgekeurd.
+
+Bij het selecteren van Eerste Kerstdag verschijnt de melding
+dat CozyBrew gesloten is.
+
+De beschikbare tijdstippen worden dynamisch gegenereerd
+op basis van de openingstijden van de geselecteerde dag.
+
+| Controle | Resultaat |
+| --- | --- |
+| Datum in het verleden via kalender | Geslaagd |
+| Datum in het verleden handmatig invoeren | Geslaagd |
+| Sluitingsdag Eerste Kerstdag | Geslaagd |
+| Donderdag reservering om 12:00 | Geslaagd |
+| Donderdag reservering om 20:30 | Geslaagd |
+| Zaterdag tijdstippen 09:00 tot 15:30 | Geslaagd |
+| Intervallen van 30 minuten op zaterdag | Geslaagd |
+
+**Testbewijs:**
+
+- [12.6E4a - Datumvalidatie kalender](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E4a-reserveringspagina-datumvalidatie-kalender-geslaagd.png)
+- [12.6E4b - Datumvalidatie handmatig](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E4b-reserveringspagina-datumvalidatie-handmatig-geslaagd.png)
+- [12.6E4c - Sluitingsdag Kerst](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E4c-reserveringspagina-sluitingsdag-kerst-geslaagd.png)
+- [12.6E4d - Donderdag 12:00](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E4d-reserveringspagina-donderdag-12uur-geslaagd.png)
+- [12.6E4e - Donderdag 20:30](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E4e-reserveringspagina-donderdag-20uur30-geslaagd.png)
+- [12.6E4f - Openingstijden zaterdag](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E4f-reserveringspagina-openingstijden-zaterdag-geslaagd.png)
+
+### 12.6.7 Formuliervalidatie
+
+De bestaande HTML- en JavaScript-validatie zijn gecontroleerd
+met geldige en ongeldige invoer.
+
+| Test | Verwacht resultaat | Resultaat |
+| --- | --- | --- |
+| Leeg formulier | Verplichte invoer afdwingen | Geslaagd |
+| Ongeldig e-mailadres | Verzending blokkeren | Geslaagd |
+| Te kort telefoonnummer | Verzending blokkeren | Geslaagd |
+| Naam met alleen spaties | JavaScript-foutmelding tonen | Geslaagd |
+| Reservering op sluitingsdag | Reservering blokkeren | Geslaagd |
+
+De HTML-validatie werkt met `required`, `type="email"`
+en het telefoonnummerpatroon `06[0-9]{8}`.
+
+De JavaScript-validatie gebruikt `trim()` om invoer
+die uitsluitend uit spaties bestaat af te keuren.
+
+**Testbewijs:**
+
+- [12.6E5a - Lege velden](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E5a-reserveringspagina-validatie-lege-velden-geslaagd.png)
+- [12.6E5b - E-mailadres](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E5b-reserveringspagina-validatie-email-geslaagd.png)
+- [12.6E5c - Telefoonnummer](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E5c-reserveringspagina-validatie-telefoonnummer-geslaagd.png)
+- [12.6E5d - Naam met alleen spaties](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E5d-reserveringspagina-validatie-naam-alleen-spaties-geslaagd.png)
+- [12.6E5e - Reservering op sluitingsdag](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E5e-reserveringspagina-validatie-sluitingsdag-geslaagd.png)
+
+### 12.6.8 Reserveringsbevestiging en formulierreset
+
+Bij een geldige reservering verschijnt een bevestiging
+met de naam, het aantal personen, de datum en het tijdstip.
+
+De bevestiging wordt met `textContent` weergegeven.
+
+Na het plaatsen van de reservering:
+
+- Worden de invoervelden gereset.
+- Worden de eerdere tijdstippen verwijderd.
+- Wordt het tijdveld opnieuw uitgeschakeld.
+- Blijft de reserveringsbevestiging zichtbaar.
+
+Het opmerkingenveld mag leeg blijven.
+
+De huidige reserveringsfunctionaliteit is een
+frontend-simulatie. Er worden nog geen reserveringen
+op een server of in een database opgeslagen.
+
+**Resultaat: Geslaagd.**
+
+**Testbewijs:** screenshots 12.6E4d en 12.6E4e
+worden voor deze controle hergebruikt.
+
+### 12.6.9 Geconstateerde JavaScript-fout
+
+Tijdens het testen van het leegmaken van het datumveld
+is een JavaScript-fout vastgesteld.
+
+Na het selecteren en vervolgens verwijderen van een datum
+verscheen de volgende consolemelding:
+
+```text
+Uncaught TypeError: Cannot read properties of undefined (reading 'open')
+reserveren.js:57:44
+```
+
+**Oorzaak:**
+
+Wanneer het datumveld leeg is, kan JavaScript geen
+geldige datum en weekdag bepalen. Hierdoor krijgt
+`tijdenVandaag` de waarde `undefined`.
+
+Bij het uitlezen van `tijdenVandaag.open` ontstaat
+vervolgens een TypeError.
+
+**Resultaat vóór correctie: Niet geslaagd.**
+
+**Testbewijs:**
+
+- [12.6E7a - Consolefout vóór correctie](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E7a-reserveringspagina-datum-leegmaken-consolefout-voor.png)
+
+### 12.6.10 Toegepaste oplossing
+
+Aan de change-eventlistener van het datumveld is een
+extra controle toegevoegd.
+
+```javascript
+// Leeg datumveld afvangen
+if (datumVeld.value === "") {
+  datumMelding.textContent = "";
+  tijdVeld.disabled = true;
+
+  tijdVeld.replaceChildren();
+
+  const startOptie = document.createElement("option");
+  startOptie.value = "";
+  startOptie.textContent = "-- Kies eerst een datum --";
+  tijdVeld.appendChild(startOptie);
+
+  return;
+}
+```
+
+Deze controle voorkomt dat een leeg datumveld verder
+wordt verwerkt.
+
+De oude tijdstippen worden verwijderd en het tijdveld
+wordt opnieuw uitgeschakeld.
+
+Met `return` wordt de uitvoering van de eventlistener
+voortijdig beëindigd. Dit voorkomt dat de code probeert
+de openingstijden van een ongeldige datum op te vragen.
+
+### 12.6.11 Hertest en consolecontrole
+
+Na het toepassen van de correctie is dezelfde
+testsituatie opnieuw uitgevoerd.
+
+Gecontroleerde resultaten:
+
+- Datumveld kan worden leeggemaakt.
+- Tijdveld wordt opnieuw uitgeschakeld.
+- Oude tijdstippen worden verwijderd.
+- De oorspronkelijke instructie wordt weergegeven.
+- Bij een nieuwe datum worden de tijdstippen opnieuw
+  correct gegenereerd.
+- De overige klantgegevens blijven behouden.
+- De eerder vastgestelde TypeError verschijnt niet meer.
+
+De overige zichtbare consolemeldingen lijken afkomstig
+van externe browserscripts. De precieze herkomst hiervan
+is niet vastgesteld.
+
+**Resultaat na correctie: Geslaagd.**
+
+**Testbewijs:**
+
+- [12.6E7b - Consolecontrole na correctie](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E7b-reserveringspagina-consolecontrole-na-geslaagd.png)
+- [12.6E7c - Datumveld leegmaken na correctie](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E7c-reserveringspagina-datum-leegmaken-na-geslaagd.png)
+- [12.6E7d - Herstel tijdveld](docs/testing/upgrade-1.0-eindcontrole/12.6-reserveringspagina-eindcontrole/12.6E7d-reserveringspagina-tijdveld-herstel-geslaagd.png)
+
+### 12.6.12 Eindresultaten
+
+| Nr. | Testscenario | Eindresultaat |
+| --- | --- | --- |
+| E1 | Responsive mobiel 320 px | Geslaagd |
+| E2 | Responsive tablet 768 px | Geslaagd |
+| E3 | Responsive desktop 1440 px | Geslaagd |
+| E4 | Datumvalidatie en openingstijden | Geslaagd |
+| E5 | Formuliervalidatie | Geslaagd |
+| E6 | Reserveringsbevestiging en formulierreset | Geslaagd |
+| E7 | Datumveld leegmaken en consolecontrole | Geslaagd na correctie |
+
+**Samenvatting:**
+
+- Aantal testscenario's: 7.
+- Geslaagde testscenario's na correctie: 7.
+- Geconstateerde JavaScript-fouten: 1.
+- Opgeloste JavaScript-fouten: 1.
+- Aantal screenshots: 27.
+- Noodzakelijke CSS-aanpassingen: 0.
+
+### 12.6.13 Toekomstige verbeteringen
+
+Voor CozyBrew Upgrade 2.0 worden de volgende
+verbeteringen bewaard:
+
+- Optimaliseren van de sticky header op tablets.
+- Een minimale reserveringsduur van 60 minuten
+  vóór sluitingstijd instellen.
+- Reserveringen verwerken en valideren via PHP.
+- Reserveringen opslaan in een database.
+- Beschikbare reserveringstijdsloten beheren.
+
+Deze verbeteringen vallen buiten de huidige
+functionele eindcontrole van Upgrade 1.0.
+
+### 12.6.14 Conclusie
+
+De reserveringspagina is succesvol gecontroleerd
+op responsive weergave, datumvalidatie, openingstijden,
+formuliervalidatie en gebruikersfeedback.
+
+Tijdens de eindcontrole is één JavaScript-fout
+vastgesteld, geanalyseerd, opgelost en opnieuw getest.
+
+Alle zeven geplande testscenario's zijn binnen
+de geteste frontend-functionaliteit uiteindelijk geslaagd.
+
+De functionele en responsive eindcontrole van de
+reserveringspagina voor CozyBrew Upgrade 1.0 is afgerond.

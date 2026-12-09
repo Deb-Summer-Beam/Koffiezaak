@@ -31,6 +31,20 @@ const openingstijden = {
 
 datumVeld.addEventListener("change", () => {
   const gekozenDatum = new Date(datumVeld.value);
+  //leeg datumveld afvangen
+  if (datumVeld.value === ""){
+    datumMelding.textContent = "";
+    tijdVeld.disabled = true;
+
+    tijdVeld.replaceChildren();
+
+    const startOptie = document.createElement("option");
+    startOptie.value = "";
+    startOptie.textContent = "-- Kies eerst een datum --";
+    tijdVeld.append(startOptie);
+
+    return;
+  }
   const weekdag = gekozenDatum.getDay();
   const tijdenVandaag = Object.values(openingstijden)[weekdag];
 
