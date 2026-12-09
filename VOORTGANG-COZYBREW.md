@@ -2235,3 +2235,237 @@ de geteste frontend-functionaliteit uiteindelijk geslaagd.
 
 De functionele en responsive eindcontrole van de
 reserveringspagina voor CozyBrew Upgrade 1.0 is afgerond.
+
+## 12.8 Functionele eindcontrole – Werken bij
+
+### 12.8.1 Doel van de eindcontrole
+
+Het doel van deze eindcontrole is vaststellen of de pagina
+Werken bij binnen CozyBrew Upgrade 1.0 correct functioneert,
+responsive wordt weergegeven en toegankelijk is via het toetsenbord.
+
+De pagina is voornamelijk informatief en bevat geen eigen
+formulier of afzonderlijk JavaScript-bestand.
+
+### 12.8.2 Testomgeving
+
+- Testdatum: 9 december 2026
+- Project: CozyBrew Upgrade 1.0
+- Branch: `debora/cozy-brew-upgrade-1.0`
+- Browser: Google Chrome
+- Testmethode: handmatige functionele en visuele controle
+- Hulpmiddelen: Chrome DevTools en toetsenbord
+
+Gecontroleerde bestanden:
+
+- `code/werkenbij.html`
+- `code/css/style.css`
+- `code/javascript/script.js`
+
+### 12.8.3 Overzicht testscenario's
+
+| Test-ID | Testscenario | Resultaat |
+|---|---|---|
+| 12.8E1 | Responsive weergave 320 × 568 px | Geslaagd |
+| 12.8E2 | Responsive weergave 768 × 1024 px | Geslaagd |
+| 12.8E3 | Responsive weergave 1440 × 900 px | Geslaagd |
+| 12.8E4 | Sollicitatielink en toetsenbordfocus | Geslaagd |
+| 12.8E5 | JavaScript-consolecontrole | Geslaagd |
+
+### 12.8.4 Test 12.8E1 – Responsive weergave 320 px
+
+**Verwacht resultaat:**
+
+De pagina wordt op een klein mobiel scherm correct weergegeven,
+zonder horizontale overflow of onleesbare onderdelen.
+
+**Werkelijk resultaat:**
+
+- De header en het logo worden correct weergegeven.
+- De toegankelijkheidsknoppen staan onder elkaar.
+- De navigatie wordt weergegeven in één kolom.
+- De teksten en opsommingen blijven leesbaar.
+- Het e-mailadres past binnen de beschikbare ruimte.
+- De footer blijft leesbaar.
+- Er is geen zichtbare horizontale overflow.
+
+**Status: Geslaagd**
+
+#### Testbewijzen
+
+![12.8E1a - Mobiele header](docs/testing/upgrade-1.0-eindcontrole/12.8-werkenbij-eindcontrole/12.8E1a-werkenbij-responsive-320px-header-geslaagd.png)
+
+![12.8E1b - Mobiele navigatie](docs/testing/upgrade-1.0-eindcontrole/12.8-werkenbij-eindcontrole/12.8E1b-werkenbij-responsive-320px-navigatie-geslaagd.png)
+
+![12.8E1c - Mobiele inhoud](docs/testing/upgrade-1.0-eindcontrole/12.8-werkenbij-eindcontrole/12.8E1c-werkenbij-responsive-320px-inhoud-geslaagd.png)
+
+![12.8E1d - Mobiele sollicitatie en footer](docs/testing/upgrade-1.0-eindcontrole/12.8-werkenbij-eindcontrole/12.8E1d-werkenbij-responsive-320px-sollicitatie-footer-geslaagd.png)
+
+### 12.8.5 Test 12.8E2 – Responsive weergave 768 px
+
+**Verwacht resultaat:**
+
+De pagina past zich correct aan de schermbreedte van een tablet aan.
+
+**Werkelijk resultaat:**
+
+- De header en het logo worden correct weergegeven.
+- De toegankelijkheidsknoppen staan naast elkaar.
+- De navigatie wordt weergegeven in twee kolommen.
+- De teksten en opsommingen blijven leesbaar.
+- De sollicitatielink wordt correct weergegeven.
+- De footer wordt op één rij weergegeven.
+- Er is geen zichtbare horizontale overflow.
+
+De relatief grote sticky header op tablets blijft een bekend
+verbeterpunt voor een toekomstige upgrade.
+
+**Status: Geslaagd**
+
+#### Testbewijzen
+
+![12.8E2a - Tablet header en navigatie](docs/testing/upgrade-1.0-eindcontrole/12.8-werkenbij-eindcontrole/12.8E2a-werkenbij-responsive-768px-header-navigatie-geslaagd.png)
+
+![12.8E2b - Tablet inhoud](docs/testing/upgrade-1.0-eindcontrole/12.8-werkenbij-eindcontrole/12.8E2b-werkenbij-responsive-768px-inhoud-geslaagd.png)
+
+![12.8E2c - Tablet sollicitatie en footer](docs/testing/upgrade-1.0-eindcontrole/12.8-werkenbij-eindcontrole/12.8E2c-werkenbij-responsive-768px-sollicitatie-footer-geslaagd.png)
+
+### 12.8.6 Test 12.8E3 – Responsive weergave 1440 px
+
+**Verwacht resultaat:**
+
+De pagina wordt op een desktopscherm overzichtelijk weergegeven,
+met behoud van de CozyBrew-huisstijl.
+
+**Werkelijk resultaat:**
+
+- De header wordt horizontaal uitgelijnd.
+- Alle zes navigatieknoppen staan naast elkaar.
+- De titels, teksten en opsommingen zijn goed leesbaar.
+- De sollicitatielink is duidelijk zichtbaar.
+- De footer wordt correct weergegeven.
+- Er is geen zichtbare horizontale overflow.
+
+**Status: Geslaagd**
+
+#### Testbewijzen
+
+![12.8E3a - Desktop header en inhoud](docs/testing/upgrade-1.0-eindcontrole/12.8-werkenbij-eindcontrole/12.8E3a-werkenbij-responsive-1440px-header-inhoud-geslaagd.png)
+
+![12.8E3b - Desktop sollicitatie en footer](docs/testing/upgrade-1.0-eindcontrole/12.8-werkenbij-eindcontrole/12.8E3b-werkenbij-responsive-1440px-sollicitatie-footer-geslaagd.png)
+
+### 12.8.7 Test 12.8E4 – Sollicitatielink en toetsenbordfocus
+
+**Verwacht resultaat:**
+
+De sollicitatielink is bereikbaar via het toetsenbord,
+heeft een zichtbare focusindicatie en opent bij activering
+het ingestelde e-mailprogramma met het juiste ontvangstadres.
+
+**Werkelijk resultaat:**
+
+- De sollicitatielink is bereikbaar via de Tab-toets.
+- De focusrand rondom het e-mailadres is duidelijk zichtbaar.
+- De Enter-toets activeert de `mailto:`-link.
+- Het ingestelde e-mailprogramma wordt geopend.
+- `management@cozybrew.nl` wordt automatisch als ontvanger ingevuld.
+
+Er is geen daadwerkelijke e-mailverzending uitgevoerd.
+
+De test controleert het openen van het e-mailprogramma en
+het invullen van de ontvanger, niet de aflevering van e-mail.
+
+**Status: Geslaagd**
+
+#### Testbewijzen
+
+![12.8E4a - Zichtbare toetsenbordfocus](docs/testing/upgrade-1.0-eindcontrole/12.8-werkenbij-eindcontrole/12.8E4a-werkenbij-toetsenbordfocus-sollicitatielink-geslaagd.png)
+
+![12.8E4b - Werking mailto-link](docs/testing/upgrade-1.0-eindcontrole/12.8-werkenbij-eindcontrole/12.8E4b-werkenbij-sollicitatielink-mailto-geslaagd.png)
+
+#### Privacy
+
+Bij het opslaan van het testbewijs moet het persoonlijke
+e-mailadres van de afzender onleesbaar worden gemaakt.
+
+Hiermee wordt voorkomen dat persoonlijke gegevens onnodig
+worden opgenomen in de GitHub-repository.
+
+### 12.8.8 Test 12.8E5 – JavaScript-consolecontrole
+
+**Verwacht resultaat:**
+
+De gedeelde JavaScript-functionaliteit wordt correct uitgevoerd
+zonder zichtbare fouten afkomstig uit de CozyBrew-projectcode.
+
+**Werkelijk resultaat:**
+
+- De huidige datum wordt correct bepaald.
+- De weekdag wordt correct weergegeven.
+- De openingstijden worden correct berekend.
+- Er zijn geen zichtbare fouten afkomstig uit `script.js`.
+
+Console-uitvoer:
+
+- Het is vandaag woensdag (9-12-2026).
+- Vandaag zijn we open van 12:00 tot 18:00.
+
+De bekende Permissions Policy-melding vanuit `NSSS_CS.js`
+is nog aanwezig. Deze melding verwijst niet naar een van
+de eigen CozyBrew-scriptbestanden. De exacte herkomst is
+tijdens deze eindcontrole niet opnieuw vastgesteld.
+
+**Status: Geslaagd**
+
+#### Testbewijs
+
+![12.8E5 - Consolecontrole](docs/testing/upgrade-1.0-eindcontrole/12.8-werkenbij-eindcontrole/12.8E5-werkenbij-consolecontrole-geslaagd.png)
+
+### 12.8.9 Dark-Mode en toegankelijkheid
+
+De werking van Dark-Mode en Makkelijker lezen is eerder
+gecontroleerd en gedocumenteerd in hoofdstuk 11.
+
+Deze controles zijn daarom niet opnieuw als afzonderlijke
+testscenario's uitgevoerd binnen deze eindcontrole.
+
+### 12.8.10 Uitgevoerde correcties
+
+Tijdens deze eindcontrole zijn geen functionele of visuele
+problemen vastgesteld die een directe codewijziging vereisen.
+
+Er zijn daarom geen wijzigingen uitgevoerd in:
+
+- HTML
+- CSS
+- JavaScript
+
+De bestaande implementatie blijft behouden.
+
+### 12.8.11 Samenvatting testresultaten
+
+| Onderdeel | Aantal |
+|---|---:|
+| Uitgevoerde testscenario's | 5 |
+| Geslaagde testscenario's | 5 |
+| Mislukte testscenario's | 0 |
+| Screenshots | 12 |
+| Vastgestelde blokkerende bugs | 0 |
+| Codewijzigingen | 0 |
+| Slagingspercentage | 100% |
+
+### 12.8.12 Conclusie
+
+De pagina Werken bij heeft alle vijf geplande
+eindcontroles succesvol doorstaan.
+
+De responsive weergave, toetsenbordtoegankelijkheid,
+sollicitatielink en gedeelde JavaScript-functionaliteit
+functioneren binnen de geteste scenario's zoals verwacht.
+
+De bestaande vormgeving en functionaliteit blijven behouden.
+
+De pagina Werken bij is hiermee functioneel afgerond
+voor CozyBrew Upgrade 1.0.
+
+**Eindstatus: Afgerond – Geslaagd.**
