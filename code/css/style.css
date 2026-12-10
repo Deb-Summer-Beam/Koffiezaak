@@ -508,17 +508,9 @@ footer {
   }
 }
 
-/* Pauzeren wanneer de muis over de foto's staat */
 .koffie-carrousel:hover .koffie-carrousel-baan,
 .koffie-carrousel:focus-within .koffie-carrousel-baan {
   animation-play-state: paused;
-}
-
-/* Minder beweging voor bezoekers die dit instellen */
-@media (prefers-reduced-motion: reduce) {
-  .koffie-carrousel-baan {
-    animation: none;
-  }
 }
 
 /* Pagina Bestelling */
