@@ -3070,3 +3070,65 @@ De contactpagina is hiermee functioneel afgerond
 voor CozyBrew Upgrade 1.0.
 
 **Eindstatus: Afgerond – Geslaagd.**
+
+## 12.9 Verbetering zichtbaarheid logo in Dark-Mode
+
+### 12.9.1 Aanleiding
+
+Tijdens een aanvullende gebruikersobservatie is vastgesteld
+dat het CozyBrew-logo in Dark-Mode onvoldoende opvalt
+tegen de donkere achtergrond.
+
+### 12.9.2 Uitgevoerde verbetering
+
+Datum: 10 december 2026
+
+Gewijzigd bestand: `code/css/style.css`
+
+```css
+/* Logo beter zichtbaar in dark-mode */
+body.donker .logo {
+    filter: brightness(1.7);
+}
+```
+
+Met het CSS-filter `brightness(1.7)` wordt de helderheid
+van het logo verhoogd naar 170% van de oorspronkelijke
+helderheid.
+
+Het filter wordt uitsluitend toegepast wanneer de klasse
+`donker` actief is op het body-element.
+
+Hierdoor blijft de oorspronkelijke logoafbeelding behouden
+en zijn geen aanvullende HTML- of JavaScript-wijzigingen nodig.
+
+### 12.9.3 Testresultaten
+
+| Test-ID | Controle | Resultaat |
+|---|---|---|
+| 12.9E1a | Verhoogde helderheid in Dark-Mode | Geslaagd |
+| 12.9E1b | Oorspronkelijke kleuren in Light-Mode | Geslaagd |
+| 12.9E1c | Werking op andere pagina's | Geslaagd |
+
+De verbeterde weergave is handmatig gecontroleerd op
+alle zes pagina's van CozyBrew.
+
+### 12.9.4 Testbewijzen
+
+![12.9E1a - Verbeterd logo in Dark-Mode](docs/testing/upgrade-1.0-eindcontrole/12.9-logo-darkmode/12.9E1a-logo-darkmode-helderheid-geslaagd.png)
+
+![12.9E1b - Origineel logo in Light-Mode](docs/testing/upgrade-1.0-eindcontrole/12.9-logo-darkmode/12.9E1b-logo-lightmode-origineel-geslaagd.png)
+
+![12.9E1c - Dark-Mode op andere pagina](docs/testing/upgrade-1.0-eindcontrole/12.9-logo-darkmode/12.9E1c-logo-darkmode-andere-pagina-geslaagd.png)
+
+### 12.9.5 Conclusie
+
+Het CozyBrew-logo is beter zichtbaar in Dark-Mode,
+met behoud van de oorspronkelijke huisstijl.
+
+De verbetering is gerealiseerd met één CSS-regel
+en zonder duplicatie van afbeeldingen of programmacode.
+
+Alle drie de aanvullende controles zijn geslaagd.
+
+**Eindstatus: Afgerond – Geslaagd.**

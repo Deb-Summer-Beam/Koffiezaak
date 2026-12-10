@@ -278,7 +278,10 @@ body.donker {
   background-color: #1E1410;
   color: #F0E1CC;
 }
-
+/* Logo beter zichtbaar in dark-mode */
+body.donker .logo {
+    filter: brightness(1.7);
+}
 body.donker header {
   background-color: #2E1F17;
 }
