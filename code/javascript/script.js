@@ -265,11 +265,28 @@ if (contactSubmitForm) {
     contactSubmitForm.addEventListener('submit', submitButton);
 }
 
-
 function submitButton(event) {
     event.preventDefault();
+
+    const naamVeld = document.getElementById("naam-input");
+    const berichtVeld =document.getElementById("bericht-input");
+    const contactStatus = document.getElementById("contact-form-status");
+
+    //Naam met alleen spaties afvangen
+    if (naamVeld.value.trim() === "") {
+        contactStatus.textContent = "Vul alstublieft uw naam in";
+        naamVeld.focus();
+        return;
+    }
+    //Bericht met alleen spaties afvangen
+    if (berichtVeld.value.trim() === "") {
+        contactStatus.textContent = "Vul alstubieft een bericht in";
+        berichtVeld.focus();
+        return;
+    }
+    //Formulier leegmaken na succesvolle verwerking
     contactSubmitForm.reset();
-    document.querySelector('#contact-form-status').textContent = "Bericht is succesvol verzonden";
+    contactStatus.textContent = "Bericht is succesvol verwerkt (demonstratie).";
 }
 
 const koffieFoto = document.querySelector(".koffie-foto");

@@ -2469,3 +2469,604 @@ De pagina Werken bij is hiermee functioneel afgerond
 voor CozyBrew Upgrade 1.0.
 
 **Eindstatus: Afgerond – Geslaagd.**
+
+## 12.7 Functionele eindcontrole – Contactpagina
+
+### 12.7.1 Doel van de eindcontrole
+
+Het doel van deze eindcontrole is vaststellen of de contactpagina
+binnen CozyBrew Upgrade 1.0 correct functioneert, responsive wordt
+weergegeven en toegankelijk is via het toetsenbord.
+
+Daarnaast wordt gecontroleerd of het contactformulier ongeldige
+invoer tegenhoudt en na geldige invoer correct wordt verwerkt.
+
+### 12.7.2 Testomgeving
+
+- Testdatum: 10 december 2026
+- Project: CozyBrew Upgrade 1.0
+- Branch: `debora/cozy-brew-upgrade-1.0`
+- Browser: Google Chrome
+- Testmethode: handmatige functionele en visuele controle
+- Hulpmiddelen: Chrome DevTools, toetsenbord en Visual Studio Code
+
+Gecontroleerde bestanden:
+
+- `code/contact.html`
+- `code/css/style.css`
+- `code/javascript/script.js`
+
+### 12.7.3 Analyse bestaande implementatie
+
+De contactpagina bestaat uit twee onderdelen:
+
+- Contactgegevens met adres en e-maillink.
+- Contactformulier met naam, e-mailadres en bericht.
+
+Het contactformulier maakt gebruik van HTML-validatie:
+
+| Veld | HTML-validatie |
+|---|---|
+| Naam | `type="text"` en `required` |
+| E-mailadres | `type="email"` en `required` |
+| Bericht | `textarea` en `required` |
+
+De verwerking van het formulier vindt plaats in de gedeelde
+JavaScript-functie `submitButton()` in `script.js`.
+
+Het contactformulier is momenteel een frontendsimulatie.
+Er wordt geen daadwerkelijk bericht naar een server of
+e-mailadres verstuurd.
+
+Backendverwerking staat gepland voor Upgrade 2.0.
+
+### 12.7.4 Overzicht testscenario's
+
+| Test-ID | Testscenario | Eindresultaat |
+|---|---|---|
+| 12.7E1 | Responsive 320 × 568 px | Geslaagd |
+| 12.7E2 | Responsive 768 × 1024 px | Geslaagd |
+| 12.7E3 | Responsive 1440 × 900 px | Geslaagd |
+| 12.7E4a | Validatie lege velden | Geslaagd |
+| 12.7E4b | Validatie ongeldig e-mailadres | Geslaagd |
+| 12.7E4c | Validatie naam met alleen spaties | Geslaagd na correctie |
+| 12.7E4d | Validatie bericht met alleen spaties | Geslaagd na correctie |
+| 12.7E5 | Geldige invoer, bevestiging en reset | Geslaagd |
+| 12.7E6 | E-maillink en toetsenbordfocus | Geslaagd |
+| 12.7E7 | JavaScript-consolecontrole | Geslaagd |
+
+### 12.7.5 Test 12.7E1 – Responsive weergave 320 px
+
+**Verwacht resultaat:**
+
+De contactpagina wordt correct weergegeven op een klein
+mobiel scherm, zonder horizontale overflow of onleesbare onderdelen.
+
+**Werkelijk resultaat:**
+
+- De header en het logo worden correct weergegeven.
+- De toegankelijkheidsknoppen staan onder elkaar.
+- De navigatie wordt weergegeven in één kolom.
+- De contactkaarten staan onder elkaar.
+- De contactgegevens zijn goed leesbaar.
+- De invoervelden passen binnen de beschikbare ruimte.
+- De Verstuurknop en footer worden correct weergegeven.
+- Er is geen zichtbare horizontale overflow.
+
+**Status: Geslaagd**
+
+#### Testbewijzen
+
+![12.7E1a - Mobiele header](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E1a-contactpagina-responsive-320px-header-geslaagd.png)
+
+![12.7E1b - Mobiele navigatie](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E1b-contactpagina-responsive-320px-navigatie-geslaagd.png)
+
+![12.7E1c - Mobiele contactgegevens](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E1c-contactpagina-responsive-320px-contactgegevens-geslaagd.png)
+
+![12.7E1d - Mobiel formulier en footer](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E1d-contactpagina-responsive-320px-formulier-footer-geslaagd.png)
+
+### 12.7.6 Test 12.7E2 – Responsive weergave 768 px
+
+**Verwacht resultaat:**
+
+De contactpagina past zich correct aan de schermbreedte
+van een tablet aan.
+
+**Werkelijk resultaat:**
+
+- De header en het logo worden correct weergegeven.
+- De toegankelijkheidsknoppen staan naast elkaar.
+- De navigatie wordt weergegeven in twee kolommen.
+- De contactgegevens en het contactformulier staan naast elkaar.
+- Beide contactkaarten zijn gelijkmatig uitgelijnd.
+- De invoervelden passen binnen de beschikbare ruimte.
+- De footer wordt op één rij weergegeven.
+- Er is geen zichtbare horizontale overflow.
+
+De relatief grote sticky header op tablets blijft een bekend
+verbeterpunt voor een toekomstige upgrade.
+
+**Status: Geslaagd**
+
+#### Testbewijzen
+
+![12.7E2a - Tablet header en navigatie](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E2a-contactpagina-responsive-768px-header-navigatie-geslaagd.png)
+
+![12.7E2b - Tablet contactkaarten](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E2b-contactpagina-responsive-768px-contactkaarten-geslaagd.png)
+
+![12.7E2c - Tablet formulier en footer](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E2c-contactpagina-responsive-768px-formulier-footer-geslaagd.png)
+
+### 12.7.7 Test 12.7E3 – Responsive weergave 1440 px
+
+**Verwacht resultaat:**
+
+De contactpagina wordt op een desktopscherm overzichtelijk
+weergegeven met behoud van de CozyBrew-huisstijl.
+
+**Werkelijk resultaat:**
+
+- De header wordt horizontaal uitgelijnd.
+- Alle zes navigatieknoppen staan naast elkaar.
+- Beide contactkaarten staan naast elkaar.
+- De invoervelden en Verstuurknop worden correct weergegeven.
+- De footer wordt op één rij weergegeven.
+- Er is geen zichtbare horizontale overflow.
+
+**Status: Geslaagd**
+
+#### Testbewijzen
+
+![12.7E3a - Desktop header en contactkaarten](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E3a-contactpagina-responsive-1440px-header-contactkaarten-geslaagd.png)
+
+![12.7E3b - Desktop formulier en footer](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E3b-contactpagina-responsive-1440px-formulier-footer-geslaagd.png)
+
+### 12.7.8 Test 12.7E4 – Formuliervalidatie
+
+#### 12.7E4a – Lege verplichte velden
+
+**Verwacht resultaat:**
+
+Een volledig leeg contactformulier mag niet worden verwerkt.
+
+**Werkelijk resultaat:**
+
+- De browser blokkeert de formulierverwerking.
+- De focus gaat naar het eerste verplichte invoerveld.
+- De melding "Vul dit veld in" verschijnt.
+
+De HTML-validatie met `required` functioneert correct
+voor deze testsituatie.
+
+**Status: Geslaagd**
+
+![12.7E4a - Validatie lege velden](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E4a-contactpagina-validatie-lege-velden-geslaagd.png)
+
+#### 12.7E4b – Ongeldig e-mailadres
+
+**Verwacht resultaat:**
+
+Een e-mailadres zonder @-teken wordt geweigerd.
+
+**Werkelijk resultaat:**
+
+- De browser herkent het ongeldige e-mailadres.
+- Een validatiemelding over het ontbrekende @-teken verschijnt.
+- De focus gaat naar het e-mailveld.
+- De overige ingevoerde gegevens blijven behouden.
+- Het formulier wordt niet verwerkt.
+
+De HTML-validatie met `type="email"` functioneert correct
+voor deze ongeldige invoer.
+
+**Status: Geslaagd**
+
+![12.7E4b - Validatie ongeldig e-mailadres](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E4b-contactpagina-validatie-email-geslaagd.png)
+
+#### 12.7E4c – Naam met alleen spaties
+
+**Testgegevens:**
+
+- Naam: vijf spaties.
+- E-mailadres: geldig formaat.
+- Bericht: geldig ingevuld.
+
+**Verwacht resultaat:**
+
+Een naam die uitsluitend uit spaties bestaat, mag niet
+als geldige invoer worden geaccepteerd.
+
+**Werkelijk resultaat vóór correctie:**
+
+Het formulier accepteert de invoer en toont onterecht
+een succesmelding.
+
+**Status vóór correctie: Mislukt**
+
+![12.7E4c - Naamvalidatie vóór correctie](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E4c-contactpagina-validatie-naam-alleen-spaties-mislukt-voor.png)
+
+**Oorzaak:**
+
+De bestaande HTML-validatie met `required` controleert
+of het veld een waarde bevat. Spaties worden daarbij
+niet automatisch als lege invoer behandeld.
+
+Een aanvullende JavaScript-controle met `.trim()` ontbrak.
+
+**Werkelijk resultaat na correctie:**
+
+- De naam met alleen spaties wordt geweigerd.
+- De melding "Vul alstublieft uw naam in" verschijnt.
+- De focus gaat terug naar het naamveld.
+- De overige ingevoerde gegevens blijven behouden.
+- Het formulier wordt niet verwerkt.
+
+**Status na correctie: Geslaagd**
+
+![12.7E4c - Naamvalidatie na correctie](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E4c-contactpagina-validatie-naam-alleen-spaties-geslaagd-na.png)
+
+#### 12.7E4d – Bericht met alleen spaties
+
+**Testgegevens:**
+
+- Naam: geldig ingevuld.
+- E-mailadres: geldig formaat.
+- Bericht: vijf spaties.
+
+**Verwacht resultaat:**
+
+Een bericht dat uitsluitend uit spaties bestaat, mag
+niet als geldige invoer worden geaccepteerd.
+
+**Werkelijk resultaat vóór correctie:**
+
+- Het bericht met alleen spaties wordt geaccepteerd.
+- Alle invoervelden worden leeggemaakt.
+- Er verschijnt onterecht een succesmelding.
+
+**Status vóór correctie: Mislukt**
+
+![12.7E4d - Berichtvalidatie vóór correctie](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E4d-contactpagina-validatie-bericht-alleen-spaties-mislukt-voor.png)
+
+**Oorzaak:**
+
+Ook bij het berichtveld ontbrak een aanvullende
+JavaScript-validatie met `.trim()`.
+
+**Werkelijk resultaat na correctie:**
+
+- Het bericht met alleen spaties wordt geweigerd.
+- De melding "Vul alstublieft een bericht in" verschijnt.
+- De focus gaat terug naar het berichtveld.
+- Naam en e-mailadres blijven behouden.
+- Het formulier wordt niet verwerkt.
+
+**Status na correctie: Geslaagd**
+
+![12.7E4d - Berichtvalidatie na correctie](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E4d-contactpagina-validatie-bericht-alleen-spaties-geslaagd-na.png)
+
+### 12.7.9 JavaScript-correctie en debugging
+
+Tijdens de formuliervalidatie zijn twee problemen vastgesteld:
+
+1. Een naam met alleen spaties werd geaccepteerd.
+2. Een bericht met alleen spaties werd geaccepteerd.
+
+Beide problemen zijn opgelost in:
+
+`code/javascript/script.js`
+
+#### Oorspronkelijke implementatie
+
+```javascript
+function submitButton(event) {
+    event.preventDefault();
+    contactSubmitForm.reset();
+    document.querySelector('#contact-form-status').textContent =
+        "Bericht is succesvol verzonden";
+}
+```
+
+De oorspronkelijke functie voorkwam de standaardverzending,
+maakte het formulier leeg en toonde een succesmelding.
+
+Er was echter geen aanvullende controle op invoer die
+uitsluitend uit witruimte bestond.
+
+#### Gecorrigeerde implementatie
+
+```javascript
+function submitButton(event) {
+    event.preventDefault();
+
+    const naamVeld = document.getElementById("naam-input");
+    const berichtVeld = document.getElementById("bericht-input");
+    const contactStatus = document.getElementById("contact-form-status");
+
+    // Naam met alleen spaties afvangen
+    if (naamVeld.value.trim() === "") {
+        contactStatus.textContent = "Vul alstublieft uw naam in";
+        naamVeld.focus();
+        return;
+    }
+
+    // Bericht met alleen spaties afvangen
+    if (berichtVeld.value.trim() === "") {
+        contactStatus.textContent = "Vul alstublieft een bericht in";
+        berichtVeld.focus();
+        return;
+    }
+
+    // Formulier leegmaken na succesvolle verwerking
+    contactSubmitForm.reset();
+    contactStatus.textContent =
+        "Bericht is succesvol verwerkt (demonstratie).";
+}
+```
+
+#### Toegepaste JavaScript-technieken
+
+| Techniek | Functie |
+|---|---|
+| `event.preventDefault()` | Voorkomt standaardverzending van het formulier. |
+| `getElementById()` | Haalt het betreffende HTML-element op. |
+| `.value` | Leest de ingevoerde waarde uit. |
+| `.trim()` | Verwijdert witruimte aan het begin en einde van een string. |
+| `=== ""` | Controleert of de waarde na trimmen leeg is. |
+| `textContent` | Toont een tekstmelding zonder HTML te interpreteren. |
+| `focus()` | Verplaatst de focus naar het ongeldige invoerveld. |
+| `return` | Stopt de verdere uitvoering van de functie. |
+| `reset()` | Zet het formulier terug naar de oorspronkelijke waarden. |
+
+Door gebruik te maken van een early return wordt verdere
+formulierverwerking bij ongeldige invoer voorkomen.
+
+Het formulier wordt pas leeggemaakt wanneer de aanvullende
+JavaScript-validatie succesvol is doorlopen.
+
+#### Debugging tijdens de implementatie
+
+Tijdens het invoeren van de correctie zijn twee onjuiste
+codeaanvullingen ontstaan.
+
+| Onjuiste code | Correcte code |
+|---|---|
+| `naamVeld.ariaValueMax.trim()` | `naamVeld.value.trim()` |
+| `contactSubmitForm.requestFullscreen()` | `contactSubmitForm.reset()` |
+
+De eigenschap `ariaValueMax` leest niet de ingevoerde naam uit.
+Het aanroepen van `.trim()` op een ontbrekende waarde kan
+een TypeError veroorzaken en de functie onderbreken.
+
+De methode `requestFullscreen()` is bedoeld voor volledige
+schermweergave en maakt het formulier niet leeg.
+
+Beide onjuiste codeaanvullingen zijn gecorrigeerd.
+Daarna zijn de betreffende testscenario's opnieuw uitgevoerd.
+
+#### Verduidelijking succesmelding
+
+De oorspronkelijke melding:
+
+"Bericht is succesvol verzonden"
+
+is vervangen door:
+
+"Bericht is succesvol verwerkt (demonstratie)."
+
+Hiermee wordt duidelijk gemaakt dat de huidige implementatie
+een frontendsimulatie is en nog geen daadwerkelijke
+berichtverzending uitvoert.
+
+### 12.7.10 Test 12.7E5 – Geldige invoer, bevestiging en reset
+
+**Verwacht resultaat:**
+
+Na het corrigeren van ongeldige invoer moet de gebruiker
+het contactformulier alsnog succesvol kunnen verwerken,
+zonder de pagina opnieuw te laden.
+
+**Werkelijk resultaat:**
+
+- De gebruiker corrigeert het berichtveld.
+- Geldige invoer wordt geaccepteerd.
+- De eerdere foutmelding wordt vervangen door een succesmelding.
+- Alle drie de invoervelden worden leeggemaakt.
+- De gebruiker kan na een validatiefout succesvol verder.
+
+De volgende bevestiging verschijnt:
+
+"Bericht is succesvol verwerkt (demonstratie)."
+
+**Status: Geslaagd**
+
+#### Testbewijs
+
+![12.7E5 - Succesvolle verwerking en reset](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E5-contactpagina-bevestiging-reset-geslaagd.png)
+
+### 12.7.11 Test 12.7E6 – E-maillink en toetsenbordfocus
+
+#### 12.7E6a – Toetsenbordfocus e-maillink
+
+**Verwacht resultaat:**
+
+De e-maillink is bereikbaar via het toetsenbord en
+heeft een zichtbare focusindicatie.
+
+**Werkelijk resultaat:**
+
+- De e-maillink is bereikbaar via toetsenbordnavigatie.
+- De focusrand rondom het e-mailadres is zichtbaar.
+- Het e-mailadres blijft leesbaar.
+
+**Status: Geslaagd**
+
+![12.7E6a - Toetsenbordfocus e-maillink](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E6a-contactpagina-toetsenbordfocus-email-geslaagd.png)
+
+#### 12.7E6b – Werking mailto-link
+
+**Verwacht resultaat:**
+
+Bij activering van de e-maillink met de Enter-toets
+wordt het ingestelde e-mailprogramma geopend met het
+juiste ontvangstadres.
+
+**Werkelijk resultaat:**
+
+- De Enter-toets activeert de `mailto:`-link.
+- Het e-mailprogramma wordt geopend.
+- `info@cozybrew.nl` wordt automatisch als ontvanger ingevuld.
+
+Er is geen daadwerkelijke e-mailverzending uitgevoerd.
+
+De test controleert het openen van het e-mailprogramma
+en het invullen van de ontvanger, niet de aflevering
+van e-mail.
+
+**Status: Geslaagd**
+
+![12.7E6b - Werking mailto-link](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E6b-contactpagina-mailto-geslaagd.png)
+
+#### Privacy
+
+Bij het maken van het testbewijs is bewust rekening
+gehouden met de bescherming van persoonsgegevens.
+
+Het persoonlijke e-mailadres van de afzender is niet
+zichtbaar in het opgeslagen screenshot.
+
+#### 12.7E6c – Toetsenbordfocus Verstuurknop
+
+**Verwacht resultaat:**
+
+De Verstuurknop is bereikbaar via de Tab-toets en
+heeft een zichtbare focusindicatie.
+
+**Werkelijk resultaat:**
+
+- De knop is bereikbaar via het toetsenbord.
+- De focusrand is duidelijk zichtbaar.
+- De tekst op de knop blijft leesbaar.
+
+De aanvankelijke twijfel over de zichtbaarheid van de
+toetsenbordfocus is met een aanvullende controle weggenomen.
+
+Er was geen CSS-correctie nodig.
+
+**Status: Geslaagd**
+
+![12.7E6c - Toetsenbordfocus Verstuurknop](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E6c-contactpagina-toetsenbordfocus-verstuurknop-geslaagd.png)
+
+### 12.7.12 Test 12.7E7 – JavaScript-consolecontrole
+
+**Verwacht resultaat:**
+
+De gedeelde JavaScript-functionaliteit en de aangepaste
+contactformulierverwerking worden uitgevoerd zonder
+zichtbare fouten afkomstig uit de CozyBrew-projectcode.
+
+**Werkelijk resultaat:**
+
+- De huidige datum wordt correct bepaald.
+- De weekdag wordt correct weergegeven.
+- De openingstijden worden correct berekend.
+- Het contactformulier wordt succesvol verwerkt.
+- De invoervelden worden leeggemaakt.
+- De succesmelding wordt correct weergegeven.
+- Er zijn geen zichtbare fouten afkomstig uit `script.js`.
+
+Console-uitvoer:
+
+- Het is vandaag donderdag (10-12-2026).
+- Vandaag zijn we open van 12:00 tot 21:00.
+
+De volgende bekende consolemeldingen zijn nog aanwezig:
+
+- `NSSS_CS.js`: Permissions Policy violation.
+- `ContentIsolatedWorld.js`: CS WAX not initialized.
+
+Deze meldingen verwijzen niet naar de eigen
+CozyBrew-scriptbestanden. De exacte herkomst is tijdens
+deze eindcontrole niet opnieuw vastgesteld.
+
+**Status: Geslaagd**
+
+#### Testbewijs
+
+![12.7E7 - Consolecontrole na correctie](docs/testing/upgrade-1.0-eindcontrole/12.7-contactpagina-eindcontrole/12.7E7-contactpagina-consolecontrole-geslaagd.png)
+
+### 12.7.13 Dark-Mode en toegankelijkheid
+
+De werking van Dark-Mode en Makkelijker lezen is eerder
+gecontroleerd en gedocumenteerd in hoofdstuk 11.
+
+Deze controles zijn daarom niet opnieuw als afzonderlijke
+testscenario's uitgevoerd binnen deze eindcontrole.
+
+De toetsenbordfocus van de e-maillink en de Verstuurknop
+is tijdens deze eindcontrole wel afzonderlijk gecontroleerd.
+
+### 12.7.14 Aandachtspunten voor toekomstige verbeteringen
+
+Tijdens de eindcontrole zijn de volgende niet-blokkerende
+aandachtspunten vastgesteld:
+
+- De navigatie op de contactpagina bevat geen emoji's,
+  terwijl andere pagina's deze wel bevatten.
+- De sticky header neemt op tablets relatief veel
+  schermruimte in beslag.
+- De statusmeldingen kunnen in een toekomstige upgrade
+  verder worden verbeterd met toegankelijke live regions
+  en afzonderlijke fout- en successtijlen.
+- Daadwerkelijke berichtverzending en server-side validatie
+  worden meegenomen in Upgrade 2.0.
+
+Deze punten vereisen geen directe wijziging binnen de
+huidige functionele eindcontrole.
+
+### 12.7.15 Samenvatting testresultaten
+
+| Onderdeel | Aantal |
+|---|---:|
+| Geplande hoofdtestgroepen | 7 |
+| Geslaagde hoofdtestgroepen | 7 |
+| Aanvankelijk mislukte validatiescenario's | 2 |
+| Succesvolle hertesten | 2 |
+| Resterende mislukte testscenario's | 0 |
+| Screenshots | 20 |
+| Vastgestelde en opgeloste validatieproblemen | 2 |
+| Gewijzigde JavaScript-bestanden | 1 |
+| Gewijzigde HTML-bestanden | 0 |
+| Gewijzigde CSS-bestanden | 0 |
+| Slagingspercentage hoofdtestgroepen | 100% |
+
+De bestaande HTML-validatie is vóór de JavaScript-correctie
+getest. De HTML-validatieregels zijn ongewijzigd gebleven.
+
+De twee vastgestelde JavaScript-validatieproblemen zijn
+na correctie afzonderlijk opnieuw getest.
+
+### 12.7.16 Conclusie
+
+De contactpagina heeft alle zeven geplande hoofdtestgroepen
+succesvol doorstaan.
+
+Tijdens de eindcontrole zijn twee validatieproblemen
+vastgesteld waarbij invoer met alleen spaties ten onrechte
+werd geaccepteerd.
+
+Beide problemen zijn opgelost door aanvullende
+JavaScript-validatie met `.trim()` en early returns.
+
+De daaropvolgende hertesten bevestigen dat ongeldige
+invoer wordt tegengehouden, foutmeldingen worden weergegeven
+en geldige invoer behouden blijft totdat het formulier
+succesvol wordt verwerkt.
+
+De responsive weergave, e-maillink, toetsenbordfocus
+en formulierverwerking functioneren binnen de geteste
+scenario's zoals verwacht.
+
+De contactpagina is hiermee functioneel afgerond
+voor CozyBrew Upgrade 1.0.
+
+**Eindstatus: Afgerond – Geslaagd.**
