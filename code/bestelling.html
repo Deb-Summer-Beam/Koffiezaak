@@ -34,20 +34,19 @@
 
   </header>
 
-  <!-- Navigatie onder de header -->
-  <nav class="koffie-navigatie" aria-label="Hoofdnavigatie">
-
+  <!-- Navigatie -->
+  <nav>
     <a href="index.html">Home</a>
     <a href="menu.html">Menu</a>
-    <a href="contact.html">Contact us</a>
+    <a href="contact.html">Contact</a>
     <a href="reservering.html">Reservering</a>
     <a href="werkenbij.html">Werken bij</a>
-    <a href="bestelling.html">Bestelling plaatsen</a>
+    <a href="bestelling.html">Bestellen</a>
   </nav>
 
 
   <main>
-    <h2 class="bestellingTitel">Plaats je bestelling</h2>
+    <h1>Plaats je bestelling</h1>
 
     <form id="bestelFormulier" novalidate>
 
@@ -101,7 +100,7 @@
         <div class="veld">
           <label for="plaats">Plaats:</label>
           <input type="text" id="plaats" name="plaats" required aria-describedby="plaats-fout">
-          <span id="plaats-fout" class="foutmelding" role="alert"></span> 
+          <span id="plaats-fout" class="foutmelding" role="alert"></span>
         </div>
       </div>
 
@@ -124,7 +123,7 @@
       <!-- Berekenen het totaal en toevoegen -->
       <div class="actieRij">
         <button type="button" id="toevoegenBtn">
-        Toevoegen aan bestelling
+          Toevoegen aan bestelling
         </button>
       </div>
 
@@ -136,10 +135,10 @@
 
       <div class="bestelActies">
         <button type="button" id="controleerBtn">
-         Controleer bestelling
+          Controleer bestelling
         </button>
         <button type="submit" id="bestelBtn">
-         Bestelling plaatsen
+          Bestelling plaatsen
         </button>
       </div>
 
@@ -147,17 +146,17 @@
       <div id="controleOverzicht"></div>
     </form>
   </main>
-    <footer>
-        <div class="footerInfo">
-            Hogeschoollaan 1, 4818CR Breda
-        </div>
-        <div class="footerInfo">
-            <a href="mailto:info@cozybrew.nl">info@cozybrew.nl</a>
-        </div>
-        <div class="footerInfo">
-            &copy;CozyBrew 
-        </div>
-    </footer>
+  <footer>
+    <div class="footerInfo">
+      Hogeschoollaan 1, 4818CR Breda
+    </div>
+    <div class="footerInfo">
+      <a href="mailto:info@cozybrew.nl">info@cozybrew.nl</a>
+    </div>
+    <div class="footerInfo">
+      &copy;CozyBrew
+    </div>
+  </footer>
 </body>
 
 </html>
