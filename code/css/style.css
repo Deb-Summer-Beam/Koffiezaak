@@ -1,6 +1,5 @@
 body {
   font-family: "Comic Neue", cursive;
-  color: #4B2915;
   line-height: 1.6;
   background-color: #EAD8BE;
   margin: 0;
@@ -178,10 +177,22 @@ main {
   max-width: 1150px;
   margin: 0 auto;
   padding: 60px 24px;
+  color: #4B2915;
 }
 
 footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 20%;
   text-align: center;
+  padding: 20px;
+  background-color: #D5B797;
+  color: #4B2915;
+}
+
+.footerInfo {
+  text-decoration: none;
 }
 
 .productenoverzicht {
