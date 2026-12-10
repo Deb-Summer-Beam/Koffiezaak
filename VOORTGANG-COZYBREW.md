@@ -3132,3 +3132,208 @@ en zonder duplicatie van afbeeldingen of programmacode.
 Alle drie de aanvullende controles zijn geslaagd.
 
 **Eindstatus: Afgerond – Geslaagd.**
+
+## 12.10 Algemene eindconclusie – CozyBrew Upgrade 1.0
+
+### 12.10.1 Projectstatus
+
+- Project: CozyBrew Upgrade 1.0
+- Ontwikkelaar: Debora Rodriguez
+- Afrondingsdatum: 10 december 2026
+- Branch: `debora/cozy-brew-upgrade-1.0`
+- Projecttype: Individuele doorontwikkeling
+
+### 12.10.2 Doelstelling
+
+Het doel van Upgrade 1.0 was het verbeteren van de bestaande
+CozyBrew-website op het gebied van vormgeving, gebruiksvriendelijkheid,
+toegankelijkheid, functionaliteit en onderhoudbaarheid.
+
+Hierbij is voortgebouwd op de bestaande implementatie,
+met behoud van de herkenbare CozyBrew-huisstijl.
+
+### 12.10.3 Gerealiseerde verbeteringen
+
+#### Vormgeving en responsive design
+
+- Consistente CozyBrew-huisstijl.
+- Verbeterde header, navigatie en footer.
+- Responsive weergave op mobiele apparaten, tablets en desktops.
+- Verbeterde productkaarten op de menukaart.
+- Responsive winkelwagen.
+- Verbeterde vormgeving van de formulieren.
+- Knoppenanimaties en visuele interactie.
+- Verbeterde zichtbaarheid van het logo in Dark-Mode.
+
+#### Toegankelijkheid
+
+- Dark-Mode op alle zes pagina's.
+- Functionaliteit voor makkelijker lezen.
+- Zichtbare toetsenbordfocus bij geteste interactieve elementen.
+- Leesbare invoervelden in Dark-Mode.
+- Controle van e-maillinks via het toetsenbord.
+
+#### Functionaliteit en gegevensverwerking
+
+- Centrale productgegevens via JSON.
+- Ophalen en verwerken van productgegevens met Fetch.
+- Dynamische weergave van producten.
+- Integratie tussen menukaart en bestelpagina.
+- Bewaren van winkelwagengegevens met sessionStorage.
+- Aanpassen van productaantallen.
+- Verwijderen van producten uit de winkelwagen.
+- Automatische prijsberekeningen.
+- Dynamische openingstijden.
+- Reserveringstijden op basis van de gekozen datum.
+- Controle op sluitingsdagen.
+- Bevestigingsmeldingen en formulierreset.
+
+#### Validatie en veiligere verwerking
+
+- HTML-validatie van verplichte invoervelden.
+- Aanvullende JavaScript-validatie.
+- Afvangen van invoer die uitsluitend uit spaties bestaat.
+- Afvangen van een leeggemaakt reserveringsdatumveld.
+- Gebruik van early returns bij ongeldige invoer.
+- Gebruik van textContent voor veilige tekstweergave.
+- Privacybewust omgaan met testgegevens en screenshots.
+
+### 12.10.4 Resultaten functionele eindcontrole
+
+| Pagina | Eindstatus |
+|---|---|
+| Homepage | Geslaagd |
+| Menukaart | Geslaagd |
+| Bestelpagina | Geslaagd |
+| Reserveringspagina | Geslaagd |
+| Contactpagina | Geslaagd |
+| Werken bij | Geslaagd |
+
+Ook de aanvullende controle van het logo in Dark-Mode
+is succesvol afgerond.
+
+Alle geplande pagina-eindcontroles zijn uitgevoerd.
+
+De tijdens deze controles vastgestelde problemen zijn
+gecorrigeerd en de betreffende scenario's zijn opnieuw getest.
+
+De testresultaten en bijbehorende testbewijzen zijn
+vastgelegd in hoofdstuk 12 en de bijbehorende testmappen.
+
+### 12.10.5 Ontwikkel- en testmethode
+
+Tijdens Upgrade 1.0 is iteratief gewerkt volgens
+de volgende stappen:
+
+1. Bestaande implementatie analyseren.
+2. Verwacht gedrag bepalen.
+3. Testscenario uitvoeren.
+4. Werkelijk resultaat vastleggen.
+5. Eventuele problemen onderzoeken.
+6. Gerichte correctie uitvoeren.
+7. Hertest uitvoeren.
+8. Testbewijzen en documentatie bijwerken.
+9. Wijzigingen controleren, committen en pushen.
+
+Hierbij is bewust gekozen om werkende functionaliteit
+niet onnodig te wijzigen.
+
+### 12.10.6 Versiebeheer
+
+Voor het versiebeheer is gebruikgemaakt van Git en GitHub.
+
+De werkzaamheden zijn uitgevoerd op de individuele branch:
+
+`debora/cozy-brew-upgrade-1.0`
+
+Wijzigingen zijn stapsgewijs gecontroleerd, gedocumenteerd,
+gecommit en gepusht.
+
+De individuele doorontwikkeling is niet gemerged naar main.
+
+### 12.10.7 Afbakening en beperkingen
+
+CozyBrew Upgrade 1.0 is een frontendimplementatie
+met HTML, CSS, JavaScript en JSON.
+
+De huidige bestel-, reserverings- en contactfunctionaliteiten
+zijn demonstraties van de verwerking aan de clientzijde.
+
+Er is nog geen volledige backendimplementatie voor
+daadwerkelijke bestellingen, reserveringen en berichtverzending.
+
+De uitgevoerde handmatige tests bevestigen de werking
+binnen de beschreven testscenario's en testomgeving.
+Zij vormen geen garantie dat alle mogelijke situaties
+of beveiligingsrisico's zijn afgedekt.
+
+### 12.10.8 Toekomstige verbeteringen – Upgrade 2.0
+
+De volgende verbeterpunten worden meegenomen in een
+toekomstige ontwikkelfase:
+
+- Verdere vereenvoudiging en structurering van CSS.
+- Verdere modularisering van JavaScript.
+- Optimalisatie van de sticky header op tablets.
+- Uniforme en beter toegankelijke validatiemeldingen.
+- Consistente navigatieweergave op alle pagina's.
+- Aanvullende stijlvolle animaties.
+- Verdere ontwikkeling van de productfunctionaliteit.
+- Backendimplementatie met PHP.
+- Database-integratie.
+- Server-side validatie.
+- Daadwerkelijke verwerking van bestellingen,
+  reserveringen en contactberichten.
+- Reserveringsduur en uiterste reserveringstijd.
+- Beheeromgeving voor CozyBrew.
+
+Deze verbeteringen vallen buiten de huidige scope
+van Upgrade 1.0.
+
+### 12.10.9 Persoonlijke ontwikkeling
+
+Tijdens dit project heb ik mijn kennis en vaardigheden
+verder ontwikkeld op het gebied van:
+
+- HTML en semantische structuur.
+- CSS en responsive design.
+- JavaScript en DOM-manipulatie.
+- JSON en Fetch.
+- SessionStorage.
+- Formuliervalidatie.
+- Debugging en foutanalyse.
+- Functioneel testen en hertesten.
+- Toegankelijkheid en privacy.
+- Git en GitHub.
+- Technische documentatie.
+
+Ik heb geleerd om tijdens het ontwikkelen niet alleen
+te kijken naar de gewenste werking, maar ook naar
+ongeldige invoer, uitzonderingssituaties en mogelijke
+gevolgen van wijzigingen.
+
+AI is gebruikt als ondersteunend hulpmiddel bij uitleg,
+codevoorstellen, debugging, testplanning en documentatie.
+
+De verdere verdieping van mijn kennis en het zelfstandig
+kunnen toelichten van mijn eigen implementatie vormen
+een belangrijk onderdeel van mijn assessmentvoorbereiding.
+
+### 12.10.10 Definitieve conclusie
+
+De doelstellingen van CozyBrew Upgrade 1.0 zijn binnen
+de vastgestelde projectscope gerealiseerd.
+
+Alle zes pagina's hebben de geplande functionele
+eindcontroles succesvol doorstaan.
+
+De gerealiseerde verbeteringen en testresultaten zijn
+gedocumenteerd en de individuele ontwikkelgeschiedenis
+is behouden.
+
+Upgrade 1.0 vormt hiermee een stabiele frontendbasis
+voor verdere ontwikkeling in Upgrade 2.0.
+
+**Eindstatus: Afgerond – Geslaagd.**
+
+**Afgerond op 10 december 2026.**
