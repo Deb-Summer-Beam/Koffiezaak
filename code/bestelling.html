@@ -12,26 +12,21 @@
 </head>
 
 <body>
-  <!-- Header Cozy Brew -->
-  <header class="header-home">
+  <header>
+    <div id="openGesloten"></div>
 
-    <!-- Openingstijden links -->
-    <div class="header-openingstijden">
-      <div id="openGesloten"></div>
-    </div>
-
-    <!-- Logo in het midden -->
-    <a href="index.html" class="header-logo" aria-label="Terug naar homepage">
-      <img src="../images/cozybrew_logo.png" alt="Logo van Cozy Brew" class="logo">
+    <a href="index.html" aria-label="Terug naar homepage">
+      <img src="../images/cozybrew_logo.png" alt="Logo van CozyBrew" class="logo">
     </a>
 
-    <!-- Knoppen rechts -->
-    <div class="header-knoppen">
-      <button id="dark-knop" class="dark-knop">Dark-Mode</button>
-
-      <button id="accessibility-knop" class="dark-knop">Makkelijker lezen</button>
+    <div class="headerKnoppen">
+      <button id="dark-knop">
+        Dark-Mode
+      </button>
+      <button id="accessibility-knop">
+        Makkelijker lezen
+      </button>
     </div>
-
   </header>
 
   <!-- Navigatie -->
@@ -64,7 +59,7 @@
         ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦
       </div>
 
-      <h3>Klantgegevens</h3>
+      <h2>Klantgegevens</h2>
       <div class="klantgegevens">
 
         <div class="veld">
@@ -104,7 +99,7 @@
         </div>
       </div>
 
-      <h3 class="formulierTitel">Kies je product</h3>
+      <h2 class="formulierTitel">Kies je product</h2>
       <div class="productRij">
         <div class="productVeld">
           <label for="product">Product:</label>
@@ -127,14 +122,14 @@
         </button>
       </div>
 
-      <h3 class="formulierTitel">Jouw bestelling</h3>
+      <h2 class="formulierTitel">Jouw bestelling</h2>
       <ul id="winkelmandje"></ul>
       <p id="totaalBestelling">
         Totaal bestelling: €0.00
       </p>
 
       <div class="bestelActies">
-        <button type="button" id="controleerBtn">
+        <button type="button" class="button2" id="controleerBtn">
           Controleer bestelling
         </button>
         <button type="submit" id="bestelBtn">
