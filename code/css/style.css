@@ -214,6 +214,46 @@ p {
   text-align: center;
 }
 
+.sterren {
+  position: absolute;
+  overflow: hidden;
+  white-space: nowrap;
+  color: light-dark(#b9804f, #D9A06B);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sterren.boven,
+.sterren.onder {
+  left: 25px;
+  right: 25px;
+  height: 18px;
+  letter-spacing: 8px;
+}
+.sterren.boven {
+  top: 8px;
+}
+.sterren.onder {
+  bottom: 8px;
+}
+
+.sterren.links,
+.sterren.rechts {
+  top: 30px;
+  bottom: 30px;
+  width: 15px;
+  writing-mode: vertical-rl;
+  letter-spacing: 10px;
+}
+.sterren.links {
+  left: 10px;
+}
+.sterren.rechts {
+  right: 10px;
+}
+
 /* Algemene opmaak Footer */
 footer {
   display: flex;
@@ -530,50 +570,6 @@ footer {
   @media (max-width: 480px) {
     padding: 35px 25px;
   }
-}
-
-.sterren {
-  position: absolute;
-  overflow: hidden;
-  white-space: nowrap;
-  color: light-dark(#b9804f, #D9A06B);
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  pointer-events: none;
-  user-select: none;
-}
-
-.sterren.boven,
-.sterren.onder {
-  left: 25px;
-  right: 25px;
-  height: 18px;
-  letter-spacing: 8px;
-}
-
-.sterren.boven {
-  top: 8px;
-}
-
-.sterren.onder {
-  bottom: 8px;
-}
-
-.sterren.links,
-.sterren.rechts {
-  top: 30px;
-  bottom: 30px;
-  width: 15px;
-  writing-mode: vertical-rl;
-  letter-spacing: 10px;
-}
-
-.sterren.links {
-  left: 10px;
-}
-
-.sterren.rechts {
-  right: 10px;
 }
 
 #bestelFormulier h3 {
@@ -900,7 +896,7 @@ footer {
   text-align: center;
 }
 
-#reserveerFormulier {
+form {
   position: relative;
   max-width: 900px;
   margin: 0 auto 40px;
@@ -918,13 +914,13 @@ footer {
   }
 }
 
-#reserveerFormulier h2 {
+form h2 {
   margin: 30px 0 15px;
   padding: 0;
   font-size: 1.4rem;
 }
 
-#reserveerFormulier h2:first-of-type {
+form h2:first-of-type {
   margin-top: 0;
 }
 
@@ -940,15 +936,15 @@ footer {
   }
 }
 
-#reserveerFormulier label {
+form label {
   display: block;
   margin-bottom: 5px;
   font-weight: 700;
 }
 
-#reserveerFormulier input,
-#reserveerFormulier select,
-#reserveerFormulier textarea {
+form input,
+form select,
+form textarea {
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
@@ -961,19 +957,19 @@ footer {
   border-radius: 10px;
 }
 
-#reserveerFormulier textarea {
+form textarea {
   resize: vertical;
 }
 
-#reserveerFormulier select:disabled {
+form select:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-#reserveerFormulier input:focus-visible,
-#reserveerFormulier select:focus-visible,
-#reserveerFormulier textarea:focus-visible,
-#reserveerFormulier button:focus-visible {
+form input:focus-visible,
+form select:focus-visible,
+form textarea:focus-visible,
+form button:focus-visible {
   outline: 3px solid #b9804f;
   outline-offset: 2px;
 }
@@ -994,7 +990,7 @@ footer {
   margin-top: 25px;
 }
 
-#reserveerFormulier button {
+form button {
   min-height: 44px;
   padding: 10px 30px;
   font-family: inherit;
@@ -1011,7 +1007,7 @@ footer {
   }
 }
 
-#reserveerFormulier button:hover {
+form button:hover {
   background-color: light-dark(#6B3D20, #C9A681);
 }
 
