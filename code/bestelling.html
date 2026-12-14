@@ -12,44 +12,36 @@
 </head>
 
 <body>
+  <header>
+    <div id="openGesloten"></div>
 
-
-  <!-- Header Cozy Brew -->
-  <header class="header-home">
-
-    <!-- Openingstijden links -->
-    <div class="header-openingstijden">
-      <div id="openGesloten"></div>
-    </div>
-
-    <!-- Logo in het midden -->
-    <a href="index.html" class="header-logo" aria-label="Terug naar homepage">
-      <img src="../images/cozybrew_logo.png" alt="Logo van Cozy Brew" class="logo">
+    <a href="index.html" aria-label="Terug naar homepage">
+      <img src="../images/cozybrew_logo.png" alt="Logo van CozyBrew" class="logo">
     </a>
 
-    <!-- Knoppen rechts -->
-    <div class="header-knoppen">
-      <button id="dark-knop" class="dark-knop">Dark-Mode</button>
-
-      <button id="accessibility-knop" class="dark-knop">Makkelijker lezen</button>
+    <div class="headerKnoppen">
+      <button id="dark-knop">
+        Dark-Mode
+      </button>
+      <button id="accessibility-knop">
+        Makkelijker lezen
+      </button>
     </div>
-
   </header>
 
-  <!-- Navigatie onder de header -->
-  <nav class="koffie-navigatie" aria-label="Hoofdnavigatie">
-
+  <!-- Navigatie -->
+  <nav>
     <a href="index.html">Home</a>
     <a href="menu.html">Menu</a>
-    <a href="contact.html">Contact us</a>
+    <a href="contact.html">Contact</a>
     <a href="reservering.html">Reservering</a>
     <a href="werkenbij.html">Werken bij</a>
-    <a href="bestelling.html">Bestelling plaatsen</a>
+    <a href="bestelling.html">Bestellen</a>
   </nav>
 
 
   <main>
-    <h2 class="bestellingTitel">Plaats je bestelling</h2>
+    <h1>Plaats je bestelling</h1>
 
     <form id="bestelFormulier" novalidate>
 
@@ -67,7 +59,7 @@
         ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦
       </div>
 
-      <h3>Klantgegevens</h3>
+      <h2>Klantgegevens</h2>
       <div class="klantgegevens">
 
         <div class="veld">
@@ -103,11 +95,11 @@
         <div class="veld">
           <label for="plaats">Plaats:</label>
           <input type="text" id="plaats" name="plaats" required aria-describedby="plaats-fout">
-          <span id="plaats-fout" class="foutmelding" role="alert"></span> 
+          <span id="plaats-fout" class="foutmelding" role="alert"></span>
         </div>
       </div>
 
-      <h3 class="formulierTitel">Kies je product</h3>
+      <h2 class="formulierTitel">Kies je product</h2>
       <div class="productRij">
         <div class="productVeld">
           <label for="product">Product:</label>
@@ -126,22 +118,22 @@
       <!-- Berekenen het totaal en toevoegen -->
       <div class="actieRij">
         <button type="button" id="toevoegenBtn">
-        Toevoegen aan bestelling
+          Toevoegen aan bestelling
         </button>
       </div>
 
-      <h3 class="formulierTitel">Jouw bestelling</h3>
+      <h2 class="formulierTitel">Jouw bestelling</h2>
       <ul id="winkelmandje"></ul>
       <p id="totaalBestelling">
         Totaal bestelling: €0.00
       </p>
 
       <div class="bestelActies">
-        <button type="button" id="controleerBtn">
-         Controleer bestelling
+        <button type="button" class="button2" id="controleerBtn">
+          Controleer bestelling
         </button>
         <button type="submit" id="bestelBtn">
-         Bestelling plaatsen
+          Bestelling plaatsen
         </button>
       </div>
 
@@ -149,17 +141,17 @@
       <div id="controleOverzicht"></div>
     </form>
   </main>
-    <footer>
-        <div class="footerInfo">
-            Hogeschoollaan 1, 4818CR Breda
-        </div>
-        <div class="footerInfo">
-            <a href="mailto:info@cozybrew.nl">info@cozybrew.nl</a>
-        </div>
-        <div class="footerInfo">
-            &copy;CozyBrew 
-        </div>
-    </footer>
+  <footer>
+    <div class="footerInfo">
+      Hogeschoollaan 1, 4818CR Breda
+    </div>
+    <div class="footerInfo">
+      <a href="mailto:info@cozybrew.nl">info@cozybrew.nl</a>
+    </div>
+    <div class="footerInfo">
+      &copy;CozyBrew
+    </div>
+  </footer>
 </body>
 
 </html>
