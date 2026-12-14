@@ -402,22 +402,26 @@ appendControleOverzicht();
 });
 //hier voorkomen we dat bij het submitten de pagina opnieuw laadt
 const bestelFormulier = document.getElementById("bestelFormulier");
-
+const bestelMelding = document.getElementById("bestelMelding");
 bestelFormulier.addEventListener("submit", (event) => {
 
     event.preventDefault();//deze voorkomt dat de pagina opnieuw verzend of herlaadt
                             // hier neemt javascript over
+//Issue #85-Vorige bestelmelding wissen
+bestelMelding.textContent = "";
 
     if (winkelmandTotaal === 0) {
-        alert("Voeg eerst een product toe aan je bestelling.");
-        return;//als de winkelwagen nog 0 is,de functie stopt hier
+        //Issue #85- Niet-blokkerende waarschuwing
+        bestelMelding.textContent = "Voeg eerst een product toe aan je bestelling";
+        return;//een lege bestelling mag niet verder worden verwerkt,de functie stopt hier
     }
 // Gebruik de centrale validatiefunctie
 if (!valideerKlantgegevens()) {
     return;
 }
 
-    alert("☕ Bedankt voor je bestelling!");//anders krijgt dit
+    //Issue #85- Niet-blokkerende bedankmelding
+    bestelMelding.textContent = "Bedankt voor je bestelling!";
 
     bestelFormulier.reset();// verwijder de klantgegevens voor de volgende klant
     // Issue #56 - Opgeslagen winkelwagen leegmaken na succesvolle bestelling
