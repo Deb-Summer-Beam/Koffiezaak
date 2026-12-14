@@ -192,6 +192,17 @@ async function laadProducten() {
             "Andere dranken"
         ];
 
+        const toonOverigeProducten = toonProducten.filter(function (product) {
+            const hoortBijOverig = !categorieen.includes(product.categorie);
+
+            if (hoortBijOverig) {
+                console.warn("Product buiten de gedefinieerde categorieën gevonden:", product);
+            }
+
+            return hoortBijOverig;
+        });
+
+
         categorieen.forEach(function (categorie) {
             const kader = document.createElement("section");
             kader.className = "categorie-kader";
@@ -214,6 +225,26 @@ async function laadProducten() {
             kader.appendChild(productGrid);
             productenOverzicht.appendChild(kader);
         });
+
+        if (toonOverigeProducten.length > 0) {
+            const overigeKader = document.createElement("section");
+            overigeKader.className = "categorie-kader";
+
+            const overigeTitel = document.createElement("h2");
+            overigeTitel.textContent = "Overige producten";
+            overigeKader.appendChild(overigeTitel);
+
+            const overigeProductGrid = document.createElement("div");
+            overigeProductGrid.className = "categorie-producten";
+
+            toonOverigeProducten.forEach(function (product) {
+                overigeProductGrid.appendChild(maakProductKaart(product));
+            });
+
+            overigeKader.appendChild(overigeProductGrid);
+            productenOverzicht.appendChild(overigeKader);
+        }
+        
         menuStatus.textContent = toonProducten.length + " producten geladen";
 
     } catch (error) {
