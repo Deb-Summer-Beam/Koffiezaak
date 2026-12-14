@@ -267,6 +267,7 @@ footer {
   font-size: 0.8rem;
   pointer-events: none;
   user-select: none;
+  line-height: 1;
 }
 
 .sterren.boven,
@@ -658,7 +659,6 @@ form .button2:hover {
   text-align: center;
 
   @media (max-width: 480px) {
-    grid-template-columns: 2fr 1fr;
     gap: 10px;
   }
 }
