@@ -11,44 +11,36 @@
 </head>
 
 <body>
+    <header>
+        <div id="openGesloten"></div>
 
-
-    <!-- Header Cozy Brew -->
-    <header class="header-home">
-
-        <!-- Openingstijden links -->
-        <div class="header-openingstijden">
-            <div id="openGesloten"></div>
-        </div>
-
-        <!-- Logo in het midden -->
-        <a href="index.html" class="header-logo" aria-label="Terug naar homepage">
-            <img src="../images/cozybrew_logo.png" alt="Logo van Cozy Brew" class="logo">
+        <a href="index.html" aria-label="Terug naar homepage">
+            <img src="../images/cozybrew_logo.png" alt="Logo van CozyBrew" class="logo">
         </a>
 
-        <!-- Knoppen rechts -->
-        <div class="header-knoppen">
-            <button id="dark-knop" class="dark-knop">Dark-Mode</button>
-
-            <button id="accessibility-knop" class="dark-knop">Makkelijker lezen</button>
+        <div class="headerKnoppen">
+            <button id="dark-knop">
+                Dark-Mode
+            </button>
+            <button id="accessibility-knop">
+                Makkelijker lezen
+            </button>
         </div>
-
     </header>
 
-        <!-- Navigatie onder de header -->
-    <nav class="koffie-navigatie" aria-label="Hoofdnavigatie">
-
+    <!-- Navigatie -->
+    <nav>
         <a href="index.html">Home</a>
         <a href="menu.html">Menu</a>
-        <a href="contact.html">Contact us</a>
+        <a href="contact.html">Contact</a>
         <a href="reservering.html">Reservering</a>
         <a href="werkenbij.html">Werken bij</a>
-        <a href="bestelling.html">Bestelling plaatsen</a>
+        <a href="bestelling.html">Bestellen</a>
     </nav>
 
     <main>
         <h1>Contact</h1>
-        <form id="reserveerFormulier">
+        <form>
             <div class="sterren boven">
                 ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦
             </div>
@@ -62,37 +54,38 @@
                 ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦
             </div>
 
-        <div id="contact-page">
-            <section class="contact-card">
-                <h2>Contactgegevens</h2>
-                <address>
-                    CozyBrew <br>
-                    Hogeschoollaan 1 <br>
-                    4818CR, Breda <br>
-                    <a href="mailto:info@cozybrew.nl">info@cozybrew.nl</a>
-                </address>
-            </section>
-            <section class="contact-card">
-                <h2>Neem contact op</h2>
-                <form id="contact-form">
+            <div id="contact-page">
+                <section class="contact-card">
+                    <h2>Contactgegevens</h2>
+                    <p>
+                        CozyBrew <br>
+                        Hogeschoollaan 1 <br>
+                        4818CR, Breda <br>
+                        <a href="mailto:info@cozybrew.nl">info@cozybrew.nl</a>
+                    </p>
+                </section>
+                </section>
+                <section class="contact-card">
+                    <h2>Neem contact op</h2>
+                    <form id="contact-form">
 
-                    <div class="veld">
-                        <label for="naam-input">Naam:</label>
-                        <input type="text" name="naam" required id="naam-input">
-                    </div>
-                    <div class="veld">
-                        <label for="email-input">Email:</label>
-                        <input type="email" name="email" required id="email-input">
-                    </div>
-                    <div class="veld">
-                        <label for="bericht-input">Bericht:</label>
-                        <textarea name="bericht" required id="bericht-input"></textarea>
-                    </div>
-                    <button class="knop" type="submit">Verstuur</button>
-                    <p id="contact-form-status"></p>
-                </form>
-            </section>
-        </div>
+                        <div class="veld">
+                            <label for="naam-input">Naam:</label>
+                            <input type="text" name="naam" required id="naam-input">
+                        </div>
+                        <div class="veld">
+                            <label for="email-input">Email:</label>
+                            <input type="email" name="email" required id="email-input">
+                        </div>
+                        <div class="veld">
+                            <label for="bericht-input">Bericht:</label>
+                            <textarea name="bericht" required id="bericht-input"></textarea>
+                        </div>
+                        <button class="knop" type="submit">Verstuur</button>
+                        <p id="contact-form-status"></p>
+                    </form>
+                </section>
+            </div>
     </main>
     <footer>
         <div class="footerInfo">
@@ -102,7 +95,7 @@
             <a href="mailto:info@cozybrew.nl">info@cozybrew.nl</a>
         </div>
         <div class="footerInfo">
-            &copy;CozyBrew 
+            &copy;CozyBrew
         </div>
     </footer>
 </body>

@@ -128,19 +128,42 @@ In `localStorage` gebruiken we de key `darkmodeValue` met de mogelijkheden "on"/
 ### 4.1 Gegevensbron
 Het bestand dat we ophalen is code/json/menu-groep.json: een array met 34 objecten. Elk object is een product met de volgende gegevens: naam (string), categorie (string), afbeelding (string), omschrijving (string) en prijs (number). Er is geen API-sleutel en geen limiet nodig, omdat het om een lokaal bestand gaat dat niet wordt opgehaald uit een externe service. De producten staan in een JSON-bestand, zodat data en code gescheiden blijven. Dit houdt de code overzichtelijker.
 
+De gegevens worden opgehaald met `fetch("json/menu-groep.json")`. Fetch gebruikt standaard de methode GET, omdat de JSON alleen wordt opgehaald. Het bestand wordt opgehaald door twee scripts: `script.js` voor menu.html, waar van elk product een aparte kaart wordt gemaakt en getoond, en `bestellen.js` voor bestelling.html, waar elk product met de prijs wordt getoond zodat de klant een bestelling kan plaatsen.
+
+#### Datacontract
+Een datacontract beschrijft welke gegevens een onderdeel gebruikt en welke afspraken daarvoor gelden. Voor elk product in menu-groep.json geldt:
+
+| Veld | Type | Verplicht | Als het veld ontbreekt |
+|---|---|---|---|
+| naam | string | ja | Product niet getoond |
+| categorie | string | nee | Product onder "Overige producten" |
+| afbeelding | string | nee | Kaart zonder foto |
+| omschrijving | string | nee | Kaart zonder omschrijving |
+| prijs | number | ja | "Prijs niet beschikbaar", en de knop wordt "Dit product is momenteel niet beschikbaar." |
+
+Bij elk ontbrekend veld schrijft de website een melding met `console.warn` in de console, zodat een ontwikkelaar ziet dat er een fout in de gegevens zit, terwijl de overige producten gewoon worden getoond.
+
 ### 4.2 Verwerking
 De JSON wordt opgehaald met de functie async function `laadProducten()` in `script.js`. Dit script staat op alle pagina’s en roept `laadProducten()` direct aan bij het laden van de pagina. De functie zoekt eerst met querySelector naar .productenoverzicht en #menuStatus. Worden die niet gevonden, dan stopt de functie meteen met return. Daardoor wordt het menu alleen op menu.html opgehaald. Tijdens het laden ziet de bezoeker de melding “Menu laden...”. Daarna zet `response.json()` het antwoord om naar een array met product-objecten. Een forEach loopt elk product langs en roept `maakProductKaart(product)` aan. Deze functie bouwt per product een `<article>` met een foto, een h2, een omschrijving, de prijs (met `toLocaleString` omgezet naar euro’s) en de knop “In winkelwagen”. Daarna zet appendChild de kaart in .productenoverzicht. Alle tekst wordt met textContent geplaatst, zodat de inhoud van de JSON nooit als HTML wordt uitgevoerd. Tot slot toont de status het aantal geladen producten met producten.length + " producten geladen".
 
 ### 4.3 Foutafhandeling
-Het ophalen van het menu kan op drie manieren misgaan. Alle drie de fouten komen terecht in hetzelfde catch-blok. 
+Het ophalen van het menu kan op drie manieren misgaan. Deze drie fouten komen terecht in hetzelfde catch-blok. Daarnaast kan één product een gegeven missen (punt 4); dat wordt per product afgehandeld en niet in de `catch`.
 
 1. De server stuurt een foutcode. Als het bestand niet gevonden wordt (bijvoorbeeld een 404), is `response.ok` false. De code gooit dan zelf een fout met `throw new Error("Menu laden mislukt: " + response.status)`, waardoor de uitvoering naar `catch` springt.
 
 2. Netwerkfout. Als er geen verbinding is of de server niet reageert, krijgt de `fetch()` helemaal geen antwoord terug. De fetch mislukt dan zelf en springt direct naar de `catch`. De controle op `response.ok` wordt in dat geval overgeslagen.
 
-3. Ongeldige JSON. Als het JSON-bestand een fout bevat, bijvoorbeeld een ontbrekende komma of een aanhalingsteken, kan `response.json()` het antwoord niet omzetten naar een array. Ook dan ontstaat er een fout die naar de `catch` springt. 
+3. Ongeldige JSON. Als het JSON-bestand een fout bevat, bijvoorbeeld een ontbrekende komma of een aanhalingsteken, kan `response.json()` het antwoord niet omzetten naar een array. Ook dan ontstaat er een fout die naar de `catch` springt.
 
-In de `catch` gebeuren twee dingen, voor twee verschillende doelgroepen. Met `console.error(error)` wordt de technische fout in de console geschreven, zodat een ontwikkelaar kan zien wat er misging. De bezoeker krijgt in `#menuStatus` de melding "Het menu kon niet worden geladen.", in plaats van een lege pagina zonder uitleg. Omdat `#menuStatus` het attribuut `aria-live="polite"` heeft, leest een schermlezer deze melding ook voor. De bezoeker weet dan dat het laden mislukt is. 
+In de `catch` gebeuren twee dingen, voor twee verschillende doelgroepen. Met `console.error(error)` wordt de technische fout in de console geschreven, zodat een ontwikkelaar kan zien wat er misging. De bezoeker krijgt in `#menuStatus` de melding "Het menu kon niet worden geladen.", in plaats van een lege pagina zonder uitleg. Omdat `#menuStatus` het attribuut `aria-live="polite"` heeft, leest een schermlezer deze melding ook voor. De bezoeker weet dan dat het laden mislukt is.
+
+4. Ontbrekend gegeven bij één product. Anders dan bij punt 1 tot en met 3 gaat het hier niet om het hele bestand, maar om één object in de array van menu-groep.json. De code komt in dit geval niet in de `catch`. Zou dat wel gebeuren, dan ziet de bezoeker geen enkel product, terwijl de overige producten wel goed zijn. Wat de bezoeker ziet, staat per veld in het datacontract in 4.1.
+
+Een product zonder naam tonen we niet, omdat de klant aan de hand van de foto, omschrijving en prijs niet kan inschatten wat het product is. Een klant zou een flat white kunnen bestellen in de veronderstelling dat hij of zij een latte bestelt.
+
+Een product zonder prijs tonen we wel, met de tekst "Prijs niet beschikbaar", omdat de klant dan ziet dat het product bij ons bestaat, maar op dit moment niet te bestellen is. Een klant die graag cappuccino drinkt, komt dan misschien later terug. De knop "In winkelwagen" wordt vervangen door de tekst "Dit product is momenteel niet beschikbaar.", omdat bestelling.html zonder prijs geen totaal kan berekenen.
+
+In de huidige code breekt een ontbrekende prijs nog het hele menu: de regel met `toLocaleString` geeft een TypeError, waardoor de code naar de `catch` springt en de bezoeker "Het menu kon niet worden geladen." ziet.
 
 ### 4.4 Sequence-diagram
 ![Sequence-diagram van het laden van het menu](../uml/week07-sequence.png)
