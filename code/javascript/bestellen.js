@@ -1,34 +1,31 @@
-// Issue #56 - Centrale productgegevens uit JSON
 let menuProducten = [];
-// Issue #56 - Voorkomen dat automatisch geladen producten dubbel worden opgeslagen
+// Voorkomen dat automatisch geladen producten dubbel worden opgeslagen
 // false:de klant voegt zelf de product toe
-//met true Js.laadt automatisch vanuit sessionStorage de producten in
+// met true Js.laadt automatisch vanuit sessionStorage de producten in
 let winkelwagenWordtGeladen = false;
 
 function berekenTotaal(prijs, aantal) {
     return prijs * aantal;
 }
 
-// Issue #56 - Productgegevens ophalen uit de centrale JSON
+// Productgegevens ophalen uit de centrale JSON
 async function haalMenuProductenOp() {
+    const productFout = document.getElementById("product-fout");
+
     try {
         const response = await fetch("json/menu-groep.json");
-
+        
         if (!response.ok) {
             throw new Error("Producten laden mislukt: " + response.status);
         }
 
         const producten = await response.json();
 
-        console.log("Producten uit JSON geladen:", producten.length);
-
         return producten;
 
     } catch (error) {
         console.error("Fout bij ophalen producten:", error);
 
-        //issue #52- Zichtbare foutmelding voor de klant
-        const productFout = document.getElementById("product-fout");
         productFout.textContent = "De producten konden niet worden geladen. Probeer de pagina opnieuw op te laden";
 
         return null;
@@ -44,7 +41,7 @@ haalMenuProductenOp().then(function (producten) {
 
         voegOpgeslagenProductenToe();
 
-        // Issue #56 - Opgeslagen producten controleren
+        // Opgeslagen producten controleren
         const opgeslagenWinkelwagen = haalOpgeslagenWinkelwagenOp();
 
         opgeslagenWinkelwagen.forEach(function (item) {
@@ -63,7 +60,7 @@ haalMenuProductenOp().then(function (producten) {
 });
 
 
-// Issue #56 - Opgeslagen winkelwagen ophalen
+// Opgeslagen winkelwagen ophalen
 function haalOpgeslagenWinkelwagenOp() {
     const winkelwagen = JSON.parse(
         sessionStorage.getItem("winkelwagen") || "[]"
@@ -74,11 +71,11 @@ function haalOpgeslagenWinkelwagenOp() {
     return winkelwagen;
 }
 
+
 const product = document.getElementById("product");
 const aantal = document.getElementById("aantal");
 
-
-// Issue #56 - Productkeuzelijst vanuit JSON vullen
+// Productkeuzelijst vanuit JSON vullen
 function vulProductKeuzelijst(producten) {
     console.log("Keuzelijst voorbereiden voor:", producten.length, "producten");
 
@@ -113,7 +110,7 @@ const totaalBestelling = document.getElementById("totaalBestelling");
 let winkelmandTotaal = 0;
 
 
-// Issue #56 - Product ontvangen vanuit de menukaart
+// Product ontvangen vanuit de menukaart
 const gekozenProductUitMenu = sessionStorage.getItem("gekozenProduct");
 
 console.log("Gekozen product uit menukaart:", gekozenProductUitMenu);
@@ -142,7 +139,7 @@ toevoegenBtn.addEventListener("click", () => {
         return;
     }
 
-    // Issue #56 - Alleen handmatig toegevoegde producten opslaan
+    // Alleen handmatig toegevoegde producten opslaan
     if (!winkelwagenWordtGeladen) {
         const opgeslagenWinkelwagen = haalOpgeslagenWinkelwagenOp();
 
@@ -190,7 +187,7 @@ toevoegenBtn.addEventListener("click", () => {
 
         regel.remove();
 
-        // Issue #56 - Product ook verwijderen uit sessionStorage
+        // Product verwijderen uit sessionStorage
         const opgeslagenWinkelwagen = haalOpgeslagenWinkelwagenOp();
 
         const bestaandProduct = opgeslagenWinkelwagen.find(function (item) {
@@ -218,7 +215,7 @@ toevoegenBtn.addEventListener("click", () => {
 
     regel.appendChild(verwijderBtn);
 
-    winkelmandje.appendChild(regel);//voeg nieuwe regel-node toe als kind van de winkelmandje-node
+    winkelmandje.appendChild(regel); // voeg nieuwe regel-node toe als kind van de winkelmandje-node
 
     winkelmandTotaal = winkelmandTotaal + totaal;
 
@@ -346,10 +343,10 @@ controleerBtn.addEventListener("click", () => {
 
     if (winkelmandTotaal === 0) {
         alert("Voeg eerst een product toe aan je bestelling.");
-        return;//test eerst als het een lege winkelwagen is
+        return; // test eerst als het een lege winkelwagen is
     }
 
-    // Gebruik de centrale validatiefunctie
+    // Valideer ingevulde gegevens
     if (!valideerKlantgegevens()) {
         return;
     }
@@ -419,41 +416,38 @@ controleerBtn.addEventListener("click", () => {
 });
 
 
-//hier voorkomen we dat bij het submitten de pagina opnieuw laadt
 const bestelFormulier = document.getElementById("bestelFormulier");
 
 bestelFormulier.addEventListener("submit", (event) => {
 
-    event.preventDefault();
+    event.preventDefault(); // voorkomen dat de pagina refeshed
 
     if (winkelmandTotaal === 0) {
         alert("Voeg eerst een product toe aan je bestelling.");
         return;
     }
 
-    // Gebruik de centrale validatiefunctie
+    // Valideer ingevulde gegevens
     if (!valideerKlantgegevens()) {
         return;
     }
 
-    alert("☕ Bedankt voor je bestelling!");//anders krijgt dit
+    alert("☕ Bedankt voor je bestelling!");
 
-    bestelFormulier.reset();// verwijder de klantgegevens voor de volgende klant
-    // Issue #56 - Opgeslagen winkelwagen leegmaken na succesvolle bestelling
-    sessionStorage.removeItem("winkelwagen");
+    bestelFormulier.reset(); // verwijder de klantgegevens voor de volgende klant
+    sessionStorage.removeItem("winkelwagen"); // winkelmandje leeghalen sessionStorage
 
-    winkelmandje.textContent = "";//leegt winkelwagen
+    winkelmandje.textContent = ""; //leegt winkelwagen
     winkelmandTotaal = 0;
-    totaalBestelling.textContent = "Totaal bestelling: €0.00";//leegt totaal bestellingen
-    controleOverzicht.textContent = "";//controleoverzicht leegmaken
+    totaalBestelling.textContent = "Totaal bestelling: €0.00"; //leegt totaal bestellingen
+    controleOverzicht.textContent = ""; //controleoverzicht leegmaken
 });
 
 
-// Issue #56 - Automatisch inladen van meerdere winkelwagenproducten volgt
-// Issue #56 - Opgeslagen producten toevoegen aan bestelling
+// sessionStorage item 'winkelwagen' toevoegen aan bestelling
 function voegOpgeslagenProductenToe() {
     const opgeslagenWinkelwagen = haalOpgeslagenWinkelwagenOp();
-    // Issue #56 - Automatisch inladen gestart
+
     winkelwagenWordtGeladen = true;
 
     opgeslagenWinkelwagen.forEach(function (item) {
@@ -471,6 +465,6 @@ function voegOpgeslagenProductenToe() {
 
         toevoegenBtn.click();
     });
-    // Issue #56 - Automatisch inladen afgerond
+
     winkelwagenWordtGeladen = false;
 }
