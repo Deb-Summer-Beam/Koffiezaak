@@ -266,9 +266,9 @@ if (darkKnop) {
 }
 
 function toggleDarkmode() {
-    document.body.classList.toggle("donker");
+    document.documentElement.classList.toggle("donker");
 
-    if (document.body.classList.contains("donker")) {
+    if (document.documentElement.classList.contains("donker")) {
         localStorage.setItem("darkmodeValue", "on");
     } else {
         localStorage.setItem("darkmodeValue", "off");
@@ -276,7 +276,7 @@ function toggleDarkmode() {
 }
 function localStorageCheckDarkmode() {
     if (localStorage.getItem("darkmodeValue") == "on") {
-        document.body.classList.add("donker");
+        document.documentElement.classList.add("donker");
     }
 }
 
