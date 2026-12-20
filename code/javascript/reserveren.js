@@ -3,17 +3,12 @@ const datumVeld = document.getElementById("datum");
 const tijdVeld = document.getElementById("tijd");
 const datumMelding = document.getElementById("datumMelding");
 const reserveerBevestiging = document.getElementById("reserveerBevestiging");
-
 const vandaag = new Date();
-
 const jaar = vandaag.getFullYear();
 const maand = vandaag.getMonth() + 1; //Maanden tellen vanaf 0, dus +1
 const dag = vandaag.getDate();
-
-
 const maandTekst = String(maand).padStart(2, "0");
 const dagTekst = String(dag).padStart(2, "0");
-
 const vandaagTekst = jaar + "-" + maandTekst + "-" + dagTekst;
 
 datumVeld.min = vandaagTekst;
@@ -73,6 +68,7 @@ datumVeld.addEventListener("change", () => {
   }
 });
 
+
 reserveerFormulier.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -85,20 +81,20 @@ reserveerFormulier.addEventListener("submit", (event) => {
 
   }
 
-  //Gegevens ophalen
 
+  //Gegevens ophalen
   const naam = document.getElementById("naam").value;
   const email = document.getElementById("email").value;
   const telefoon = document.getElementById("telefoon").value;
   const personen = document.getElementById("personen").value;
 
-  //verlden met alleen spaties afvangen (Test van Deborah)
+
+  // Verleden met alleen spaties afvangen
   if (naam.trim() === "" || email.trim() === "" || telefoon.trim() === "" || personen.trim() === "") {
     reserveerBevestiging.textContent = "Vul alstublieft alle velden in.";
     return;
   }
 
-  //Bevestiging met textContent, niet innerHTML (Test van Deborah)
   const datumNL = new Date(datumVeld.value).toLocaleDateString("nl-NL");
   reserveerBevestiging.textContent =
     "Bedankt " + naam.trim() + "! Je tafel voor " + personen + " op " + datumNL + " om " + tijdVeld.value + " is gereserveerd.";
