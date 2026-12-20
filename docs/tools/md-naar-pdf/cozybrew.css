@@ -11,10 +11,17 @@
   --lettertype: "Comic Neue", cursive;
 }
 
-/* Papierformaat en marges voor de PDF (fase 5) */
+/* Papierformaat, marges en paginanummer voor de PDF */
 @page {
   size: A4;
   margin: 18mm 16mm;
+
+  @bottom-center {
+    content: "Pagina " counter(page) " van " counter(pages);
+    font-family: var(--lettertype);
+    font-size: 9pt;
+    color: var(--bruin-donker);
+  }
 }
 
 * {
