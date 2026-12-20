@@ -179,3 +179,32 @@ pre {
 pre code {
   padding: 0;
 }
+
+/* Inhoudsopgave (maakt het script automatisch bij 3 of meer hoofdstukken) */
+.inhoudsopgave {
+  margin: 24px 0;
+  padding: 12px 20px;
+  background-color: var(--creme);
+  border-left: 4px solid var(--karamel);
+}
+
+.toc-titel {
+  margin: 0 0 8px;
+  font-size: 14pt;
+  font-weight: 700;
+}
+
+.inhoudsopgave ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.inhoudsopgave ul ul {
+  padding-left: 20px;
+}
+
+.inhoudsopgave a {
+  color: var(--bruin-donker);
+  text-decoration: none;
+}
