@@ -54,7 +54,9 @@ function typeWriter() {
 if (textElement) {
     typeWriter();
 }
-//issue #56 - Productgegevens ophalen uit JSON
+
+
+// Producten toevoegen aan winkelwagen
 function bewaarProductInWinkelwagen(product) {
     const winkelwagen = JSON.parse(
         sessionStorage.getItem("winkelwagen") || "[]"
@@ -78,9 +80,10 @@ function bewaarProductInWinkelwagen(product) {
         JSON.stringify(winkelwagen)
     );
 
-    console.log("Winkelwagen opgeslagen:", winkelwagen);
 }
-// Functie om productkaart te maken
+
+
+// Productkaarten aanmaken per product doorgegeven vanuit laadProducten()
 function maakProductKaart(product) {
     const kaart = document.createElement("article");
     kaart.className = "kaart";
@@ -121,6 +124,8 @@ function maakProductKaart(product) {
     return kaart;
 }
 
+
+// Producten ophalen en laten printen door maakProductKaart()
 async function laadProducten() {
     const productenOverzicht = document.querySelector(".productenoverzicht");
     const menuStatus = document.querySelector("#menuStatus");
@@ -178,12 +183,10 @@ async function laadProducten() {
     }
 }
 
-
-
 laadProducten();
 
-// Darkmode 
 
+// Darkmode functionaliteit
 const darkKnop = document.querySelector("#dark-knop");
 
 if (darkKnop) {
@@ -199,6 +202,7 @@ function toggleDarkmode() {
         localStorage.setItem("darkmodeValue", "off");
     }
 }
+
 function localStorageCheckDarkmode() {
     if (localStorage.getItem("darkmodeValue") == "on") {
         document.documentElement.classList.add("donker");
@@ -207,15 +211,14 @@ function localStorageCheckDarkmode() {
 
 localStorageCheckDarkmode();
 
-// Accessibility functionaliteit
 
+// Accessibility functionaliteit
 const accessibilityKnop = document.querySelector('#accessibility-knop');
 
 if (accessibilityKnop) {
     accessibilityKnop.addEventListener('click', toggleAccessibility);
 }
 
-// Toggle functionaliteit voor de accesibility knop
 function toggleAccessibility() {
     document.documentElement.classList.toggle('accessibility');
 
@@ -234,15 +237,16 @@ function localStorageCheckAccessibility() {
 
 localStorageCheckAccessibility();
 
-// Openingsuren functie
+
+// Openingsuren functionaliteit
 const uur = new Date().getHours();
 const dagNaam = new Date().toLocaleDateString('nl-NL', { weekday: 'long' });
 const datum = new Date().toLocaleDateString('nl-NL');
 const dagNummer = new Date().getDate();
-const maandNummer = new Date().getMonth() + 1; //Maanden tellen vanaf 0, dus +1
+const maandNummer = new Date().getMonth() + 1; // Maanden tellen vanaf 0, dus +1
 
 
-// Open of gesloten melding met openingstijden. 
+// Open of gesloten melding met openingstijden
 let openGesloten;
 if (dagNummer === 1 && maandNummer === 1) {
     openGesloten = "Gesloten";
@@ -267,8 +271,8 @@ if (dagNummer === 1 && maandNummer === 1) {
 } else {
     openGesloten = "Er is iets misgegaan bij het berekenen van de dag.";
 }
-console.log(openGesloten);
 document.getElementById("openGesloten").textContent = openGesloten;
+
 
 // Contactformulier functionaliteit
 const contactSubmitForm = document.querySelector('#contact-form');
@@ -277,17 +281,14 @@ if (contactSubmitForm) {
     contactSubmitForm.addEventListener('submit', submitButton);
 }
 
-
 function submitButton(event) {
     event.preventDefault();
     contactSubmitForm.reset();
     document.querySelector('#contact-form-status').textContent = "Bericht is succesvol verzonden";
 }
-// =========================================
-// COZY BREW - BEWEGENDE KOFFIE-BANNER
-// Issue #55
-// =========================================
 
+
+//Foto's koffiebanner homepagina
 const koffieFoto = document.querySelector(".koffie-foto");
 
 const koffieAfbeeldingen = [
