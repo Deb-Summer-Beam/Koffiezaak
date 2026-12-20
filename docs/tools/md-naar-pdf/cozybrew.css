@@ -65,11 +65,13 @@ h1 {
   font-size: 22pt;
 }
 
+/* Elk hoofdstuk op een nieuwe pagina laten beginnen */ 
 h2 {
   margin-top: 28px;
   padding-bottom: 4px;
   font-size: 16pt;
   border-bottom: 2px solid var(--karamel);
+  break-before: page;
 }
 
 h3 {
