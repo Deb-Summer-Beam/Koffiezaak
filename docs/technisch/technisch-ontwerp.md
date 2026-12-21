@@ -113,6 +113,18 @@ In `localStorage` gebruiken we de key `accessibilityValue` met de mogelijkheden 
 
 In `localStorage` gebruiken we de key `darkmodeValue` met de mogelijkheden "on"/"off". `localStorage` kan enkel waarden opslaan van het type 'string'. Omdat alternatieven zoals "true"/"false" hierdoor later mogelijk voor verwarring kunnen zorgen met waarden van het type 'boolean', hebben we gekozen om gebruik te maken van "on"/"off". We gebruiken `localStorage` als bron om te bepalen op welke manier de website zichtbaar moet zijn met betrekking tot de Darkmode functie. 
 
+In `sessionStorage` gebruiken we de key `winkelwagen`. Hierin bewaren we per product alleen de naam en het aantal. De prijs staat er bewust niet in: die staat op één plek, in `menu-groep.json`, en wordt bij het tonen van de winkelwagen opgezocht. Als een prijs in de JSON verandert, klopt het bedrag in de winkelwagen dus vanzelf.
+
+`JSON.stringify` wordt gebruikt omdat de browser geen JavaScript-lijst kan opslaan, alleen tekst. `JSON.stringify` zet de lijst om naar één regel tekst. `JSON.parse` doet het omgekeerde: het maakt van de tekst weer een JavaScript-lijst, zodat de code het aantal van een product kan verhogen.
+
+We hebben gekozen voor `sessionStorage` in plaats van `localStorage`. Wanneer je het tabblad vernieuwt, blijft de winkelwagen bestaan. Sluit je het tabblad, dan wordt de winkelwagen gewist en begin je de volgende keer met een lege winkelwagen. Met `localStorage` zou de bestelling van een eerdere dag nog in de winkelwagen staan.
+
+Nadat een bestelling is geplaatst, wordt de winkelwagen met `sessionStorage.removeItem("winkelwagen")` leeggemaakt. Zo kan de klant meteen een nieuwe bestelling plaatsen.
+
+Voorbeeld van de inhoud na 2× Cappuccino en 1× Brownie:
+
+    [{"naam":"Cappuccino","aantal":2},{"naam":"Brownie","aantal":1}]
+
 ### 3.2 Belangrijkste functies
 **toggleAccessibility-functie:** `toggleAccessibility()` wordt uitgevoerd na een klik op de knop met ID `#accessibility-knop` en wijst door middel van `.toggle` de class `accessibility` toe wanneer deze nog niet is toegevoegd aan `<html>` (geselecteerd met 'document.documentElement'). Wanneer deze class al is toegevoegd zal hij deze er juist afhalen. Daarna checkt deze functie of de class is toegewezen of juist niet. Wanneer `<html>` de class toegewezen heeft, zal de `localStorage` worden aangesproken en zal de key `accessibilityValue` de waarde "on" krijgen. Wanneer `<html>` de class niet heeft toegewezen, zal de key `accessibilityValue` de waarde "off" krijgen. 
 
@@ -173,9 +185,16 @@ Het diagram toont het verzoek van `script.js` aan de webserver, het antwoord, en
 
 ## 5. Technische keuzes
 ### 5.1 Responsiviteit
+
+In 2.1 benoemen we welke breakpoints we gebruiken en waarom. De responsive weergave is getest op 1440, 768, 375 en 320 px met Chrome DevTools; op geen van deze breedtes hoeft de bezoeker horizontaal te scrollen. Zie testscenario 10 in het [functioneel ontwerp](../ontwerp/functioneel-ontwerp.md).
+
 ### 5.2 Toegankelijkheid
 Om de website toegankelijk te maken voor mensen met een visuele beperking, hebben we ervoor gekozen om een 'Makkelijker lezen' knop toe te voegen. Zonder deze functie sluiten we een groep mensen uit die anders de website niet zouden kunnen gebruiken. De knop vergroot de tekst, letter- en woordafstand en regelhoogte op de gehele website. Door gebruik te maken van `localStorage`, onthoudt de browser of de leesmodus aan of uit staat. Hierdoor zal de opmaak van tekst en regelruimte ook zichtbaar blijven bij het veranderen of herladen van de pagina. Iemand die deze opmaak nodig heeft zou zonder `localStorage` op elke pagina de knop weer moeten zoeken en aanklikken (zie 3.1 en 3.2).
 
 ### 5.3 Veilig omgaan met gegevens
+
+Tekst die een bezoeker invult en die daarna op de pagina verschijnt, zetten we met `textContent` in de pagina en nooit met `innerHTML`. Nieuwe elementen maken we met `createElement`. Met `innerHTML` zou de browser de invoer als HTML lezen: een bezoeker zou dan bijvoorbeeld `<img src="x" onerror="...">` kunnen invullen, waarna de browser de JavaScript in `onerror` uitvoert (cross-site scripting, XSS). Met `textContent` wordt dezelfde invoer als gewone tekst getoond. Dit is getest in testscenario 11 van het [functioneel ontwerp](../ontwerp/functioneel-ontwerp.md) en in de [securitycheck van week 13](../testing/week13-securitycheck.md).
+
+De controles in de browser (`required`, `pattern` en de controles in JavaScript) helpen de bezoeker, maar kunnen met DevTools worden omzeild. Zodra bestellingen, reserveringen en berichten echt worden opgeslagen, moet de invoer daarom ook aan de serverkant opnieuw worden gecontroleerd.
 
 ## 6. Testaanpak en bekende beperkingen
