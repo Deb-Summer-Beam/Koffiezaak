@@ -198,3 +198,22 @@ Tekst die een bezoeker invult en die daarna op de pagina verschijnt, zetten we m
 De controles in de browser (`required`, `pattern` en de controles in JavaScript) helpen de bezoeker, maar kunnen met DevTools worden omzeild. Zodra bestellingen, reserveringen en berichten echt worden opgeslagen, moet de invoer daarom ook aan de serverkant opnieuw worden gecontroleerd.
 
 ## 6. Testaanpak en bekende beperkingen
+### 6.1 Testaanpak
+
+Elke nieuwe functie wordt getest in de browser voordat deze naar `main` gaat. We testen handmatig in Chrome en gebruiken Chrome DevTools om verschillende schermbreedtes na te bootsen en om de Console en het tabblad Network te controleren. De HTML- en CSS-bestanden zijn gecontroleerd met de W3C-validators (zie de README, Controle week 1 en 2). Per test leggen we het doel, de stappen, het verwachte en het werkelijke resultaat en het bewijs vast. De testscenario's bij de requirements staan in hoofdstuk 7 van het [functioneel ontwerp](../ontwerp/functioneel-ontwerp.md). De uitgebreide testverslagen staan in `docs/testing/`:
+
+| Testverslag | Onderwerp |
+|---|---|
+| [deel1-testoverzicht.md](../testing/deel1-testoverzicht.md) | Navigatie, HTML-validatie en schermformaten |
+| [deel2-testoverzicht.md](../testing/deel2-testoverzicht.md) | Bestelformulier: toevoegen, totaalbedrag en foutmeldingen |
+| [week13-securitycheck.md](../testing/week13-securitycheck.md) | Invoercontrole, veilige weergave met `textContent`, XSS en toetsenbord |
+| [issue-52-testverslag.md](../testing/issue-52-centrale-productgegevens/issue-52-testverslag.md) | Producten uit `menu-groep.json` en foutmelding bij een laadfout |
+| [issue-56-testverslag.md](../testing/issue-56-menukaart/issue-56-testverslag.md) | Menukaart, winkelwagen en schermbreedtes |
+| [issue-60-testverslag.md](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md) | Producten van de menukaart naar de bestelpagina |
+
+### 6.2 Bekende beperkingen
+- **Geen back-end.** Bestellingen, reserveringen en contactberichten worden niet opgeslagen of verstuurd. De website toont alleen een bevestiging. Dit valt buiten dit project (zie het ondernemingsplan, hoofdstuk 1).
+- **Contactformulier.** Het contactformulier staat binnen een ander formulier, waardoor het niet goed werkt. Dit wordt opgelost in #111.
+- **Afbeeldingen.** De afbeeldingen zijn groot en maken het laden van de pagina's trager. Dit wordt opgelost in #115.
+- **Meldingen met `alert()`.** Een paar meldingen verschijnen nog als pop-up in plaats van op de pagina. Een pop-up wordt niet altijd goed voorgelezen door een schermlezer. Dit wordt opgelost in #101.
+- **Prestaties en toegankelijkheid.** De meting met Lighthouse en de handmatige toegankelijkheidscheck volgen nog in #112. De resultaten en verbeteringen worden daarna in dit hoofdstuk en in 5.2 aangevuld.
