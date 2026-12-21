@@ -13,15 +13,40 @@
 
 Cozy Brew is een website voor (deeltijd)studenten en werkenden die in hun drukke leven een rustige koffiezaak zoeken. De site laat met een menu dat altijd actueel is zien wat Cozy Brew aanbiedt. De bezoeker kan via de site een tafel reserveren, een bestelling plaatsen en via een contactformulier contact opnemen.
 
+## Belangrijkste functies
+
+| Pagina | Wat de bezoeker er kan doen |
+|---|---|
+| [Home](code/index.html) | Een eerste indruk krijgen: zien of Cozy Brew nu open is, een tekst met typ-effect, waar Cozy Brew voor staat en een carrousel met foto's. |
+| [Menu](code/menu.html) | Alle producten bekijken met foto, omschrijving en prijs, en producten in de winkelwagen zetten. |
+| [Contact](code/contact.html) | Het adres en e-mailadres vinden en een vraag stellen via het contactformulier. |
+| [Reservering](code/reservering.html) | Een tafel reserveren met een datum, tijd, aantal personen en eventueel een opmerking. Op een gesloten dag krijgt de bezoeker een melding en er zijn alleen tijden binnen de openingstijden te kiezen. |
+| [Werken bij](code/werkenbij.html) | Lezen wie Cozy Brew zoekt en naar welk e-mailadres een cv en motivatiebrief kunnen. |
+| [Bestellen](code/bestelling.html) | De bestelling uit de winkelwagen afronden, of hier zelf producten kiezen en bestellen. |
+
+Op elke pagina staan in de header twee knoppen: **Dark-Mode** voor een donkere weergave en **Makkelijker lezen** voor grotere tekst met meer ruimte. De browser onthoudt beide keuzes, ook op andere pagina's.
+
+In de footer van elke pagina staan het adres, het e-mailadres en het copyright.
+
+## Technische keuzes
+
+- HTML, CSS en JavaScript zonder frameworks; één stylesheet (`style.css`) en per pagina een eigen script waar nodig.
+- Alle producten en prijzen staan in [`menu-groep.json`](code/json/menu-groep.json) en worden met `fetch()` opgehaald (TO hoofdstuk 4).
+- De winkelwagen staat in `sessionStorage`, de voorkeuren voor darkmode en "Makkelijker lezen" in `localStorage` (TO 3.1).
+- Tekst van bezoekers komt met `textContent` op de pagina, nooit met `innerHTML` (TO 5.3).
+
+Meer uitleg staat in het [technisch ontwerp](docs/technisch/technisch-ontwerp.md).
+
+## Bekende beperkingen
+
+Er is nog geen back-end: bestellingen, reserveringen en contactberichten worden niet opgeslagen of verstuurd. De overige beperkingen en de issues waarin ze worden opgelost staan in [hoofdstuk 6.2 van het technisch ontwerp](docs/technisch/technisch-ontwerp.md).
+
 ## Aangeboden producten
 
 Producten die we aanbieden met de bijbehorende prijzen zijn te vinden in onze [JSON](code/json/menu-groep.json). 
 Wanneer in de JSON de data zoals een prijs wordt aangepast, past het [menu](code/menu.html) zich automatisch aan.
 
-Momenteel wordt er aan gewerkt om onze [bestelpagina](code/bestelling.html) ook automatisch te laten updaten via de JSON, zie issue [#52](https://github.com/Deb-Summer-Beam/Koffiezaak/issues/52).
-
-Door gebruik te maken van een JSON hoeft een beheerder niet in HTML iets aan te passen, maar blijft alles centraal in de JSON. 
- 
+Ook de [bestelpagina](code/bestelling.html) haalt de producten en prijzen uit dezelfde JSON ([#52](https://github.com/Deb-Summer-Beam/Koffiezaak/issues/52)). Een beheerder hoeft daardoor nooit iets in de HTML aan te passen: alles staat centraal in de JSON.
 
 ## Controle week 1
 
@@ -42,12 +67,12 @@ Door gebruik te maken van een JSON hoeft een beheerder niet in HTML iets aan te 
 - **Wat gecontroleerd:** `code/css/style.css` via de [W3C CSS Validator](https://jigsaw.w3.org/css-validator/#validate_by_upload); de HTML-bestanden zie Controle week 1.
 - **Resultaat:** `style.css`: 0 errors, 0 warnings.
 - **Verbetering:** de `alt` gaat van de logolink naar de afbeelding en beschrijft het doel van de link ("Cozy Brew, naar de homepagina"). Een schermlezer leest dan voor waar de link naartoe gaat, in plaats van alleen "Logo van CozyBrew".
-- **Status:** gepland in [#72](https://github.com/Deb-Summer-Beam/Koffiezaak/issues/72); deze regel wordt bijgewerkt zodra #72 is gemerged.
+- **Status:** opgelost in [#72](https://github.com/Deb-Summer-Beam/Koffiezaak/issues/72). De link heeft nu `aria-label="Terug naar homepage"` en de afbeelding houdt haar eigen `alt`.
 
 ## Ontwerp week 3
 
 - **Voor wie:** (deeltijd)studenten en werkenden met een druk leven, zie [Projectbeschrijving](#projectbeschrijving) en de persona's in [hoofdstuk 2 van het ondernemingsplan](docs/project/ondernemingsplan-en-informatieplan.md).
-- **Pagina's:** Home (`index.html`), Menu, Contact, Reservering, Werken bij, Bestelling plaatsen en Over ons (`about_us.html`). Over ons is nog niet bereikbaar via de navigatie, zie [#21](https://github.com/Deb-Summer-Beam/Koffiezaak/issues/21).
+- **Pagina's:** Home (`index.html`), Menu, Contact, Reservering, Werken bij en Bestellen. Een pagina "Over ons" staat nog in de sitemap maar is er niet, zie [#21](https://github.com/Deb-Summer-Beam/Koffiezaak/issues/21).
 - **Navigatie:** iedere pagina heeft dezelfde `<nav>` in de header; het logo linkt terug naar de homepagina. Zie de [sitemap](docs/ontwerp/sitemap.png).
 - **Hoofdkleur:** donkerbruin `#4B2915` (tekst en knoppen), op de lichte achtergrond `#EAD8BE`.
 - **Aanvullende kleuren:** `#D5B797` (header) en `#DCC3A5` (navigatieknoppen en kaarten). In darkmode: `#F0E1CC` op `#1E1410`.
@@ -84,14 +109,19 @@ Door gebruik te maken van een JSON hoeft een beheerder niet in HTML iets aan te 
 |---|---|
 | Ondernemingsplan en informatieplan | [docs/project/ondernemingsplan-en-informatieplan.md](docs/project/ondernemingsplan-en-informatieplan.md) |
 | Functioneel ontwerp | [docs/ontwerp/functioneel-ontwerp.md](docs/ontwerp/functioneel-ontwerp.md) |
-| Technisch ontwerp | in ontwikkeling, zie [PR #44](https://github.com/Deb-Summer-Beam/Koffiezaak/pull/44) |
-| Moodboard | [docs/ontwerp/week03-moodboard.png](docs/ontwerp/week03-moodboard.png) |
+| Technisch ontwerp | [docs/technisch/technisch-ontwerp.md](docs/technisch/technisch-ontwerp.md) |
+| Moodboard | [docs/ontwerp/moodboard.png](docs/ontwerp/moodboard.png) |
 | Sitemap | [docs/ontwerp/sitemap.png](docs/ontwerp/sitemap.png) |
 | Wireframes | [home](design/wireframes/wireframe-home.png) en [menu](design/wireframes/wireframe-menu.png) |
 | Use-case-diagram (week 3) | [docs/uml/week03-usecase-start.png](docs/uml/week03-usecase-start.png) |
 | Activiteitendiagram (week 5) | [docs/uml/week05-activity.png](docs/uml/week05-activity.png) |
 | Sequentiediagram (week 7) | [docs/uml/week07-sequence.png](docs/uml/week07-sequence.png) |
 | Testoverzicht deel 1 | [docs/testing/deel1-testoverzicht.md](docs/testing/deel1-testoverzicht.md) |
+| Activiteitendiagram bestelproces | [docs/uml/activity-bestelproces-volledig.png](docs/uml/activity-bestelproces-volledig.png) |
+| Plan van aanpak | [docs/project/Plan van aanpak - CozyBrew.docx](docs/project/Plan%20van%20aanpak%20-%20CozyBrew.docx) |
+| Testoverzicht deel 2 | [docs/testing/deel2-testoverzicht.md](docs/testing/deel2-testoverzicht.md) |
+| Securitycheck en tests week 13 | [docs/testing/week13-securitycheck.md](docs/testing/week13-securitycheck.md) |
+| Testverslagen per issue | [#52](docs/testing/issue-52-centrale-productgegevens/issue-52-testverslag.md), [#56](docs/testing/issue-56-menukaart/issue-56-testverslag.md), [#60](docs/testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md) |
 
 ## Projectstructuur
 
@@ -99,17 +129,18 @@ Door gebruik te maken van een JSON hoeft een beheerder niet in HTML iets aan te 
 Koffiezaak/
 ├── README.md
 ├── code/                 de website
-│   ├── *.html            de pagina's (index, menu, contact, reservering, bestelling, werkenbij, about_us)
+│   ├── *.html            de pagina's (index, menu, contact, reservering, bestelling, werkenbij)
 │   ├── css/style.css     opmaak voor alle pagina's
 │   ├── javascript/       script.js (algemeen), bestellen.js, reserveren.js
 │   └── json/             menu-groep.json: alle producten en prijzen
 ├── images/               logo, foto's en productfoto's (images/Producten)
 ├── design/wireframes/    wireframes van de home- en menupagina
 └── docs/
-    ├── project/          ondernemingsplan en informatieplan
+    ├── project/          ondernemingsplan, informatieplan en plan van aanpak
     ├── ontwerp/          functioneel ontwerp, moodboard en sitemap
+    ├── technisch/        technisch ontwerp
     ├── uml/              use-case-, activiteiten- en sequentiediagram
-    ├── testing/          testoverzichten deel 1 en 2
+    ├── testing/          testoverzichten, securitycheck en testverslagen per issue
     ├── ai-terugblik/     terugblik op AI-gebruik per teamlid
     └── tools/            hulpmiddel md-naar-pdf
 ```
@@ -128,8 +159,5 @@ Open de pagina's niet door te dubbelklikken in de Verkenner. Via `file://` blokk
 
 ## Geplande uitbreidingen
 
-- Producten en prijzen op de bestelpagina uit `menu-groep.json` halen ([#52](https://github.com/Deb-Summer-Beam/Koffiezaak/issues/52))
-- De knop "In winkelwagen" op de menukaart laten werken ([#60](https://github.com/Deb-Summer-Beam/Koffiezaak/issues/60))
 - Een AI-chatbot die vragen beantwoordt op basis van het actuele menu, zie [hoofdstuk 1 van het ondernemingsplan](docs/project/ondernemingsplan-en-informatieplan.md)
 - Bestellingen, reserveringen en contactberichten echt opslaan of versturen (back-end); dit valt nu buiten het project
-
