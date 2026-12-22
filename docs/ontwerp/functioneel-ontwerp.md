@@ -47,7 +47,7 @@ Avans • Projectdocumentatie
 | Versie | Datum | Wijziging | Wie |
 |---|---|---|---|
 | 0.1 | 19-10-2026 | Eerste versie van het FO | Projectteam Cozy Brew |
-| 0.2 | 22-12-2026 | Versieoverzicht en wijzigingslog toegevoegd | Cheyenne Trommelen |
+| 0.2 | 22-12-2026 | Versieoverzicht en wijzigingslog toegevoegd | Projectteam Cozy Brew |
 
 ## 1. Inleiding
 
