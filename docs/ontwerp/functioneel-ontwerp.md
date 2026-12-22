@@ -35,12 +35,19 @@ Een warme plek voor koffie, thee en gebak
 </tr>
 <tr class="odd">
 <td><strong>Datum / versie</strong></td>
-<td>19-10-2026 | Versie 0.1</td>
+<td>22-12-2026 | Versie 0.2</td>
 </tr>
 </tbody>
 </table>
 
 Avans • Projectdocumentatie
+
+## Versieoverzicht
+
+| Versie | Datum | Wijziging | Wie |
+|---|---|---|---|
+| 0.1 | 19-10-2026 | Eerste versie van het FO | Projectteam Cozy Brew |
+| 0.2 | 22-12-2026 | Versieoverzicht en wijzigingslog toegevoegd | Cheyenne Trommelen |
 
 ## 1. Inleiding
 
