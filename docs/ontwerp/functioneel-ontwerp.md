@@ -504,6 +504,37 @@ met twaalf functionele tests.
 
 Zie het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md#testverslag--issue-60-winkelwagen-menukaart).
 
+### 6.8 Gewenste interactie
+
+#### 6.8.1 Bestelformulier
+
+| Actie bezoeker | Wat de website doet | Melding op het scherm |
+|---|---|---|
+| Klikt op toevoegen zonder product te kiezen | Voegt niets toe aan het winkelmandje | Kies eerst een product. |
+| Voert een ongeldig aantal in | Weigert het aantal | Kies een geldig heel aantal vanaf 1. |
+| Probeert een lege bestelling te bevestigen | Blokkeert de bestelling | Voeg eerst een product toe aan je bestelling. |
+| Vult een ongeldig e-mailadres in | Toont een foutmelding bij het invoerveld | Vul een geldig e-mailadres in. |
+| Klikt op Controleer bestelling met geldige gegevens | Toont de ingevoerde gegevens en de bestelling | 👤 Controleer je gegevens |
+| Bevestigt een geldige bestelling | Toont een bedankmelding en leegt het formulier en winkelmandje | ☕ Bedankt voor je bestelling! |
+
+#### 6.8.2 Reserveringsformulier
+
+| Actie bezoeker | Wat de website doet | Melding op het scherm |
+|---|---|---|
+| Kiest een datum waarop Cozy Brew geopend is | Toont de tijden binnen de openingstijden | -- Kies een tijd -- |
+| Kiest een gesloten dag | Schakelt het tijdveld uit | Helaas, we zijn gesloten op deze dag. |
+| Vult alleen spaties in als naam | Weigert de invoer | Vul alstublieft alle velden in. |
+| Verstuurt geldige gegevens | Toont een bevestiging en reset het formulier | Bedankt [naam]! Je tafel voor [aantal] op [datum] om [tijd] is gereserveerd. |
+
+#### 6.8.3 Contactformulier
+
+| Actie bezoeker | Wat de website doet | Melding op het scherm |
+|---|---|---|
+| Laat een verplicht veld leeg | Blokkeert het versturen | Browsermelding om het veld in te vullen |
+| Vult een ongeldig e-mailadres in | Blokkeert het versturen | Browsermelding voor ongeldig e-mailadres |
+| Verstuurt geldige gegevens | Toont een bevestiging en reset het formulier | Bericht is succesvol verzonden |
+
+De bevestiging van het contactformulier is de gewenste werking; de huidige fout in het formulier wordt behandeld in issue #111.
 
 
 ## 7. Testen en acceptatiecriteria
