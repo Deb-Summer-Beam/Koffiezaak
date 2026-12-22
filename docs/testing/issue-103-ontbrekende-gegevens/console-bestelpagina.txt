@@ -1,0 +1,15 @@
+[log] Vandaag zijn we open van
+10:00 tot 16:00.
+[log] Gekozen product uit menukaart: null
+[log] Producten uit JSON geladen: 37
+[log] Centrale productlijst beschikbaar: 37
+[log] Keuzelijst voorbereiden voor: 37 producten
+[warning] Ongeldig product zonder geldige prijs: {naam: "Cappuccino", categorie: "Koffie", afbeelding: "cappuccino.png", omschrijving: "Zachte, romige koffie met een lichte schuimlaag en een rijke smaak."}
+[warning] Ongeldig product zonder naam: {categorie: "Koffie", afbeelding: "flat-white.png", omschrijving: "Zachte koffie met een lichte schuimlaag en een rijke smaak.", prijs: 3.75}
+[warning] Ongeldig product zonder naam: {naam: 123, categorie: "Gebak", afbeelding: "brownie.png", omschrijving: "Naam is een getal.", prijs: 2.5}
+[warning] Ongeldig product zonder geldige prijs: {naam: "Testproduct prijs als tekst", categorie: "Gebak", afbeelding: "koekjes.png", omschrijving: "Prijs staat als tekst in de JSON.", prijs: "3.50"}
+[warning] Ongeldig product zonder geldige prijs: {naam: "Testproduct prijs null", categorie: "Gebak", afbeelding: "muffin-cupcake.png", omschrijving: "Prijs is null.", prijs: null}
+[log] Opgeslagen winkelwagen: {0: Object}
+[log] Opgeslagen winkelwagen: {0: Object}
+[log] Winkelwagenproduct gecontroleerd: {naam: "Espresso", aantal: 1, gevonden: true, prijs: 2.5}
+[log] Opgeslagen winkelwagen: {0: Object}

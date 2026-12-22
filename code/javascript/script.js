@@ -86,37 +86,71 @@ function maakProductKaart(product) {
     kaart.className = "kaart";
     kaart.dataset.categorie = product.categorie;
 
-    const foto = document.createElement("img");
-    foto.className = "product-foto";
-    foto.src = "../images/Producten/" + product.afbeelding;
-    foto.alt = "Foto van " + product.naam;
-    kaart.appendChild(foto);
+    const heeftFoto = typeof product.afbeelding === "string" && product.afbeelding.trim() !== "";
+
+    if (!heeftFoto) {
+        console.warn(product.naam + " heeft geen afbeelding");
+    }
+    else {
+
+        const foto = document.createElement("img");
+        foto.className = "product-foto";
+        foto.src = "../images/Producten/" + product.afbeelding;
+        foto.alt = "Foto van " + product.naam;
+        kaart.appendChild(foto);
+    }
 
     const titel = document.createElement("h2");
     titel.textContent = product.naam;
     kaart.appendChild(titel);
 
-    const omschrijving = document.createElement("p");
-    omschrijving.textContent = product.omschrijving;
-    kaart.appendChild(omschrijving);
+    const heeftOmschrijving = typeof product.omschrijving === "string" && product.omschrijving.trim() !== "";
+
+    if (!heeftOmschrijving) {
+        console.warn(product.naam + " heeft geen omschrijving");
+    }
+    else {
+        const omschrijving = document.createElement("p");
+        omschrijving.textContent = product.omschrijving;
+        kaart.appendChild(omschrijving);
+    }
+
+    const heeftPrijs = typeof product.prijs === "number";
 
     const prijs = document.createElement("p");
     prijs.className = "prijs";
-    prijs.textContent = product.prijs.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+    if (heeftPrijs) {
+        prijs.textContent = product.prijs.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+
+    } else {
+        console.warn(product.naam + " heeft geen geldige prijs");
+        prijs.textContent = "Prijs niet beschikbaar";
+    }
+
     kaart.appendChild(prijs);
 
-   const knop = document.createElement("button");
+    const knop = document.createElement("button");
     knop.type = "button";
     knop.className = "winkelwagen-knop";
-    knop.textContent = "In winkelwagen";
+
+
+    if (!heeftPrijs) {
+        knop.disabled = true;
+        knop.textContent = "Dit product is momenteel niet beschikbaar";
+    }
+    else {
+        knop.textContent = "In winkelwagen";
+    }
+
+
 
     knop.addEventListener("click", function () {
-    bewaarProductInWinkelwagen(product);
+        bewaarProductInWinkelwagen(product);
 
-    alert(product.naam + " is toegevoegd aan je winkelwagen!");
-});
+        alert(product.naam + " is toegevoegd aan je winkelwagen!");
+    });
 
-kaart.appendChild(knop);
+    kaart.appendChild(knop);
 
     return kaart;
 }
@@ -140,42 +174,83 @@ async function laadProducten() {
 
         const producten = await response.json();
 
-        const categorieen = [
-    "Koffie",
-    "Thee",
-    "Dranken",
-    "Gebak",
-    "Andere dranken"
-];
+        const toonProducten = producten.filter(function (product) {
+            const heeftNaam = typeof product.naam === "string" && product.naam.trim() !== "";
 
-categorieen.forEach(function (categorie) {
-    const kader = document.createElement("section");
-    kader.className = "categorie-kader";
+            if (!heeftNaam) {
+                console.warn("Product zonder naam gevonden:", product);
+            }
 
-    const titel = document.createElement("h2");
-    titel.textContent = categorie;
-    kader.appendChild(titel);
-
-    const productGrid = document.createElement("div");
-    productGrid.className = "categorie-producten";
-
-    producten
-        .filter(function (product) {
-            return product.categorie === categorie;
-        })
-        .forEach(function (product) {
-            productGrid.appendChild(maakProductKaart(product));
+            return heeftNaam;
         });
 
-    kader.appendChild(productGrid);
-    productenOverzicht.appendChild(kader);
-});
-    menuStatus.textContent = producten.length + " producten geladen";
+        const categorieen = [
+            "Koffie",
+            "Thee",
+            "Dranken",
+            "Gebak",
+            "Andere dranken"
+        ];
 
-} catch (error) {
-    console.error(error);
-    menuStatus.textContent = "Het menu kon niet worden geladen.";
-}
+        const toonOverigeProducten = toonProducten.filter(function (product) {
+            const hoortBijOverig = !categorieen.includes(product.categorie);
+
+            if (hoortBijOverig) {
+                console.warn("Product buiten de gedefinieerde categorieën gevonden:", product);
+            }
+
+            return hoortBijOverig;
+        });
+
+
+        categorieen.forEach(function (categorie) {
+            const kader = document.createElement("section");
+            kader.className = "categorie-kader";
+
+            const titel = document.createElement("h2");
+            titel.textContent = categorie;
+            kader.appendChild(titel);
+
+            const productGrid = document.createElement("div");
+            productGrid.className = "categorie-producten";
+
+            toonProducten
+                .filter(function (product) {
+                    return product.categorie === categorie;
+                })
+                .forEach(function (product) {
+                    productGrid.appendChild(maakProductKaart(product));
+                });
+
+            kader.appendChild(productGrid);
+            productenOverzicht.appendChild(kader);
+        });
+
+        if (toonOverigeProducten.length > 0) {
+            const overigeKader = document.createElement("section");
+            overigeKader.className = "categorie-kader";
+
+            const overigeTitel = document.createElement("h2");
+            overigeTitel.textContent = "Overige producten";
+            overigeKader.appendChild(overigeTitel);
+
+            const overigeProductGrid = document.createElement("div");
+            overigeProductGrid.className = "categorie-producten";
+
+            toonOverigeProducten.forEach(function (product) {
+                overigeProductGrid.appendChild(maakProductKaart(product));
+            });
+
+            overigeKader.appendChild(overigeProductGrid);
+            productenOverzicht.appendChild(overigeKader);
+        }
+        
+        menuStatus.textContent = toonProducten.length + " producten geladen";
+
+    } catch (error) {
+        console.error(error);
+        menuStatus.textContent = "Het menu kon niet worden geladen.";
+    }
 }
 
 
@@ -302,16 +377,16 @@ function wisselKoffieFoto() {
     koffieFoto.classList.add("vervagen");
 
     setTimeout(() => {
-    huidigeKoffieFoto++;
+        huidigeKoffieFoto++;
 
-    if (huidigeKoffieFoto >= koffieAfbeeldingen.length) {
-        huidigeKoffieFoto = 0;
-    }
+        if (huidigeKoffieFoto >= koffieAfbeeldingen.length) {
+            huidigeKoffieFoto = 0;
+        }
 
-    koffieFoto.src = koffieAfbeeldingen[huidigeKoffieFoto];
+        koffieFoto.src = koffieAfbeeldingen[huidigeKoffieFoto];
 
-    koffieFoto.classList.remove("vervagen");
-     }, 600);
+        koffieFoto.classList.remove("vervagen");
+    }, 600);
 }
 
 if (koffieFoto) {
