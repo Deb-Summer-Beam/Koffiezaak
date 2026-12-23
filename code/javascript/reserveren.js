@@ -3,15 +3,9 @@ const datumVeld = document.getElementById("datum");
 const tijdVeld = document.getElementById("tijd");
 const datumMelding = document.getElementById("datumMelding");
 const reserveerBevestiging = document.getElementById("reserveerBevestiging");
-const vandaag = new Date();
-const jaar = vandaag.getFullYear();
-const maand = vandaag.getMonth() + 1; //Maanden tellen vanaf 0, dus +1
-const dag = vandaag.getDate();
-const maandTekst = String(maand).padStart(2, "0");
-const dagTekst = String(dag).padStart(2, "0");
-const vandaagTekst = jaar + "-" + maandTekst + "-" + dagTekst;
 
-datumVeld.min = vandaagTekst;
+const vandaagFormat = new Date().toLocaleDateString('sv-SE');
+datumVeld.min = vandaagFormat;
 
 const openingstijden = {
   zondag: { open: "10:00", dicht: "16:00" },
@@ -31,6 +25,18 @@ datumVeld.addEventListener("change", () => {
 
   const gekozenDag = gekozenDatum.getDate();
   const gekozenMaand = gekozenDatum.getMonth() + 1;
+
+  if (datumVeld.value === "") {
+    datumMelding.textContent = "Kies eerst een datum.";
+    tijdVeld.disabled = true;
+    tijdVeld.replaceChildren();
+    const eersteOptie = document.createElement("option");
+    eersteOptie.value = "";
+    eersteOptie.textContent = "-- Kies eerst een datum --";
+    tijdVeld.appendChild(eersteOptie);
+    return;
+  }
+
   if (
     (gekozenDag === 1 && gekozenMaand === 1) ||
     (gekozenDag === 25 && gekozenMaand === 12) ||
@@ -81,15 +87,13 @@ reserveerFormulier.addEventListener("submit", (event) => {
 
   }
 
-
   //Gegevens ophalen
   const naam = document.getElementById("naam").value;
   const email = document.getElementById("email").value;
   const telefoon = document.getElementById("telefoon").value;
   const personen = document.getElementById("personen").value;
 
-
-  // Verleden met alleen spaties afvangen
+  // Velden met alleen spaties afvangen
   if (naam.trim() === "" || email.trim() === "" || telefoon.trim() === "" || personen.trim() === "") {
     reserveerBevestiging.textContent = "Vul alstublieft alle velden in.";
     return;
@@ -105,7 +109,7 @@ reserveerFormulier.addEventListener("submit", (event) => {
   tijdVeld.replaceChildren();
   const startOptie = document.createElement("option");
   startOptie.value = "";
-  startOptie.textContent = "-- Kies een datum --";
+  startOptie.textContent = "-- Kies eerst een datum --";
   tijdVeld.appendChild(startOptie);
   tijdVeld.disabled = true;
 });
