@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="javascript/script.js" defer> </script>
-  <script src="javascript/bestellen.js" defer></script>
+  <script src="javascript/bestellen.js" defer type="module"></script>
 </head>
 
 <body>
@@ -76,7 +76,7 @@
 
         <div class="veld">
           <label for="telefoon">Telefoonnummer:</label>
-          <input type="tel" id="telefoon" name="telefoon" required aria-describedby="telefoon-fout">
+          <input type="tel" id="telefoon" name="telefoon" required pattern="[0-9+ ]{10,15}" aria-describedby="telefoon-fout">
           <span id="telefoon-fout" class="foutmelding" role="alert"></span>
         </div>
 

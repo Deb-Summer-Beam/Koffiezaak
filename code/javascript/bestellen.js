@@ -1,3 +1,4 @@
+import { valideerInput } from "./validatie.js";
 let menuProducten = [];
 // Voorkomen dat automatisch geladen producten dubbel worden opgeslagen
 // false:de klant voegt zelf de product toe
@@ -14,7 +15,7 @@ async function haalMenuProductenOp() {
 
     try {
         const response = await fetch("json/menu-groep.json");
-        
+
         if (!response.ok) {
             throw new Error("Producten laden mislukt: " + response.status);
         }
@@ -36,7 +37,7 @@ async function vulBestelpaginaMetWinkelwagen() {
     menuProducten = await haalMenuProductenOp();
 
     if (menuProducten === null) {
-        return;   
+        return;
     }
 
     vulProductKeuzelijst(menuProducten);
@@ -205,121 +206,66 @@ toevoegenBtn.addEventListener("click", () => {
 });
 
 
-// Toon een veldgerichte foutmelding
-function toonVeldFout(veldId, melding) {
-    const veld = document.getElementById(veldId);
-    const fout = document.getElementById(veldId + "-fout");
+const velden = [
+    "naam",
+    "email",
+    "telefoon",
+    "adres",
+    "postcode",
+    "plaats"
+];
 
-    fout.textContent = melding;
-    veld.setAttribute("aria-invalid", "true");
-    veld.focus();
-
-    return false;
-}
-
-
-// Verwijder eerdere foutmeldingen van alle klantgegevensvelden
-function wisVeldFouten() {
-    const velden = [
-        "naam",
-        "email",
-        "telefoon",
-        "adres",
-        "postcode",
-        "plaats"
-    ];
-
-    velden.forEach((veldId) => {
-        document.getElementById(veldId + "-fout").textContent = "";
-        document.getElementById(veldId).removeAttribute("aria-invalid");
+// Voegt eventListener toe die per veldje validatie laat uitvoeren
+function blurToevoegen(veldId) {
+    const inputVeld = document.getElementById(veldId);
+    inputVeld.addEventListener('blur', function () {
+        valideerVeld(veldId);
     });
 }
 
+// Laat ingevulde gegevens valideren en laat resultaat op pagina printen
+function valideerVeld(veldId) {
+    const inputVeld = document.getElementById(veldId);
+    const validatieResultaat = valideerInput(inputVeld);
 
-// Centrale validatie voor beide bestelknoppen
-function valideerKlantgegevens() {
-    wisVeldFouten();
+    printFoutbericht(veldId, validatieResultaat);
 
-    const naam = document.getElementById("naam").value.trim();
-    const emailVeld = document.getElementById("email");
-    const telefoon = document.getElementById("telefoon").value.trim();
-    const adres = document.getElementById("adres").value.trim();
-    const postcode = document.getElementById("postcode").value.trim();
-    const plaats = document.getElementById("plaats").value.trim();
-
-    // Naam controleren
-    if (naam.length < 2) {
-        return toonVeldFout("naam",
-            "Vul een naam in met minimaal 2 tekens.");
+    if (validatieResultaat === "") {
+        return true;
     }
-
-    // E-mailadres controleren
-    if (!emailVeld.validity.valid) {
-        return toonVeldFout("email",
-            "Vul een geldig e-mailadres in.");
-    }
-
-    // Telefoonnummer controleren
-    if (telefoon === "") {
-        return toonVeldFout("telefoon",
-            "Vul je telefoonnummer in.");
-    }
-
-    if (!/^[0-9+\s()-]+$/.test(telefoon)) {
-        return toonVeldFout("telefoon",
-            "Gebruik alleen cijfers en toegestane telefoontekens.");
-    }
-
-    const telefoonCijfers = telefoon.replace(/\D/g, "");
-
-    if (telefoonCijfers.length < 10 || telefoonCijfers.length > 15) {
-        return toonVeldFout("telefoon",
-            "Vul een telefoonnummer in met 10 tot 15 cijfers.");
-    }
-
-    // Adres controleren
-    const adresPatroon = /^(?=.{5,}$)(?=.*[a-zA-ZÀ-ÿ]{3,})(?=.*\d)[a-zA-ZÀ-ÿ0-9\s.'-]+$/;
-
-    if (!adresPatroon.test(adres)) {
-        return toonVeldFout("adres",
-            "Vul een geldig adres in, bijvoorbeeld Kerkstraat 12.");
-    }
-
-    // Postcode controleren
-    const postcodePatroon = /^[1-9][0-9]{3}\s?[a-zA-Z]{2}$/;
-
-    if (!postcodePatroon.test(postcode)) {
-        return toonVeldFout("postcode",
-            "Vul een geldige postcode in, bijvoorbeeld 4811AB.");
-    }
-
-    // Plaatsnaam controleren
-    const plaatsPatroon = /^[a-zA-ZÀ-ÿ]{2,}(?:[\s'-]+[a-zA-ZÀ-ÿ]{2,})*$/;
-
-    if (!plaatsPatroon.test(plaats)) {
-        return toonVeldFout("plaats",
-            "Vul een geldige plaatsnaam in, bijvoorbeeld Breda of Den Haag.");
-    }
-
-    return true;
+    return false;
 }
+
+// Print tekst op pagina onder juiste veldje
+function printFoutbericht(veldId, resultaat) {
+    const veld = document.getElementById(veldId);
+    document.getElementById(veldId + "-fout").textContent = resultaat;
+    
+    if (resultaat === "") {
+        veld.removeAttribute("aria-invalid");
+        return;
+    }
+    veld.setAttribute("aria-invalid", "true");
+}
+
+// Getriggered door controle- en bestelknop, die per veldje validatie laten uitvoeren
+function valideerKlantgegevens() {
+    let allesGeldig = true;
+
+    velden.forEach(function (veldId) {
+        if (!valideerVeld(veldId)) {
+            allesGeldig = false;
+        }
+    });
+    return allesGeldig;
+}
+
+// Voegt voor elk veld een eventListener 'blur' toe wanneer de pagina laadt
+velden.forEach(blurToevoegen);
 
 
 const controleerBtn = document.getElementById("controleerBtn");
 const controleOverzicht = document.getElementById("controleOverzicht");
-
-// Postcodefoutmelding wissen zodra de postcode geldig is
-const postcodeInput = document.getElementById("postcode");
-const postcodeFoutmelding = document.getElementById("postcode-fout");
-const postcodeRegex = /^[1-9][0-9]{3}\s?[a-zA-Z]{2}$/;
-
-postcodeInput.addEventListener("input", () => {
-    if (postcodeRegex.test(postcodeInput.value.trim())) {
-        postcodeFoutmelding.textContent = "";
-        postcodeInput.removeAttribute("aria-invalid");
-    }
-});
-
 
 controleerBtn.addEventListener("click", () => {
 
