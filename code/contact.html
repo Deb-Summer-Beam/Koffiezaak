@@ -4,10 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact</title>
+    <title>CozyBrew - Contact</title>
     <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="javascript/script.js" defer></script>
+    <script src="javascript/contact.js" type="module"></script>
 </head>
 
 <body>
@@ -40,7 +41,7 @@
 
     <main>
         <h1>Contact</h1>
-        <form>
+        <form id="contact-form" novalidate>
             <div class="sterren boven">
                 ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦
             </div>
@@ -64,28 +65,28 @@
                         <a href="mailto:info@cozybrew.nl">info@cozybrew.nl</a>
                     </p>
                 </section>
-                </section>
                 <section class="contact-card">
                     <h2>Neem contact op</h2>
-                    <form id="contact-form">
-
                         <div class="veld">
-                            <label for="naam-input">Naam:</label>
-                            <input type="text" name="naam" required id="naam-input">
+                            <label for="naam">Naam:</label>
+                            <input type="text" name="naam" required id="naam" aria-describedby="naam-fout">
+                            <span id="naam-fout" class="foutmelding" role="alert"></span>
                         </div>
                         <div class="veld">
-                            <label for="email-input">Email:</label>
-                            <input type="email" name="email" required id="email-input">
+                            <label for="email">Email:</label>
+                            <input type="email" name="email" required id="email" aria-describedby="email-fout">
+                            <span id="email-fout" class="foutmelding" role="alert"></span>
                         </div>
                         <div class="veld">
-                            <label for="bericht-input">Bericht:</label>
-                            <textarea name="bericht" required id="bericht-input"></textarea>
+                            <label for="bericht">Bericht:</label>
+                            <textarea name="bericht" required id="bericht" aria-describedby="bericht-fout"></textarea>
+                            <span id="bericht-fout" class="foutmelding" role="alert"></span>
                         </div>
                         <button class="knop" type="submit">Verstuur</button>
                         <p id="contact-form-status"></p>
-                    </form>
                 </section>
             </div>
+        </form>
     </main>
     <footer>
         <div class="footerInfo">

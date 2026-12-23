@@ -62,7 +62,7 @@ function valideerVeld(veldId) {
 function printFoutbericht(veldId, resultaat) {
     const veld = document.getElementById(veldId);
     document.getElementById(veldId + "-fout").textContent = resultaat;
-    
+
     if (resultaat === "") {
         veld.removeAttribute("aria-invalid");
         return;

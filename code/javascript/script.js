@@ -178,7 +178,7 @@ async function laadProducten() {
             overigeKader.appendChild(overigeProductGrid);
             productenOverzicht.appendChild(overigeKader);
         }
-        
+
         menuStatus.textContent = toonProducten.length + " producten geladen";
 
     } catch (error) {
@@ -276,20 +276,6 @@ if (dagNummer === 1 && maandNummer === 1) {
     openGesloten = "Er is iets misgegaan bij het berekenen van de dag.";
 }
 document.getElementById("openGesloten").textContent = openGesloten;
-
-
-// Contactformulier functionaliteit
-const contactSubmitForm = document.querySelector('#contact-form');
-
-if (contactSubmitForm) {
-    contactSubmitForm.addEventListener('submit', submitContactForm);
-}
-
-function submitContactForm(event) {
-    event.preventDefault();
-    contactSubmitForm.reset();
-    document.querySelector('#contact-form-status').textContent = "Bericht is succesvol verzonden";
-}
 
 
 //Foto's koffiebanner homepagina

@@ -19,13 +19,14 @@ const openingstijden = {
   zaterdag: { open: "09:00", dicht: "16:00" },
 };
 
+
 const velden = [
-    "naam",
-    "email",
-    "telefoon"
+  "naam",
+  "email",
+  "telefoon"
 ];
 
-// Voegt voor elk veld een eventListener 'blur' toe wanneer de pagina laadt
+// Voegt voor elk veld eventListeners 'blur' en 'input' toe wanneer de pagina laadt
 velden.forEach(listenersToevoegen);
 
 datumVeld.addEventListener("change", () => {
@@ -87,7 +88,6 @@ datumVeld.addEventListener("change", () => {
 
 reserveerFormulier.addEventListener("submit", (event) => {
   event.preventDefault();
-
   reserveerBevestiging.textContent = "";
 
   //gesloten dag; een veld dat op slot staat controleert de browser niet. 
@@ -96,7 +96,7 @@ reserveerFormulier.addEventListener("submit", (event) => {
     return;
   }
 
-  if (!valideerVelden(velden)){
+  if (!valideerVelden(velden)) {
     return;
   }
 
