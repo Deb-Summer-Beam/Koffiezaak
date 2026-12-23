@@ -87,15 +87,12 @@ function bewaarProductInWinkelwagen(product) {
 function maakProductKaart(product) {
     const kaart = document.createElement("article");
     kaart.className = "kaart";
-    kaart.dataset.categorie = product.categorie;
 
     const heeftFoto = typeof product.afbeelding === "string" && product.afbeelding.trim() !== "";
 
     if (!heeftFoto) {
         console.warn(product.naam + " heeft geen afbeelding");
-    }
-    else {
-
+    } else {
         const foto = document.createElement("img");
         foto.className = "product-foto";
         foto.src = "../images/Producten/" + product.afbeelding;
@@ -111,41 +108,31 @@ function maakProductKaart(product) {
 
     if (!heeftOmschrijving) {
         console.warn(product.naam + " heeft geen omschrijving");
-    }
-    else {
+    } else {
         const omschrijving = document.createElement("p");
         omschrijving.textContent = product.omschrijving;
         kaart.appendChild(omschrijving);
     }
 
     const heeftPrijs = typeof product.prijs === "number";
-
-    const prijs = document.createElement("p");
-    prijs.className = "prijs";
-    if (heeftPrijs) {
-        prijs.textContent = product.prijs.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
-
-    } else {
-        console.warn(product.naam + " heeft geen geldige prijs");
-        prijs.textContent = "Prijs niet beschikbaar";
-    }
-
-    kaart.appendChild(prijs);
-
     const knop = document.createElement("button");
     knop.type = "button";
     knop.className = "winkelwagen-knop";
 
+    const prijs = document.createElement("p");
+    prijs.className = "prijs";
 
-    if (!heeftPrijs) {
+    if (heeftPrijs) {
+        prijs.textContent = product.prijs.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+        knop.textContent = "In winkelwagen";
+    } else {
+        console.warn(product.naam + " heeft geen geldige prijs");
+        prijs.textContent = "Prijs niet beschikbaar";
         knop.disabled = true;
         knop.textContent = "Dit product is momenteel niet beschikbaar";
     }
-    else {
-        knop.textContent = "In winkelwagen";
-    }
 
-
+    kaart.appendChild(prijs);
 
     knop.addEventListener("click", function () {
         bewaarProductInWinkelwagen(product);
@@ -280,13 +267,13 @@ function toggleDarkmode() {
     }
 }
 
-function localStorageCheckDarkmode() {
+function checkLocalStorageDarkmode() {
     if (localStorage.getItem("darkmodeValue") == "on") {
         document.documentElement.classList.add("donker");
     }
 }
 
-localStorageCheckDarkmode();
+checkLocalStorageDarkmode();
 
 
 // Accessibility functionaliteit
@@ -306,19 +293,17 @@ function toggleAccessibility() {
     }
 }
 
-function localStorageCheckAccessibility() {
+function checkLocalStorageAccessibility() {
     if (localStorage.getItem('accessibilityValue') == "on") {
         document.documentElement.classList.add('accessibility');
     }
 }
 
-localStorageCheckAccessibility();
+checkLocalStorageAccessibility();
 
 
 // Openingsuren functionaliteit
-const uur = new Date().getHours();
 const dagNaam = new Date().toLocaleDateString('nl-NL', { weekday: 'long' });
-const datum = new Date().toLocaleDateString('nl-NL');
 const dagNummer = new Date().getDate();
 const maandNummer = new Date().getMonth() + 1; // Maanden tellen vanaf 0, dus +1
 
@@ -355,10 +340,10 @@ document.getElementById("openGesloten").textContent = openGesloten;
 const contactSubmitForm = document.querySelector('#contact-form');
 
 if (contactSubmitForm) {
-    contactSubmitForm.addEventListener('submit', submitButton);
+    contactSubmitForm.addEventListener('submit', submitContactForm);
 }
 
-function submitButton(event) {
+function submitContactForm(event) {
     event.preventDefault();
     contactSubmitForm.reset();
     document.querySelector('#contact-form-status').textContent = "Bericht is succesvol verzonden";
