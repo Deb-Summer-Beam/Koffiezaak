@@ -188,7 +188,6 @@ async function laadProducten() {
 
             return heeftNaam;
         });
-        menuStatus.textContent = producten.length + " producten geladen";
 
         const categorieen = [
             "Koffie",

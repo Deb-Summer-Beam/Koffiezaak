@@ -32,6 +32,7 @@ async function haalMenuProductenOp() {
     }
 }
 
+
 haalMenuProductenOp().then(function (producten) {
     if (producten) {
         menuProducten = producten;
@@ -113,12 +114,12 @@ function vulProductKeuzelijst(producten) {
     });
 }
 
+
 const toevoegenBtn = document.getElementById("toevoegenBtn");
 const winkelmandje = document.getElementById("winkelmandje");
 const totaalBestelling = document.getElementById("totaalBestelling");
 
 let winkelmandTotaal = 0;
-
 
 // Product ontvangen vanuit de menukaart
 const gekozenProductUitMenu = sessionStorage.getItem("gekozenProduct");
@@ -148,7 +149,8 @@ toevoegenBtn.addEventListener("click", () => {
         alert("Dit product is niet gevonden in de menukaart.");
         return;
     }
-    // Issue #56 - Alleen handmatig toegevoegde producten opslaan
+
+    // Handmatig toegevoegde producten opslaan
     if (!winkelwagenWordtGeladen) {
         const opgeslagenWinkelwagen = haalOpgeslagenWinkelwagenOp();
 
@@ -170,6 +172,7 @@ toevoegenBtn.addEventListener("click", () => {
             JSON.stringify(opgeslagenWinkelwagen)
         );
     }
+
     const prijs = gekozenItem.prijs;
     const totaal = berekenTotaal(prijs, gekozenAantal);
     const regel = document.createElement("li");
@@ -330,9 +333,9 @@ function valideerKlantgegevens() {
     return true;
 }
 
+
 const controleerBtn = document.getElementById("controleerBtn");
 const controleOverzicht = document.getElementById("controleOverzicht");
-
 
 // Postcodefoutmelding wissen zodra de postcode geldig is
 const postcodeInput = document.getElementById("postcode");
@@ -345,6 +348,7 @@ postcodeInput.addEventListener("input", () => {
         postcodeInput.removeAttribute("aria-invalid");
     }
 });
+
 
 controleerBtn.addEventListener("click", () => {
 
