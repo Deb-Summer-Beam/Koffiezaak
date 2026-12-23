@@ -69,8 +69,15 @@ datumVeld.addEventListener("change", () => {
     eersteOptie.textContent = "-- Kies een tijd --";
     tijdVeld.appendChild(eersteOptie);
 
-    const openUur = parseInt(tijdenVandaag.open);
+    let openUur = parseInt(tijdenVandaag.open);
     const dichtUur = parseInt(tijdenVandaag.dicht);
+
+    // openUur van vandaag aanpassen naar huidige tijd +1 uur
+    const huidigUur = new Date().getHours();
+
+    if (datumVeld.value === vandaagFormat && huidigUur >= openUur) {
+      openUur = huidigUur + 1;
+    }
 
     for (let tijdUur = openUur; tijdUur < dichtUur; tijdUur++) {
       const uurTekst = String(tijdUur).padStart(2, "0");
@@ -96,7 +103,7 @@ reserveerFormulier.addEventListener("submit", (event) => {
    if (!valideerVelden(velden)) {
     return;
   }
-  
+
   //gesloten dag; een veld dat op slot staat controleert de browser niet. 
   if (tijdVeld.disabled === true) {
     reserveerBevestiging.textContent = "Helaas, we zijn gesloten op deze dag.";
