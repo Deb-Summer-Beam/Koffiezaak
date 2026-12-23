@@ -1,4 +1,4 @@
-import { valideerInput } from "./validatie.js";
+import { listenersToevoegen, valideerVelden } from "./validatie.js";
 let menuProducten = [];
 // Voorkomen dat automatisch geladen producten dubbel worden opgeslagen
 // false:de klant voegt zelf de product toe
@@ -215,53 +215,8 @@ const velden = [
     "plaats"
 ];
 
-// Voegt eventListener toe die per veldje validatie laat uitvoeren
-function blurToevoegen(veldId) {
-    const inputVeld = document.getElementById(veldId);
-    inputVeld.addEventListener('blur', function () {
-        valideerVeld(veldId);
-    });
-}
-
-// Laat ingevulde gegevens valideren en laat resultaat op pagina printen
-function valideerVeld(veldId) {
-    const inputVeld = document.getElementById(veldId);
-    const validatieResultaat = valideerInput(inputVeld);
-
-    printFoutbericht(veldId, validatieResultaat);
-
-    if (validatieResultaat === "") {
-        return true;
-    }
-    return false;
-}
-
-// Print tekst op pagina onder juiste veldje
-function printFoutbericht(veldId, resultaat) {
-    const veld = document.getElementById(veldId);
-    document.getElementById(veldId + "-fout").textContent = resultaat;
-    
-    if (resultaat === "") {
-        veld.removeAttribute("aria-invalid");
-        return;
-    }
-    veld.setAttribute("aria-invalid", "true");
-}
-
-// Getriggered door controle- en bestelknop, die per veldje validatie laten uitvoeren
-function valideerKlantgegevens() {
-    let allesGeldig = true;
-
-    velden.forEach(function (veldId) {
-        if (!valideerVeld(veldId)) {
-            allesGeldig = false;
-        }
-    });
-    return allesGeldig;
-}
-
 // Voegt voor elk veld een eventListener 'blur' toe wanneer de pagina laadt
-velden.forEach(blurToevoegen);
+velden.forEach(listenersToevoegen);
 
 
 const controleerBtn = document.getElementById("controleerBtn");
@@ -275,7 +230,7 @@ controleerBtn.addEventListener("click", () => {
     }
 
     // Valideer ingevulde gegevens
-    if (!valideerKlantgegevens()) {
+    if (!valideerVelden(velden)) {
         return;
     }
 
@@ -356,7 +311,7 @@ bestelFormulier.addEventListener("submit", (event) => {
     }
 
     // Valideer ingevulde gegevens
-    if (!valideerKlantgegevens()) {
+    if (!valideerVelden(velden)) {
         return;
     }
 

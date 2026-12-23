@@ -1,3 +1,5 @@
+import { listenersToevoegen, valideerVelden } from "./validatie.js";
+
 const reserveerFormulier = document.getElementById("reserveerFormulier");
 const datumVeld = document.getElementById("datum");
 const tijdVeld = document.getElementById("tijd");
@@ -17,6 +19,14 @@ const openingstijden = {
   zaterdag: { open: "09:00", dicht: "16:00" },
 };
 
+const velden = [
+    "naam",
+    "email",
+    "telefoon"
+];
+
+// Voegt voor elk veld een eventListener 'blur' toe wanneer de pagina laadt
+velden.forEach(listenersToevoegen);
 
 datumVeld.addEventListener("change", () => {
   const gekozenDatum = new Date(datumVeld.value);
@@ -84,20 +94,15 @@ reserveerFormulier.addEventListener("submit", (event) => {
   if (tijdVeld.disabled === true) {
     reserveerBevestiging.textContent = "Helaas, we zijn gesloten op deze dag.";
     return;
+  }
 
+  if (!valideerVelden(velden)){
+    return;
   }
 
   //Gegevens ophalen
   const naam = document.getElementById("naam").value;
-  const email = document.getElementById("email").value;
-  const telefoon = document.getElementById("telefoon").value;
   const personen = document.getElementById("personen").value;
-
-  // Velden met alleen spaties afvangen
-  if (naam.trim() === "" || email.trim() === "" || telefoon.trim() === "" || personen.trim() === "") {
-    reserveerBevestiging.textContent = "Vul alstublieft alle velden in.";
-    return;
-  }
 
   const datumNL = new Date(datumVeld.value).toLocaleDateString("nl-NL");
   reserveerBevestiging.textContent =
