@@ -52,7 +52,9 @@ Verandert de style van Cozybrew, dan moeten deze variabelen ook aangepast worden
 
 ## In de toekomst werken met `.md` files
 
-- Gebruik ## voor kopjes in plaats van **vetgedrukt**, dan krijt het een schonere / juiste opmaak. 
+- Gebruik één `#` voor de titel, `##` voor een hoofdstuk en `###` voor een paragraaf. Elk hoofdstuk (`##`) begint in de PDF op een nieuwe pagina.
+- Heeft een document 3 of meer hoofdstukken, dan zet het script er automatisch een inhoudsopgave in, vóór het eerste hoofdstuk.
+- Gebruik kopjes (`##`) in plaats van **vetgedrukte** tekst, dan klopt de opmaak en de inhoudsopgave.
 - Tabellen werken ook:
 
 ```

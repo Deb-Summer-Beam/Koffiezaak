@@ -11,7 +11,14 @@ html_pad = (script_map / "test.html").resolve()
 with open(md_pad, encoding="utf-8", mode='r') as file:
     content = file.read()
 
-html = markdown.markdown(content, extensions=["extra"])
+# Markdown omzetten naar HTML, met een inhoudsopgave van hoofdstukken (##) en paragrafen (###)
+md = markdown.Markdown(extensions=["extra", "toc"], extension_configs={"toc": {"toc_depth": "2-3"}})
+html = md.convert(content)
+
+# Inhoudsopgave alleen bij minstens 3 hoofdstukken, geplaatst vóór het eerste hoofdstuk
+if len(md.toc_tokens) >= 3:
+    inhoudsopgave = f'<nav class="inhoudsopgave"><p class="toc-titel">Inhoudsopgave</p>{md.toc}</nav>'
+    html = html.replace("<h2", inhoudsopgave + "<h2", 1)
 
 title = md_pad.stem.capitalize()
 
@@ -28,7 +35,6 @@ pagina = f"""<!DOCTYPE html>
     <header>
       <img src="../../../images/cozybrew_logo.png" alt="Logo van CozyBrew" class="logo">
       <p class="tagline">Koffie, gebak & gezelligheid</p>
-       <h1>{title}</h1>
     </header>
     <main>
 

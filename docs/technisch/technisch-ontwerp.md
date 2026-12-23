@@ -133,15 +133,17 @@ De gegevens worden opgehaald met `fetch("json/menu-groep.json")`. Fetch gebruikt
 #### Datacontract
 Een datacontract beschrijft welke gegevens een onderdeel gebruikt en welke afspraken daarvoor gelden. Voor elk product in menu-groep.json geldt:
 
-| Veld | Type | Verplicht | Als het veld ontbreekt |
+| Veld | Type | Verplicht | Als het veld ontbreekt of ongeldig is |
 |---|---|---|---|
-| naam | string | ja | Product niet getoond |
-| categorie | string | nee | Product onder "Overige producten" |
+| naam | string | ja | Product niet getoond, niet op de menukaart en niet in de keuzelijst op bestelling.html |
+| categorie | string | nee | Product onder "Overige producten". Dit geldt ook voor een categorie die niet in de lijst staat of anders geschreven is, zoals "koffie" met een kleine letter |
 | afbeelding | string | nee | Kaart zonder foto |
 | omschrijving | string | nee | Kaart zonder omschrijving |
-| prijs | number | ja | "Prijs niet beschikbaar", en de knop wordt "Dit product is momenteel niet beschikbaar." |
+| prijs | number | ja | Op de menukaart "Prijs niet beschikbaar" en de knop wordt "Dit product is momenteel niet beschikbaar". In de keuzelijst op bestelling.html staat "naam - prijs niet beschikbaar" en is het product niet te kiezen |
 
-Bij elk ontbrekend veld schrijft de website een melding met `console.warn` in de console, zodat een ontwikkelaar ziet dat er een fout in de gegevens zit, terwijl de overige producten gewoon worden getoond.
+Een veld is ongeldig als het type niet klopt, bijvoorbeeld een prijs als tekst ("3.50") of null, of een naam die een getal is. De code controleert dit met `typeof`. Een tekstveld dat leeg is of alleen spaties bevat, telt als ontbrekend.
+
+Bij elk ontbrekend of ongeldig veld schrijft de website een melding met `console.warn` in de console, zodat een ontwikkelaar ziet dat er een fout in de gegevens zit, terwijl de overige producten gewoon worden getoond.
 
 ### 4.2 Verwerking
 De JSON wordt opgehaald met de functie async function `laadProducten()` in `script.js`. Dit script staat op alle pagina’s en roept `laadProducten()` direct aan bij het laden van de pagina. De functie zoekt eerst met querySelector naar .productenoverzicht en #menuStatus. Worden die niet gevonden, dan stopt de functie meteen met return. Daardoor wordt het menu alleen op menu.html opgehaald. Tijdens het laden ziet de bezoeker de melding “Menu laden...”. Daarna zet `response.json()` het antwoord om naar een array met product-objecten. Een forEach loopt elk product langs en roept `maakProductKaart(product)` aan. Deze functie bouwt per product een `<article>` met een foto, een h2, een omschrijving, de prijs (met `toLocaleString` omgezet naar euro’s) en de knop “In winkelwagen”. Daarna zet appendChild de kaart in .productenoverzicht. Alle tekst wordt met textContent geplaatst, zodat de inhoud van de JSON nooit als HTML wordt uitgevoerd. Tot slot toont de status het aantal geladen producten met producten.length + " producten geladen".
@@ -163,7 +165,7 @@ Een product zonder naam tonen we niet, omdat de klant aan de hand van de foto, o
 
 Een product zonder prijs tonen we wel, met de tekst "Prijs niet beschikbaar", omdat de klant dan ziet dat het product bij ons bestaat, maar op dit moment niet te bestellen is. Een klant die graag cappuccino drinkt, komt dan misschien later terug. De knop "In winkelwagen" wordt vervangen door de tekst "Dit product is momenteel niet beschikbaar.", omdat bestelling.html zonder prijs geen totaal kan berekenen.
 
-In de huidige code breekt een ontbrekende prijs nog het hele menu: de regel met `toLocaleString` geeft een TypeError, waardoor de code naar de `catch` springt en de bezoeker "Het menu kon niet worden geladen." ziet.
+Een ongeldig product breekt het menu niet meer: de controle met `typeof` gebeurt vóórdat de code de prijs met `toLocaleString` omzet. Daardoor komt de code nooit in de `catch` door één fout product, en worden alle producten na het foute product nog getoond. Dit is getest met een aangepaste JSON met ontbrekende en ongeldige velden; zie docs/testing/issue-103-ontbrekende-gegevens/.
 
 ### 4.4 Sequence-diagram
 ![Sequence-diagram van het laden van het menu](../uml/week07-sequence.png)
