@@ -45,7 +45,7 @@
             Kies een datum en tijd en vul je gegevens in. Je ziet alleen de tijden waarop CozyBrew open is.
         </p>
 
-        <form id="reserveerFormulier">
+        <form id="reserveerFormulier" novalidate>
             <div class="sterren boven">
                 ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦ ✦
             </div>
@@ -63,19 +63,21 @@
             <div class="reserveerRij">
                 <div class="veld">
                     <label for="datum">Datum:</label>
-                    <input type="date" id="datum" name="datum" required>
+                    <input type="date" id="datum" name="datum" required aria-describedby="datum-fout">
+                    <span id="datum-fout" class="foutmelding" role="alert"></span>
                 </div>
 
                 <div class="veld">
                     <label for="tijd">Tijd:</label>
-                    <select id="tijd" name="tijd" required disabled>
+                    <select id="tijd" name="tijd" required disabled aria-describedby="tijd-fout">
                         <option value="">-- Kies eerst een datum --</option>
                     </select>
+                    <span id="tijd-fout" class="foutmelding" role="alert"></span>
                 </div>
 
                 <div class="veld">
                     <label for="personen">Aantal personen:</label>
-                    <select id="personen" name="personen" required>
+                    <select id="personen" name="personen" required aria-describedby="personen-fout">
                         <option value="">-- Kies --</option>
                         <option value="1">1 persoon</option>
                         <option value="2">2 personen</option>
@@ -86,6 +88,7 @@
                         <option value="7">7 personen</option>
                         <option value="8">8 personen</option>
                     </select>
+                    <span id="personen-fout" class="foutmelding" role="alert"></span>
                 </div>
             </div>
 

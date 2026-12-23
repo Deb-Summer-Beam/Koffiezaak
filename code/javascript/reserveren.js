@@ -23,7 +23,10 @@ const openingstijden = {
 const velden = [
   "naam",
   "email",
-  "telefoon"
+  "telefoon",
+  "datum",
+  "tijd",
+  "personen"
 ];
 
 // Voegt voor elk veld eventListeners 'blur' en 'input' toe wanneer de pagina laadt
@@ -90,13 +93,13 @@ reserveerFormulier.addEventListener("submit", (event) => {
   event.preventDefault();
   reserveerBevestiging.textContent = "";
 
+   if (!valideerVelden(velden)) {
+    return;
+  }
+  
   //gesloten dag; een veld dat op slot staat controleert de browser niet. 
   if (tijdVeld.disabled === true) {
     reserveerBevestiging.textContent = "Helaas, we zijn gesloten op deze dag.";
-    return;
-  }
-
-  if (!valideerVelden(velden)) {
     return;
   }
 

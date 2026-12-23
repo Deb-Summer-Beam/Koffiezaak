@@ -29,6 +29,12 @@ function valideerInput(inputVeld) {
             return `Vul een geldig e-mailadres in`;
         }
     }
+
+    if (veldNaam === "datum") {
+        if (!inputVeld.validity.valid) {
+            return `Kies vandaag of een latere datum`
+        }
+    }
     return "";
 }
 
