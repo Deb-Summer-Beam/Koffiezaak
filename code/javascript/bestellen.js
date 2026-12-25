@@ -9,6 +9,10 @@ function berekenTotaal(prijs, aantal) {
     return prijs * aantal;
 }
 
+function formatteerPrijs(bedrag) {
+    return bedrag.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+}
+
 // Productgegevens ophalen uit de centrale JSON
 async function haalMenuProductenOp() {
     const productFout = document.getElementById("product-fout");
@@ -77,7 +81,7 @@ function vulProductKeuzelijst(producten) {
         optie.value = item.naam;
 
         if (heeftPrijs) {
-            optie.textContent = item.naam + " - " + item.prijs.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+            optie.textContent = item.naam + " - " + formatteerPrijs(item.prijs);
         } else {
             console.warn("Ongeldig product zonder geldige prijs:", item);
             optie.textContent = item.naam + " - prijs niet beschikbaar";
@@ -154,7 +158,7 @@ toevoegenBtn.addEventListener("click", () => {
         gekozenAantal + " x " +
         gekozenProduct +
         " - " +
-        totaal.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+        formatteerPrijs(totaal);
 
     regelSpan.classList.add("regelSpan");
 
@@ -192,7 +196,7 @@ toevoegenBtn.addEventListener("click", () => {
         winkelmandTotaal = winkelmandTotaal - totaal;
 
         totaalBestelling.textContent =
-            "Totaal bestelling: " + winkelmandTotaal.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+            "Totaal bestelling: " + formatteerPrijs(winkelmandTotaal);
 
     });
     regel.appendChild(verwijderBtn);
@@ -202,7 +206,7 @@ toevoegenBtn.addEventListener("click", () => {
     winkelmandTotaal = winkelmandTotaal + totaal;
 
     totaalBestelling.textContent =
-        "Totaal bestelling: " + winkelmandTotaal.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+        "Totaal bestelling: " + formatteerPrijs(winkelmandTotaal);
 });
 
 
@@ -279,7 +283,7 @@ controleerBtn.addEventListener("click", () => {
 
         const totaalE = document.createElement("p");
         totaalE.textContent =
-            "Totaal bestelling: " + winkelmandTotaal.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+            "Totaal bestelling: " + formatteerPrijs(winkelmandTotaal);
 
         controleOverzicht.appendChild(titel);
         controleOverzicht.appendChild(naamE);
@@ -322,7 +326,7 @@ bestelFormulier.addEventListener("submit", (event) => {
 
     winkelmandje.textContent = ""; //leegt winkelwagen
     winkelmandTotaal = 0;
-    totaalBestelling.textContent = "Totaal bestelling: " + winkelmandTotaal.toLocaleString("nl-NL", { style: "currency", currency: "EUR" }); //leegt totaal bestellingen
+    totaalBestelling.textContent = "Totaal bestelling: " + formatteerPrijs(winkelmandTotaal); //leegt totaal bestellingen
     controleOverzicht.textContent = ""; //controleoverzicht leegmaken
 });
 
