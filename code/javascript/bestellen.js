@@ -15,8 +15,6 @@ function formatteerPrijs(bedrag) {
 
 // Productgegevens ophalen uit de centrale JSON
 async function haalMenuProductenOp() {
-    const productFout = document.getElementById("product-fout");
-
     try {
         const response = await fetch("json/menu-groep.json");
 
@@ -63,6 +61,9 @@ function haalOpgeslagenWinkelwagenOp() {
 
 const product = document.getElementById("product");
 const aantal = document.getElementById("aantal");
+const productFout = document.getElementById("product-fout");
+const aantalFout = document.getElementById("aantal-fout");
+const bestelBevestiging = document.getElementById("bestelbevestiging");
 
 // Productkeuzelijst vanuit JSON vullen
 function vulProductKeuzelijst(producten) {
@@ -102,18 +103,20 @@ let winkelmandTotaal = 0;
 
 
 toevoegenBtn.addEventListener("click", () => {
-
+    productFout.textContent = "";
+    aantalFout.textContent = "";
+    bestelBevestiging.textContent = "";
     const gekozenProduct = product.value;
     const gekozenAantal = Number(aantal.value);
 
 
     if (gekozenProduct === "") {
-        alert("Kies eerst een product.");
+        productFout.textContent = "Kies eerst een product";
         return;
     }
 
     if (!Number.isInteger(gekozenAantal) || gekozenAantal < 1) {
-        alert("Kies een geldig heel aantal vanaf 1.");
+        aantalFout.textContent = "Kies een geldig aantal vanaf 1";
         return;
     }
 
@@ -122,7 +125,7 @@ toevoegenBtn.addEventListener("click", () => {
     });
 
     if (!gekozenItem) {
-        alert("Dit product is niet gevonden in de menukaart.");
+        productFout.textContent = "Dit product is niet gevonden in de menukaart";
         return;
     }
 
@@ -265,7 +268,7 @@ const controleOverzicht = document.getElementById("controleOverzicht");
 controleerBtn.addEventListener("click", () => {
 
     if (winkelmandTotaal === 0) {
-        alert("Voeg eerst een product toe aan je bestelling.");
+        productFout.textContent = "Voeg eerst een product toe";
         return; // test eerst als het een lege winkelwagen is
     }
 
@@ -285,7 +288,7 @@ bestelFormulier.addEventListener("submit", (event) => {
     event.preventDefault(); // voorkomen dat de pagina refeshed
 
     if (winkelmandTotaal === 0) {
-        alert("Voeg eerst een product toe aan je bestelling.");
+        productFout.textContent = "Voeg eerst een product toe";
         return;
     }
 
@@ -294,7 +297,7 @@ bestelFormulier.addEventListener("submit", (event) => {
         return;
     }
 
-    alert("☕ Bedankt voor je bestelling!");
+    bestelBevestiging.textContent = "Bedankt voor je bestelling!";
 
     bestelFormulier.reset(); // verwijder de klantgegevens voor de volgende klant
     sessionStorage.removeItem("winkelwagen"); // winkelmandje leeghalen sessionStorage

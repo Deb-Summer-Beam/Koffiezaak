@@ -112,6 +112,7 @@
         <div class="productVeld">
           <label for="aantal">Aantal:</label>
           <input type="number" id="aantal" name="aantal" min="1" value="1">
+          <span id="aantal-fout" class="foutmelding" role="alert"></span>
         </div>
       </div>
 
@@ -136,6 +137,8 @@
           Bestelling plaatsen
         </button>
       </div>
+
+      <span id="bestelbevestiging" role="status"></span>
 
       <!-- Dit is het controleoverzicht -->
       <div id="controleOverzicht"></div>
