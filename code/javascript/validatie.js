@@ -3,7 +3,7 @@ function valideerInput(inputVeld) {
     const veldNaam = inputVeld.name;
 
     if (input === "") {
-        return `Vul een ${veldNaam} in`;
+        return `Het veld ${veldNaam} mag niet leeg zijn`;
     }
 
     if (veldNaam === "postcode") {
@@ -32,7 +32,13 @@ function valideerInput(inputVeld) {
 
     if (veldNaam === "datum") {
         if (!inputVeld.validity.valid) {
-            return `Kies vandaag of een latere datum`
+            return `Kies vandaag of een latere datum`;
+        }
+    }
+
+    if (veldNaam === "aantal") {
+        if(!inputVeld.validity.valid) {
+            return `Kies een heel aantal vanaf 1`;
         }
     }
     return "";

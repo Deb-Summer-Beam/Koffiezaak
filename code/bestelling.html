@@ -103,7 +103,7 @@
       <div class="productRij">
         <div class="productVeld">
           <label for="product">Product:</label>
-          <select id="product" name="product">
+          <select id="product" name="product" aria-describedby="product-fout">
             <option value="">-- Kies een product --</option>
           </select>
           <span id="product-fout" class="foutmelding" role="alert"></span>
@@ -111,7 +111,7 @@
 
         <div class="productVeld">
           <label for="aantal">Aantal:</label>
-          <input type="number" id="aantal" name="aantal" min="1" value="1">
+          <input type="number" id="aantal" name="aantal" min="1" value="1" aria-describedby="aantal-fout">
           <span id="aantal-fout" class="foutmelding" role="alert"></span>
         </div>
       </div>
