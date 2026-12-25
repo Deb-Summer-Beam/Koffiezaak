@@ -680,13 +680,13 @@ form .button2:hover {
   }
 }
 
-#winkelmandje {
+#winkelwagenLijst {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-#winkelmandje li {
+#winkelwagenLijst li {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -715,7 +715,7 @@ form .button2:hover {
   background-color: light-dark(#c9a681, #4A3326);
 }
 
-#totaalBestelling {
+#totaalTekstBestelling {
   margin: 15px 0;
   font-size: 1.3rem;
   font-weight: 700;
