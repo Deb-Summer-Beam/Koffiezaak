@@ -223,6 +223,42 @@ const velden = [
 velden.forEach(listenersToevoegen);
 
 
+// Maak een nieuwe regel met element type en text als parameters
+function voegRegelToe(type, tekst) {
+    const regelElement = document.createElement(type);
+    regelElement.textContent = tekst;
+    controleOverzicht.appendChild(regelElement);
+}
+
+function voegProductRegelToe(product) {
+    voegRegelToe("p", product.querySelector(".regelSpan").textContent);
+}
+
+// Controleoverzicht opbouwen
+function toonControleOverzicht() {
+    const naam = document.getElementById("naam").value;
+    const email = document.getElementById("email").value;
+    const telefoon = document.getElementById("telefoon").value;
+    const adres = document.getElementById("adres").value;
+    const postcode = document.getElementById("postcode").value;
+    const plaats = document.getElementById("plaats").value;
+    const producten = winkelmandje.querySelectorAll("li"); // alle <li>'s  uit winkelmaandje verzameld
+    controleOverzicht.textContent = "";
+
+    voegRegelToe("h3", "Controleer je gegevens");
+    voegRegelToe("p", `Naam: ${naam}`);
+    voegRegelToe("p", `E-mail: ${email}`);
+    voegRegelToe("p", `Telefoon: ${telefoon}`);
+    voegRegelToe("p", `Adres: ${adres}`);
+    voegRegelToe("p", `Postcode: ${postcode}`);
+    voegRegelToe("p", `Plaats: ${plaats}`);
+    voegRegelToe("h3", "Jouw bestelling");
+
+    producten.forEach(voegProductRegelToe);
+
+    voegRegelToe("p", "Totaal bestelling: " + formatteerPrijs(winkelmandTotaal));
+}
+
 const controleerBtn = document.getElementById("controleerBtn");
 const controleOverzicht = document.getElementById("controleOverzicht");
 
@@ -238,68 +274,7 @@ controleerBtn.addEventListener("click", () => {
         return;
     }
 
-    const naam = document.getElementById("naam").value;
-    const email = document.getElementById("email").value;
-    const telefoon = document.getElementById("telefoon").value;
-    const adres = document.getElementById("adres").value;
-    const postcode = document.getElementById("postcode").value;
-    const plaats = document.getElementById("plaats").value;
-    const producten = winkelmandje.querySelectorAll("li");//alle <li>'s  uit winkelmaandje verzameld
-
-    function productRegels(product) {
-        const productRegel = document.createElement("p");
-        productRegel.textContent =
-            product.querySelector(".regelSpan").textContent;
-        controleOverzicht.appendChild(productRegel);
-    }
-
-    // Controleoverzicht veilig opbouwen
-    function appendControleOverzicht() {
-        controleOverzicht.textContent = "";
-
-        const titel = document.createElement("h3");
-        titel.textContent = "👤 Controleer je gegevens";
-
-        const naamE = document.createElement("p");
-        naamE.textContent = `Naam: ${naam}`;
-
-        const emailE = document.createElement("p");
-        emailE.textContent = `E-mail: ${email}`;
-
-        const telefoonE = document.createElement("p");
-        telefoonE.textContent = `Telefoon: ${telefoon}`;
-
-        const adresE = document.createElement("p");
-        adresE.textContent = `Adres: ${adres}`;
-
-        const postcodeE = document.createElement("p");
-        postcodeE.textContent = `Postcode: ${postcode}`;
-
-        const plaatsE = document.createElement("p");
-        plaatsE.textContent = `Plaats: ${plaats}`;
-
-        const bestellingE = document.createElement("h3");
-        bestellingE.textContent = "🛒 Jouw bestelling";
-
-        const totaalE = document.createElement("p");
-        totaalE.textContent =
-            "Totaal bestelling: " + formatteerPrijs(winkelmandTotaal);
-
-        controleOverzicht.appendChild(titel);
-        controleOverzicht.appendChild(naamE);
-        controleOverzicht.appendChild(emailE);
-        controleOverzicht.appendChild(telefoonE);
-        controleOverzicht.appendChild(adresE);
-        controleOverzicht.appendChild(postcodeE);
-        controleOverzicht.appendChild(plaatsE);
-        controleOverzicht.appendChild(bestellingE);
-
-        producten.forEach(productRegels);
-
-        controleOverzicht.appendChild(totaalE);
-    }
-
-    appendControleOverzicht();
+    toonControleOverzicht();
 });
 
 
