@@ -78,8 +78,10 @@ function maakProductKaart(product) {
 
     knop.addEventListener("click", function () {
         bewaarProductInWinkelwagen(product);
-
-        alert(product.naam + " is toegevoegd aan je winkelwagen!");
+        knop.textContent = `Toegevoegd!`;
+        setTimeout(function () {
+            knop.textContent = "In winkelwagen";
+        }, 3000);
     });
 
     kaart.appendChild(knop);
