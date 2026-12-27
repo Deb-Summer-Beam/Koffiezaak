@@ -1,3 +1,6 @@
+// --MENU--
+const menuStatus = document.querySelector("#menuStatus");
+
 // Producten toevoegen aan winkelwagen
 function bewaarProductInWinkelwagen(product) {
     const winkelwagen = JSON.parse(
@@ -23,8 +26,6 @@ function bewaarProductInWinkelwagen(product) {
     );
 
 }
-
-const menuStatus = document.querySelector("#menuStatus");
 
 // Productkaarten aanmaken per product doorgegeven vanuit laadProducten()
 function maakProductKaart(product) {
@@ -183,17 +184,11 @@ async function laadProducten() {
     }
 }
 
-
-
 laadProducten();
 
 
-// Darkmode functionaliteit
+// --DARKMODE--
 const darkKnop = document.querySelector("#dark-knop");
-
-if (darkKnop) {
-    darkKnop.addEventListener("click", toggleDarkmode);
-}
 
 function toggleDarkmode() {
     document.documentElement.classList.toggle("donker");
@@ -211,15 +206,15 @@ function checkLocalStorageDarkmode() {
     }
 }
 
+if (darkKnop) {
+    darkKnop.addEventListener("click", toggleDarkmode);
+}
+
 checkLocalStorageDarkmode();
 
 
-// Accessibility functionaliteit
+// --MAKKELIJKER LEZEN--
 const accessibilityKnop = document.querySelector('#accessibility-knop');
-
-if (accessibilityKnop) {
-    accessibilityKnop.addEventListener('click', toggleAccessibility);
-}
 
 function toggleAccessibility() {
     document.documentElement.classList.toggle('accessibility');
@@ -237,14 +232,17 @@ function checkLocalStorageAccessibility() {
     }
 }
 
+if (accessibilityKnop) {
+    accessibilityKnop.addEventListener('click', toggleAccessibility);
+}
+
 checkLocalStorageAccessibility();
 
 
-// Openingsuren functionaliteit
+// --OPENINGSTIJDEN--
 const dagNaam = new Date().toLocaleDateString('nl-NL', { weekday: 'long' });
 const dagNummer = new Date().getDate();
 const maandNummer = new Date().getMonth() + 1; // Maanden tellen vanaf 0, dus +1
-
 
 // Open of gesloten melding met openingstijden
 let openGesloten;
@@ -274,7 +272,7 @@ if (dagNummer === 1 && maandNummer === 1) {
 document.getElementById("openGesloten").textContent = openGesloten;
 
 
-//Foto's koffiebanner homepagina
+// --FOTO'S HOMEPAGINA--
 const koffieFoto = document.querySelector(".koffie-foto");
 
 const koffieAfbeeldingen = [
@@ -304,4 +302,3 @@ function wisselKoffieFoto() {
 if (koffieFoto) {
     setInterval(wisselKoffieFoto, 5000);
 }
-

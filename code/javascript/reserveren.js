@@ -1,13 +1,8 @@
 import { listenersToevoegen, valideerVelden } from "./validatie.js";
 
-const reserveerFormulier = document.getElementById("reserveerFormulier");
-const datumVeld = document.getElementById("datum");
-const tijdVeld = document.getElementById("tijd");
-const datumMelding = document.getElementById("datumMelding");
-const reserveerBevestiging = document.getElementById("reserveerBevestiging");
 
+// --GEGEVENS--
 const vandaagFormat = new Date().toLocaleDateString('sv-SE');
-datumVeld.min = vandaagFormat;
 
 const openingstijden = {
   zondag: { open: "10:00", dicht: "16:00" },
@@ -19,7 +14,6 @@ const openingstijden = {
   zaterdag: { open: "09:00", dicht: "16:00" },
 };
 
-
 const velden = [
   "naam",
   "email",
@@ -28,6 +22,18 @@ const velden = [
   "tijd",
   "personen"
 ];
+
+
+// --PAGINA ELEMENTEN--
+const reserveerFormulier = document.getElementById("reserveerFormulier");
+const datumVeld = document.getElementById("datum");
+const tijdVeld = document.getElementById("tijd");
+const datumMelding = document.getElementById("datumMelding");
+const reserveerBevestiging = document.getElementById("reserveerBevestiging");
+
+
+// --KNOPPEN EN EVENTLISTENERS--
+datumVeld.min = vandaagFormat; // enkel datums van vandaag of in de toekomst
 
 // Voegt voor elk veld eventListeners 'blur' en 'input' toe wanneer de pagina laadt
 velden.forEach(listenersToevoegen);
@@ -94,7 +100,6 @@ datumVeld.addEventListener("change", () => {
     }
   }
 });
-
 
 reserveerFormulier.addEventListener("submit", (event) => {
   event.preventDefault();
