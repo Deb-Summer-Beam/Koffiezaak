@@ -24,6 +24,7 @@ function bewaarProductInWinkelwagen(product) {
 
 }
 
+const menuStatus = document.querySelector("#menuStatus");
 
 // Productkaarten aanmaken per product doorgegeven vanuit laadProducten()
 function maakProductKaart(product) {
@@ -78,6 +79,7 @@ function maakProductKaart(product) {
 
     knop.addEventListener("click", function () {
         bewaarProductInWinkelwagen(product);
+        menuStatus.textContent = `${product.naam} is toegevoegd aan je winkelwagen!`;
         knop.textContent = `Toegevoegd!`;
         setTimeout(function () {
             knop.textContent = "In winkelwagen";
@@ -112,7 +114,6 @@ function maakCategorieKader(categorie, producten) {
 // Producten ophalen en laten printen
 async function laadProducten() {
     const productenOverzicht = document.querySelector(".productenoverzicht");
-    const menuStatus = document.querySelector("#menuStatus");
 
     if (!productenOverzicht || !menuStatus) {
         return;
