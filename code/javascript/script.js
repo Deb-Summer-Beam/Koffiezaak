@@ -89,8 +89,27 @@ function maakProductKaart(product) {
     return kaart;
 }
 
+// Maakt een kader voor een categorie en gebruikt maakProductKaart om de producten uit deze categorie kaarten te maken
+function maakCategorieKader(categorie, producten) {
+    const kader = document.createElement("section");
+    kader.className = "categorie-kader";
 
-// Producten ophalen en laten printen door maakProductKaart()
+    const titel = document.createElement("h2");
+    titel.textContent = categorie;
+    kader.appendChild(titel);
+
+    const productGrid = document.createElement("div");
+    productGrid.className = "categorie-producten";
+
+    producten.forEach(function (product) {
+        productGrid.appendChild(maakProductKaart(product));
+    });
+
+    kader.appendChild(productGrid);
+    return kader;
+}
+
+// Producten ophalen en laten printen
 async function laadProducten() {
     const productenOverzicht = document.querySelector(".productenoverzicht");
     const menuStatus = document.querySelector("#menuStatus");
@@ -128,6 +147,7 @@ async function laadProducten() {
             "Andere dranken"
         ];
 
+        // Check welke producten een categorie hebben die niet in de lijst 'categorieen' staat
         const toonOverigeProducten = toonProducten.filter(function (product) {
             const hoortBijOverig = !categorieen.includes(product.categorie);
 
@@ -138,47 +158,20 @@ async function laadProducten() {
             return hoortBijOverig;
         });
 
-
         categorieen.forEach(function (categorie) {
-            const kader = document.createElement("section");
-            kader.className = "categorie-kader";
+            const productenInCategorie = toonProducten.filter(function (product) {
+                return product.categorie === categorie;
+            });
 
-            const titel = document.createElement("h2");
-            titel.textContent = categorie;
-            kader.appendChild(titel);
+            if (productenInCategorie.length == 0) {
+                return;
+            }
 
-            const productGrid = document.createElement("div");
-            productGrid.className = "categorie-producten";
-
-            toonProducten
-                .filter(function (product) {
-                    return product.categorie === categorie;
-                })
-                .forEach(function (product) {
-                    productGrid.appendChild(maakProductKaart(product));
-                });
-
-            kader.appendChild(productGrid);
-            productenOverzicht.appendChild(kader);
+            productenOverzicht.appendChild(maakCategorieKader(categorie, productenInCategorie));
         });
 
         if (toonOverigeProducten.length > 0) {
-            const overigeKader = document.createElement("section");
-            overigeKader.className = "categorie-kader";
-
-            const overigeTitel = document.createElement("h2");
-            overigeTitel.textContent = "Overige producten";
-            overigeKader.appendChild(overigeTitel);
-
-            const overigeProductGrid = document.createElement("div");
-            overigeProductGrid.className = "categorie-producten";
-
-            toonOverigeProducten.forEach(function (product) {
-                overigeProductGrid.appendChild(maakProductKaart(product));
-            });
-
-            overigeKader.appendChild(overigeProductGrid);
-            productenOverzicht.appendChild(overigeKader);
+            productenOverzicht.appendChild(maakCategorieKader("Overige producten", toonOverigeProducten));
         }
 
         menuStatus.textContent = toonProducten.length + " producten geladen";
