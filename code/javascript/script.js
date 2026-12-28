@@ -1,60 +1,7 @@
-// Typewriter effect
-const words = [
-    "CozyBrew",
-    "Warm, Cozy, Sustainable",
-    "Bedankt voor je bezoek"
-];
+// --MENU--
+const menuStatus = document.querySelector("#menuStatus");
 
-const textElement = document.getElementById("text");
-
-let wordIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-
-const typingSpeed = 100;
-const deletingSpeed = 25;
-const pauseAfterTyping = 1500;
-const pauseAfterDeleting = 500;
-
-function typeWriter() {
-    const currentWord = words[wordIndex];
-
-    if (!isDeleting) {
-        charIndex++;
-        textElement.textContent = currentWord.substring(0, charIndex);
-
-        if (charIndex === currentWord.length) {
-            isDeleting = true;
-            setTimeout(typeWriter, pauseAfterTyping);
-            return;
-        }
-
-        setTimeout(typeWriter, typingSpeed);
-
-    } else {
-        charIndex--;
-        textElement.textContent = currentWord.substring(0, charIndex);
-
-        if (charIndex === 0) {
-            isDeleting = false;
-
-            wordIndex++;
-            if (wordIndex === words.length) {
-                wordIndex = 0;
-            }
-
-            setTimeout(typeWriter, pauseAfterDeleting);
-            return;
-        }
-
-        setTimeout(typeWriter, deletingSpeed);
-    }
-}
-
-if (textElement) {
-    typeWriter();
-}
-//issue #56 - Productgegevens ophalen uit JSON
+// Producten toevoegen aan winkelwagen
 function bewaarProductInWinkelwagen(product) {
     const winkelwagen = JSON.parse(
         sessionStorage.getItem("winkelwagen") || "[]"
@@ -78,21 +25,18 @@ function bewaarProductInWinkelwagen(product) {
         JSON.stringify(winkelwagen)
     );
 
-    console.log("Winkelwagen opgeslagen:", winkelwagen);
 }
-// Functie om productkaart te maken
+
+// Productkaarten aanmaken per product doorgegeven vanuit laadProducten()
 function maakProductKaart(product) {
     const kaart = document.createElement("article");
     kaart.className = "kaart";
-    kaart.dataset.categorie = product.categorie;
 
     const heeftFoto = typeof product.afbeelding === "string" && product.afbeelding.trim() !== "";
 
     if (!heeftFoto) {
         console.warn(product.naam + " heeft geen afbeelding");
-    }
-    else {
-
+    } else {
         const foto = document.createElement("img");
         foto.className = "product-foto";
         foto.src = "../images/Producten/" + product.afbeelding;
@@ -108,46 +52,39 @@ function maakProductKaart(product) {
 
     if (!heeftOmschrijving) {
         console.warn(product.naam + " heeft geen omschrijving");
-    }
-    else {
+    } else {
         const omschrijving = document.createElement("p");
         omschrijving.textContent = product.omschrijving;
         kaart.appendChild(omschrijving);
     }
 
     const heeftPrijs = typeof product.prijs === "number";
-
-    const prijs = document.createElement("p");
-    prijs.className = "prijs";
-    if (heeftPrijs) {
-        prijs.textContent = product.prijs.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
-
-    } else {
-        console.warn(product.naam + " heeft geen geldige prijs");
-        prijs.textContent = "Prijs niet beschikbaar";
-    }
-
-    kaart.appendChild(prijs);
-
     const knop = document.createElement("button");
     knop.type = "button";
     knop.className = "winkelwagen-knop";
 
+    const prijs = document.createElement("p");
+    prijs.className = "prijs";
 
-    if (!heeftPrijs) {
+    if (heeftPrijs) {
+        prijs.textContent = product.prijs.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+        knop.textContent = "In winkelwagen";
+    } else {
+        console.warn(product.naam + " heeft geen geldige prijs");
+        prijs.textContent = "Prijs niet beschikbaar";
         knop.disabled = true;
         knop.textContent = "Dit product is momenteel niet beschikbaar";
     }
-    else {
-        knop.textContent = "In winkelwagen";
-    }
 
-
+    kaart.appendChild(prijs);
 
     knop.addEventListener("click", function () {
         bewaarProductInWinkelwagen(product);
-
-        alert(product.naam + " is toegevoegd aan je winkelwagen!");
+        menuStatus.textContent = `${product.naam} is toegevoegd aan je winkelwagen!`;
+        knop.textContent = `Toegevoegd!`;
+        setTimeout(function () {
+            knop.textContent = "In winkelwagen";
+        }, 3000);
     });
 
     kaart.appendChild(knop);
@@ -155,9 +92,29 @@ function maakProductKaart(product) {
     return kaart;
 }
 
+// Maakt een kader voor een categorie en gebruikt maakProductKaart om de producten uit deze categorie kaarten te maken
+function maakCategorieKader(categorie, producten) {
+    const kader = document.createElement("section");
+    kader.className = "categorie-kader";
+
+    const titel = document.createElement("h2");
+    titel.textContent = categorie;
+    kader.appendChild(titel);
+
+    const productGrid = document.createElement("div");
+    productGrid.className = "categorie-producten";
+
+    producten.forEach(function (product) {
+        productGrid.appendChild(maakProductKaart(product));
+    });
+
+    kader.appendChild(productGrid);
+    return kader;
+}
+
+// Producten ophalen en laten printen
 async function laadProducten() {
     const productenOverzicht = document.querySelector(".productenoverzicht");
-    const menuStatus = document.querySelector("#menuStatus");
 
     if (!productenOverzicht || !menuStatus) {
         return;
@@ -192,6 +149,7 @@ async function laadProducten() {
             "Andere dranken"
         ];
 
+        // Check welke producten een categorie hebben die niet in de lijst 'categorieen' staat
         const toonOverigeProducten = toonProducten.filter(function (product) {
             const hoortBijOverig = !categorieen.includes(product.categorie);
 
@@ -202,49 +160,22 @@ async function laadProducten() {
             return hoortBijOverig;
         });
 
-
         categorieen.forEach(function (categorie) {
-            const kader = document.createElement("section");
-            kader.className = "categorie-kader";
+            const productenInCategorie = toonProducten.filter(function (product) {
+                return product.categorie === categorie;
+            });
 
-            const titel = document.createElement("h2");
-            titel.textContent = categorie;
-            kader.appendChild(titel);
+            if (productenInCategorie.length == 0) {
+                return;
+            }
 
-            const productGrid = document.createElement("div");
-            productGrid.className = "categorie-producten";
-
-            toonProducten
-                .filter(function (product) {
-                    return product.categorie === categorie;
-                })
-                .forEach(function (product) {
-                    productGrid.appendChild(maakProductKaart(product));
-                });
-
-            kader.appendChild(productGrid);
-            productenOverzicht.appendChild(kader);
+            productenOverzicht.appendChild(maakCategorieKader(categorie, productenInCategorie));
         });
 
         if (toonOverigeProducten.length > 0) {
-            const overigeKader = document.createElement("section");
-            overigeKader.className = "categorie-kader";
-
-            const overigeTitel = document.createElement("h2");
-            overigeTitel.textContent = "Overige producten";
-            overigeKader.appendChild(overigeTitel);
-
-            const overigeProductGrid = document.createElement("div");
-            overigeProductGrid.className = "categorie-producten";
-
-            toonOverigeProducten.forEach(function (product) {
-                overigeProductGrid.appendChild(maakProductKaart(product));
-            });
-
-            overigeKader.appendChild(overigeProductGrid);
-            productenOverzicht.appendChild(overigeKader);
+            productenOverzicht.appendChild(maakCategorieKader("Overige producten", toonOverigeProducten));
         }
-        
+
         menuStatus.textContent = toonProducten.length + " producten geladen";
 
     } catch (error) {
@@ -253,17 +184,11 @@ async function laadProducten() {
     }
 }
 
-
-
 laadProducten();
 
-// Darkmode 
 
+// --DARKMODE--
 const darkKnop = document.querySelector("#dark-knop");
-
-if (darkKnop) {
-    darkKnop.addEventListener("click", toggleDarkmode);
-}
 
 function toggleDarkmode() {
     document.documentElement.classList.toggle("donker");
@@ -274,23 +199,23 @@ function toggleDarkmode() {
         localStorage.setItem("darkmodeValue", "off");
     }
 }
-function localStorageCheckDarkmode() {
+
+function checkLocalStorageDarkmode() {
     if (localStorage.getItem("darkmodeValue") == "on") {
         document.documentElement.classList.add("donker");
     }
 }
 
-localStorageCheckDarkmode();
-
-// Accessibility functionaliteit
-
-const accessibilityKnop = document.querySelector('#accessibility-knop');
-
-if (accessibilityKnop) {
-    accessibilityKnop.addEventListener('click', toggleAccessibility);
+if (darkKnop) {
+    darkKnop.addEventListener("click", toggleDarkmode);
 }
 
-// Toggle functionaliteit voor de accesibility knop
+checkLocalStorageDarkmode();
+
+
+// --MAKKELIJKER LEZEN--
+const accessibilityKnop = document.querySelector('#accessibility-knop');
+
 function toggleAccessibility() {
     document.documentElement.classList.toggle('accessibility');
 
@@ -301,23 +226,25 @@ function toggleAccessibility() {
     }
 }
 
-function localStorageCheckAccessibility() {
+function checkLocalStorageAccessibility() {
     if (localStorage.getItem('accessibilityValue') == "on") {
         document.documentElement.classList.add('accessibility');
     }
 }
 
-localStorageCheckAccessibility();
+if (accessibilityKnop) {
+    accessibilityKnop.addEventListener('click', toggleAccessibility);
+}
 
-// Openingsuren functie
-const uur = new Date().getHours();
+checkLocalStorageAccessibility();
+
+
+// --OPENINGSTIJDEN--
 const dagNaam = new Date().toLocaleDateString('nl-NL', { weekday: 'long' });
-const datum = new Date().toLocaleDateString('nl-NL');
 const dagNummer = new Date().getDate();
-const maandNummer = new Date().getMonth() + 1; //Maanden tellen vanaf 0, dus +1
+const maandNummer = new Date().getMonth() + 1; // Maanden tellen vanaf 0, dus +1
 
-
-// Open of gesloten melding met openingstijden. 
+// Open of gesloten melding met openingstijden
 let openGesloten;
 if (dagNummer === 1 && maandNummer === 1) {
     openGesloten = "Gesloten";
@@ -342,27 +269,10 @@ if (dagNummer === 1 && maandNummer === 1) {
 } else {
     openGesloten = "Er is iets misgegaan bij het berekenen van de dag.";
 }
-console.log(openGesloten);
 document.getElementById("openGesloten").textContent = openGesloten;
 
-// Contactformulier functionaliteit
-const contactSubmitForm = document.querySelector('#contact-form');
 
-if (contactSubmitForm) {
-    contactSubmitForm.addEventListener('submit', submitButton);
-}
-
-
-function submitButton(event) {
-    event.preventDefault();
-    contactSubmitForm.reset();
-    document.querySelector('#contact-form-status').textContent = "Bericht is succesvol verzonden";
-}
-// =========================================
-// COZY BREW - BEWEGENDE KOFFIE-BANNER
-// Issue #55
-// =========================================
-
+// --FOTO'S HOMEPAGINA--
 const koffieFoto = document.querySelector(".koffie-foto");
 
 const koffieAfbeeldingen = [
@@ -392,4 +302,3 @@ function wisselKoffieFoto() {
 if (koffieFoto) {
     setInterval(wisselKoffieFoto, 5000);
 }
-
