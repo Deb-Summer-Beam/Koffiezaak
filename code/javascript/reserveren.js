@@ -1,8 +1,18 @@
+// Maakt de twee tafelcontroles uit tafel.js beschikbaar.
+import { pastAanTafel, isTafelBezet } from "./tafel.js";
+
+
 const reserveerFormulier = document.getElementById("reserveerFormulier");
 const datumVeld = document.getElementById("datum");
 const tijdVeld = document.getElementById("tijd");
 const datumMelding = document.getElementById("datumMelding");
 const reserveerBevestiging = document.getElementById("reserveerBevestiging");
+const naamVeld = document.getElementById("naam");
+const naamMelding = document.getElementById("naamMelding");
+
+naamVeld.addEventListener("input", () => {
+    naamMelding.textContent = "";
+});
 
 const vandaag = new Date();
 
@@ -92,12 +102,31 @@ reserveerFormulier.addEventListener("submit", (event) => {
   const telefoon = document.getElementById("telefoon").value;
   const personen = document.getElementById("personen").value;
 
-  //verlden met alleen spaties afvangen (Test van Deborah)
-  if (naam.trim() === "" || email.trim() === "" || telefoon.trim() === "" || personen.trim() === "") {
-    reserveerBevestiging.textContent = "Vul alstublieft alle velden in.";
+
+
+  // Controleren of de naam alleen uit spaties bestaat
+if (naam.trim().length < 2) {
+    naamMelding.textContent = "Vul een geldige naam in van minimaal 2 tekens.";
+    document.getElementById("naam").focus();
+    return;
+}
+
+// Controleren of de overige verplichte gegevens zijn ingevuld
+if (email.trim() === "" || telefoon.trim() === "" || personen.trim() === "") {
+  reserveerBevestiging.textContent = "Vul alstublieft alle verplichte velden in.";
+  return;
+}
+
+if (isTafelBezet(1, datumVeld.value, tijdVeld.value)) {
+    reserveerBevestiging.textContent = "Helaas, deze tafel is al bezet op de gekozen datum en tijd.";
     return;
   }
 
+  // Stop de reservering als de groep niet aan een tafel met vier zitplaatsen past.
+if (!pastAanTafel(4, personen)) {
+  reserveerBevestiging.textContent = "Helaas, er is geen tafel beschikbaar voor dit aantal personen.";
+  return;
+}
   //Bevestiging met textContent, niet innerHTML (Test van Deborah)
   const datumNL = new Date(datumVeld.value).toLocaleDateString("nl-NL");
   reserveerBevestiging.textContent =

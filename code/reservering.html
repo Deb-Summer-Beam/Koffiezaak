@@ -8,7 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="javascript/script.js" defer></script>
-    <script src="javascript/reserveren.js" defer></script>
+    <script src="javascript/reserveren.js" type="module"></script>
 </head>
 
 <body>
@@ -86,8 +86,15 @@
             <div class="klantgegevens">
                 <div class="veld">
                     <label for="naam">Naam:</label>
-                    <input type="text" id="naam" name="naam" autocomplete="name" required>
+                    <input type="text" id="naam" name="naam"
+       autocomplete="name"
+       minlength="2"
+       maxlength="50"
+       required>
+       <p id="naamMelding" aria-live="polite"></p>
+
                 </div>
+
 
                 <div class="veld">
                     <label for="email">E-mailadres:</label>
