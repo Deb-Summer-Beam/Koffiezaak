@@ -56,11 +56,12 @@ toevoegenBtn.addEventListener("click", () => {
     const regelSpan = document.createElement('span');
     regel.appendChild(regelSpan);
 
+    // aantal, product en prijs in het winkelmandje zetten
     regelSpan.textContent =
         gekozenAantal + " x " +
         gekozenProduct +
         " - €" +
-        totaal.toFixed(2);
+        totaal.toFixed(2); // bedrag met 2 decimalen
     
     regelSpan.classList.add('regelSpan');
 
