@@ -113,14 +113,26 @@ In `localStorage` gebruiken we de key `accessibilityValue` met de mogelijkheden 
 
 In `localStorage` gebruiken we de key `darkmodeValue` met de mogelijkheden "on"/"off". `localStorage` kan enkel waarden opslaan van het type 'string'. Omdat alternatieven zoals "true"/"false" hierdoor later mogelijk voor verwarring kunnen zorgen met waarden van het type 'boolean', hebben we gekozen om gebruik te maken van "on"/"off". We gebruiken `localStorage` als bron om te bepalen op welke manier de website zichtbaar moet zijn met betrekking tot de Darkmode functie. 
 
+In `sessionStorage` gebruiken we de key `winkelwagen`. Hierin bewaren we per product alleen de naam en het aantal. De prijs staat er bewust niet in: die staat op één plek, in `menu-groep.json`, en wordt bij het tonen van de winkelwagen opgezocht. Als een prijs in de JSON verandert, klopt het bedrag in de winkelwagen dus vanzelf.
+
+`JSON.stringify` wordt gebruikt omdat de browser geen JavaScript-lijst kan opslaan, alleen tekst. `JSON.stringify` zet de lijst om naar één regel tekst. `JSON.parse` doet het omgekeerde: het maakt van de tekst weer een JavaScript-lijst, zodat de code het aantal van een product kan verhogen.
+
+We hebben gekozen voor `sessionStorage` in plaats van `localStorage`. Wanneer je het tabblad vernieuwt, blijft de winkelwagen bestaan. Sluit je het tabblad, dan wordt de winkelwagen gewist en begin je de volgende keer met een lege winkelwagen. Met `localStorage` zou de bestelling van een eerdere dag nog in de winkelwagen staan.
+
+Nadat een bestelling is geplaatst, wordt de winkelwagen met `sessionStorage.removeItem("winkelwagen")` leeggemaakt. Zo kan de klant meteen een nieuwe bestelling plaatsen.
+
+Voorbeeld van de inhoud na 2× Cappuccino en 1× Brownie:
+
+    [{"naam":"Cappuccino","aantal":2},{"naam":"Brownie","aantal":1}]
+
 ### 3.2 Belangrijkste functies
 **toggleAccessibility-functie:** `toggleAccessibility()` wordt uitgevoerd na een klik op de knop met ID `#accessibility-knop` en wijst door middel van `.toggle` de class `accessibility` toe wanneer deze nog niet is toegevoegd aan `<html>` (geselecteerd met 'document.documentElement'). Wanneer deze class al is toegevoegd zal hij deze er juist afhalen. Daarna checkt deze functie of de class is toegewezen of juist niet. Wanneer `<html>` de class toegewezen heeft, zal de `localStorage` worden aangesproken en zal de key `accessibilityValue` de waarde "on" krijgen. Wanneer `<html>` de class niet heeft toegewezen, zal de key `accessibilityValue` de waarde "off" krijgen. 
 
 **localStorageCheckAccessibility-functie**: `localStorageCheckAccessibility()` wordt uitgevoerd wanneer de pagina laadt en checkt of de waarde van de key `accessibilityValue` in `localStorage` gelijk is aan "on". Wanneer dit zo is, zal de class 'accessibility' worden toegewezen aan `<html>`. Wanneer de keywaarde niet gelijk is aan "on", zal er niks gebeuren.  
 
-**toggleDarkmode-functie**: `toggleDarkmode()` wordt uitgevoerd na een klik op de knop met ID `#dark-knop` en wijst door middel van `.toggle` de class `donker` toe wanneer deze nog niet is toegevoegd aan `<body>` (geselecteerd met 'document.body'). Wanneer deze class al is toegevoegd zal hij deze er juist afhalen. Daarna checkt deze functie of de class is toegewezen of juist niet. Wanneer `<body>` de class toegewezen heeft, zal de `localStorage` worden aangesproken en zal de key `darkmodeValue` de waarde "on" krijgen. Wanneer `<body>` de class niet heeft toegewezen, zal de key `darkmodeValue` de waarde "off" krijgen. 
+**toggleDarkmode-functie**: `toggleDarkmode()` wordt uitgevoerd na een klik op de knop met ID `#dark-knop` en wijst door middel van `.toggle` de class `donker` toe wanneer deze nog niet is toegevoegd aan `<html>` (geselecteerd met 'document.documentElement'). Wanneer deze class al is toegevoegd zal hij deze er juist afhalen. Daarna checkt deze functie of de class is toegewezen of juist niet. Wanneer `<html>` de class toegewezen heeft, zal de `localStorage` worden aangesproken en zal de key `darkmodeValue` de waarde "on" krijgen. Wanneer `<html>` de class niet heeft toegewezen, zal de key `darkmodeValue` de waarde "off" krijgen. 
 
-**localStorageCheckDarkmode-functie**: `localStorageCheckDarkmode()` wordt uitgevoerd wanneer de pagina laadt en checkt of de waarde van de key `darkmodeValue` in `localStorage` gelijk is aan "on". Wanneer dit zo is, zal de class 'donker' worden toegewezen aan `<body>`. Wanneer de keywaarde niet gelijk is aan "on", zal er niks gebeuren.
+**localStorageCheckDarkmode-functie**: `localStorageCheckDarkmode()` wordt uitgevoerd wanneer de pagina laadt en checkt of de waarde van de key `darkmodeValue` in `localStorage` gelijk is aan "on". Wanneer dit zo is, zal de class 'donker' worden toegewezen aan `<html>`. Wanneer de keywaarde niet gelijk is aan "on", zal er niks gebeuren.
 
 ### 3.3 Herbruikbare onderdelen
 
@@ -133,15 +145,17 @@ De gegevens worden opgehaald met `fetch("json/menu-groep.json")`. Fetch gebruikt
 #### Datacontract
 Een datacontract beschrijft welke gegevens een onderdeel gebruikt en welke afspraken daarvoor gelden. Voor elk product in menu-groep.json geldt:
 
-| Veld | Type | Verplicht | Als het veld ontbreekt |
+| Veld | Type | Verplicht | Als het veld ontbreekt of ongeldig is |
 |---|---|---|---|
-| naam | string | ja | Product niet getoond |
-| categorie | string | nee | Product onder "Overige producten" |
+| naam | string | ja | Product niet getoond, niet op de menukaart en niet in de keuzelijst op bestelling.html |
+| categorie | string | nee | Product onder "Overige producten". Dit geldt ook voor een categorie die niet in de lijst staat of anders geschreven is, zoals "koffie" met een kleine letter |
 | afbeelding | string | nee | Kaart zonder foto |
 | omschrijving | string | nee | Kaart zonder omschrijving |
-| prijs | number | ja | "Prijs niet beschikbaar", en de knop wordt "Dit product is momenteel niet beschikbaar." |
+| prijs | number | ja | Op de menukaart "Prijs niet beschikbaar" en de knop wordt "Dit product is momenteel niet beschikbaar". In de keuzelijst op bestelling.html staat "naam - prijs niet beschikbaar" en is het product niet te kiezen |
 
-Bij elk ontbrekend veld schrijft de website een melding met `console.warn` in de console, zodat een ontwikkelaar ziet dat er een fout in de gegevens zit, terwijl de overige producten gewoon worden getoond.
+Een veld is ongeldig als het type niet klopt, bijvoorbeeld een prijs als tekst ("3.50") of null, of een naam die een getal is. De code controleert dit met `typeof`. Een tekstveld dat leeg is of alleen spaties bevat, telt als ontbrekend.
+
+Bij elk ontbrekend of ongeldig veld schrijft de website een melding met `console.warn` in de console, zodat een ontwikkelaar ziet dat er een fout in de gegevens zit, terwijl de overige producten gewoon worden getoond.
 
 ### 4.2 Verwerking
 De JSON wordt opgehaald met de functie async function `laadProducten()` in `script.js`. Dit script staat op alle pagina’s en roept `laadProducten()` direct aan bij het laden van de pagina. De functie zoekt eerst met querySelector naar .productenoverzicht en #menuStatus. Worden die niet gevonden, dan stopt de functie meteen met return. Daardoor wordt het menu alleen op menu.html opgehaald. Tijdens het laden ziet de bezoeker de melding “Menu laden...”. Daarna zet `response.json()` het antwoord om naar een array met product-objecten. Een forEach loopt elk product langs en roept `maakProductKaart(product)` aan. Deze functie bouwt per product een `<article>` met een foto, een h2, een omschrijving, de prijs (met `toLocaleString` omgezet naar euro’s) en de knop “In winkelwagen”. Daarna zet appendChild de kaart in .productenoverzicht. Alle tekst wordt met textContent geplaatst, zodat de inhoud van de JSON nooit als HTML wordt uitgevoerd. Tot slot toont de status het aantal geladen producten met producten.length + " producten geladen".
@@ -163,7 +177,7 @@ Een product zonder naam tonen we niet, omdat de klant aan de hand van de foto, o
 
 Een product zonder prijs tonen we wel, met de tekst "Prijs niet beschikbaar", omdat de klant dan ziet dat het product bij ons bestaat, maar op dit moment niet te bestellen is. Een klant die graag cappuccino drinkt, komt dan misschien later terug. De knop "In winkelwagen" wordt vervangen door de tekst "Dit product is momenteel niet beschikbaar.", omdat bestelling.html zonder prijs geen totaal kan berekenen.
 
-In de huidige code breekt een ontbrekende prijs nog het hele menu: de regel met `toLocaleString` geeft een TypeError, waardoor de code naar de `catch` springt en de bezoeker "Het menu kon niet worden geladen." ziet.
+Een ongeldig product breekt het menu niet meer: de controle met `typeof` gebeurt vóórdat de code de prijs met `toLocaleString` omzet. Daardoor komt de code nooit in de `catch` door één fout product, en worden alle producten na het foute product nog getoond. Dit is getest met een aangepaste JSON met ontbrekende en ongeldige velden; zie docs/testing/issue-103-ontbrekende-gegevens/.
 
 ### 4.4 Sequence-diagram
 ![Sequence-diagram van het laden van het menu](../uml/week07-sequence.png)
@@ -173,9 +187,35 @@ Het diagram toont het verzoek van `script.js` aan de webserver, het antwoord, en
 
 ## 5. Technische keuzes
 ### 5.1 Responsiviteit
+
+In 2.1 benoemen we welke breakpoints we gebruiken en waarom. De responsive weergave is getest op 1440, 768, 375 en 320 px met Chrome DevTools; op geen van deze breedtes hoeft de bezoeker horizontaal te scrollen. Zie testscenario 10 in het [functioneel ontwerp](../ontwerp/functioneel-ontwerp.md).
+
 ### 5.2 Toegankelijkheid
 Om de website toegankelijk te maken voor mensen met een visuele beperking, hebben we ervoor gekozen om een 'Makkelijker lezen' knop toe te voegen. Zonder deze functie sluiten we een groep mensen uit die anders de website niet zouden kunnen gebruiken. De knop vergroot de tekst, letter- en woordafstand en regelhoogte op de gehele website. Door gebruik te maken van `localStorage`, onthoudt de browser of de leesmodus aan of uit staat. Hierdoor zal de opmaak van tekst en regelruimte ook zichtbaar blijven bij het veranderen of herladen van de pagina. Iemand die deze opmaak nodig heeft zou zonder `localStorage` op elke pagina de knop weer moeten zoeken en aanklikken (zie 3.1 en 3.2).
 
 ### 5.3 Veilig omgaan met gegevens
 
+Tekst die een bezoeker invult en die daarna op de pagina verschijnt, zetten we met `textContent` in de pagina en nooit met `innerHTML`. Nieuwe elementen maken we met `createElement`. Met `innerHTML` zou de browser de invoer als HTML lezen: een bezoeker zou dan bijvoorbeeld `<img src="x" onerror="...">` kunnen invullen, waarna de browser de JavaScript in `onerror` uitvoert (cross-site scripting, XSS). Met `textContent` wordt dezelfde invoer als gewone tekst getoond. Dit is getest in testscenario 11 van het [functioneel ontwerp](../ontwerp/functioneel-ontwerp.md) en in de [securitycheck van week 13](../testing/week13-securitycheck.md).
+
+De controles in de browser (`required`, `pattern` en de controles in JavaScript) helpen de bezoeker, maar kunnen met DevTools worden omzeild. Zodra bestellingen, reserveringen en berichten echt worden opgeslagen, moet de invoer daarom ook aan de serverkant opnieuw worden gecontroleerd.
+
 ## 6. Testaanpak en bekende beperkingen
+### 6.1 Testaanpak
+
+Elke nieuwe functie wordt getest in de browser voordat deze naar `main` gaat. We testen handmatig in Chrome en gebruiken Chrome DevTools om verschillende schermbreedtes na te bootsen en om de Console en het tabblad Network te controleren. De HTML- en CSS-bestanden zijn gecontroleerd met de W3C-validators (zie de README, Controle week 1 en 2). Per test leggen we het doel, de stappen, het verwachte en het werkelijke resultaat en het bewijs vast. De testscenario's bij de requirements staan in hoofdstuk 7 van het [functioneel ontwerp](../ontwerp/functioneel-ontwerp.md). De uitgebreide testverslagen staan in `docs/testing/`:
+
+| Testverslag | Onderwerp |
+|---|---|
+| [deel1-testoverzicht.md](../testing/deel1-testoverzicht.md) | Navigatie, HTML-validatie en schermformaten |
+| [deel2-testoverzicht.md](../testing/deel2-testoverzicht.md) | Bestelformulier: toevoegen, totaalbedrag en foutmeldingen |
+| [week13-securitycheck.md](../testing/week13-securitycheck.md) | Invoercontrole, veilige weergave met `textContent`, XSS en toetsenbord |
+| [issue-52-testverslag.md](../testing/issue-52-centrale-productgegevens/issue-52-testverslag.md) | Producten uit `menu-groep.json` en foutmelding bij een laadfout |
+| [issue-56-testverslag.md](../testing/issue-56-menukaart/issue-56-testverslag.md) | Menukaart, winkelwagen en schermbreedtes |
+| [issue-60-testverslag.md](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md) | Producten van de menukaart naar de bestelpagina |
+
+### 6.2 Bekende beperkingen
+- **Geen back-end.** Bestellingen, reserveringen en contactberichten worden niet opgeslagen of verstuurd. De website toont alleen een bevestiging. Dit valt buiten dit project (zie het ondernemingsplan, hoofdstuk 1).
+- **Contactformulier.** Het contactformulier staat binnen een ander formulier, waardoor het niet goed werkt. Dit wordt opgelost in #111.
+- **Afbeeldingen.** De afbeeldingen zijn groot en maken het laden van de pagina's trager. Dit wordt opgelost in #115.
+- **Meldingen met `alert()`.** Een paar meldingen verschijnen nog als pop-up in plaats van op de pagina. Een pop-up wordt niet altijd goed voorgelezen door een schermlezer. Dit wordt opgelost in #101.
+- **Prestaties en toegankelijkheid.** De meting met Lighthouse en de handmatige toegankelijkheidscheck volgen nog in #112. De resultaten en verbeteringen worden daarna in dit hoofdstuk en in 5.2 aangevuld.

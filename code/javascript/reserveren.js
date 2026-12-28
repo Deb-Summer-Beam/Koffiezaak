@@ -1,22 +1,8 @@
-const reserveerFormulier = document.getElementById("reserveerFormulier");
-const datumVeld = document.getElementById("datum");
-const tijdVeld = document.getElementById("tijd");
-const datumMelding = document.getElementById("datumMelding");
-const reserveerBevestiging = document.getElementById("reserveerBevestiging");
-
-const vandaag = new Date();
-
-const jaar = vandaag.getFullYear();
-const maand = vandaag.getMonth() + 1; //Maanden tellen vanaf 0, dus +1
-const dag = vandaag.getDate();
+import { listenersToevoegen, valideerVelden } from "./validatie.js";
 
 
-const maandTekst = String(maand).padStart(2, "0");
-const dagTekst = String(dag).padStart(2, "0");
-
-const vandaagTekst = jaar + "-" + maandTekst + "-" + dagTekst;
-
-datumVeld.min = vandaagTekst;
+// --GEGEVENS--
+const vandaagFormat = new Date().toLocaleDateString('sv-SE');
 
 const openingstijden = {
   zondag: { open: "10:00", dicht: "16:00" },
@@ -28,6 +14,29 @@ const openingstijden = {
   zaterdag: { open: "09:00", dicht: "16:00" },
 };
 
+const velden = [
+  "naam",
+  "email",
+  "telefoon",
+  "datum",
+  "tijd",
+  "personen"
+];
+
+
+// --PAGINA ELEMENTEN--
+const reserveerFormulier = document.getElementById("reserveerFormulier");
+const datumVeld = document.getElementById("datum");
+const tijdVeld = document.getElementById("tijd");
+const datumMelding = document.getElementById("datumMelding");
+const reserveerBevestiging = document.getElementById("reserveerBevestiging");
+
+
+// --KNOPPEN EN EVENTLISTENERS--
+datumVeld.min = vandaagFormat; // enkel datums van vandaag of in de toekomst
+
+// Voegt voor elk veld eventListeners 'blur' en 'input' toe wanneer de pagina laadt
+velden.forEach(listenersToevoegen);
 
 datumVeld.addEventListener("change", () => {
   const gekozenDatum = new Date(datumVeld.value);
@@ -36,6 +45,18 @@ datumVeld.addEventListener("change", () => {
 
   const gekozenDag = gekozenDatum.getDate();
   const gekozenMaand = gekozenDatum.getMonth() + 1;
+
+  if (datumVeld.value === "") {
+    datumMelding.textContent = "Kies eerst een datum.";
+    tijdVeld.disabled = true;
+    tijdVeld.replaceChildren();
+    const eersteOptie = document.createElement("option");
+    eersteOptie.value = "";
+    eersteOptie.textContent = "-- Kies eerst een datum --";
+    tijdVeld.appendChild(eersteOptie);
+    return;
+  }
+
   if (
     (gekozenDag === 1 && gekozenMaand === 1) ||
     (gekozenDag === 25 && gekozenMaand === 12) ||
@@ -54,8 +75,15 @@ datumVeld.addEventListener("change", () => {
     eersteOptie.textContent = "-- Kies een tijd --";
     tijdVeld.appendChild(eersteOptie);
 
-    const openUur = parseInt(tijdenVandaag.open);
+    let openUur = parseInt(tijdenVandaag.open);
     const dichtUur = parseInt(tijdenVandaag.dicht);
+
+    // openUur van vandaag aanpassen naar huidige tijd +1 uur
+    const huidigUur = new Date().getHours();
+
+    if (datumVeld.value === vandaagFormat && huidigUur >= openUur) {
+      openUur = huidigUur + 1;
+    }
 
     for (let tijdUur = openUur; tijdUur < dichtUur; tijdUur++) {
       const uurTekst = String(tijdUur).padStart(2, "0");
@@ -75,30 +103,22 @@ datumVeld.addEventListener("change", () => {
 
 reserveerFormulier.addEventListener("submit", (event) => {
   event.preventDefault();
-
   reserveerBevestiging.textContent = "";
+
+   if (!valideerVelden(velden)) {
+    return;
+  }
 
   //gesloten dag; een veld dat op slot staat controleert de browser niet. 
   if (tijdVeld.disabled === true) {
     reserveerBevestiging.textContent = "Helaas, we zijn gesloten op deze dag.";
     return;
-
   }
 
   //Gegevens ophalen
-
   const naam = document.getElementById("naam").value;
-  const email = document.getElementById("email").value;
-  const telefoon = document.getElementById("telefoon").value;
   const personen = document.getElementById("personen").value;
 
-  //verlden met alleen spaties afvangen (Test van Deborah)
-  if (naam.trim() === "" || email.trim() === "" || telefoon.trim() === "" || personen.trim() === "") {
-    reserveerBevestiging.textContent = "Vul alstublieft alle velden in.";
-    return;
-  }
-
-  //Bevestiging met textContent, niet innerHTML (Test van Deborah)
   const datumNL = new Date(datumVeld.value).toLocaleDateString("nl-NL");
   reserveerBevestiging.textContent =
     "Bedankt " + naam.trim() + "! Je tafel voor " + personen + " op " + datumNL + " om " + tijdVeld.value + " is gereserveerd.";
@@ -109,7 +129,7 @@ reserveerFormulier.addEventListener("submit", (event) => {
   tijdVeld.replaceChildren();
   const startOptie = document.createElement("option");
   startOptie.value = "";
-  startOptie.textContent = "-- Kies een datum --";
+  startOptie.textContent = "-- Kies eerst een datum --";
   tijdVeld.appendChild(startOptie);
   tijdVeld.disabled = true;
 });
