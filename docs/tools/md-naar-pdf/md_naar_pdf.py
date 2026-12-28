@@ -33,7 +33,7 @@ pagina = f"""<!DOCTYPE html>
 </head>
 <body>
     <header>
-      <img src="../../../images/cozybrew_logo.png" alt="Logo van CozyBrew" class="logo">
+      <img src="../../../images/cozybrew_logo.webp" alt="Logo van CozyBrew" class="logo">
       <p class="tagline">Koffie, gebak & gezelligheid</p>
     </header>
     <main>

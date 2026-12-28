@@ -276,9 +276,9 @@ document.getElementById("openGesloten").textContent = openGesloten;
 const koffieFoto = document.querySelector(".koffie-foto");
 
 const koffieAfbeeldingen = [
-    "../images/cozybrew-coffeetruck.png",
-    "../images/cozybrewcoffeebag.png",
-    "../images/cozycupcakes.png"
+    "../images/cozybrew-coffeetruck.webp",
+    "../images/cozybrewcoffeebag.webp",
+    "../images/cozycupcakes.webp"
 ];
 
 let huidigeKoffieFoto = 0;
