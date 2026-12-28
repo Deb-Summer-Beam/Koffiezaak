@@ -49,19 +49,23 @@ Door gebruik te maken van een JSON hoeft een beheerder niet in HTML iets aan te 
 - **Voor wie:** (deeltijd)studenten en werkenden met een druk leven, zie [Projectbeschrijving](#projectbeschrijving) en de persona's in [hoofdstuk 2 van het ondernemingsplan](docs/project/ondernemingsplan-en-informatieplan.md).
 - **Pagina's:** Home (`index.html`), Menu, Contact, Reservering, Werken bij, Bestelling plaatsen en Over ons (`about_us.html`). Over ons is nog niet bereikbaar via de navigatie, zie [#21](https://github.com/Deb-Summer-Beam/Koffiezaak/issues/21).
 - **Navigatie:** iedere pagina heeft dezelfde `<nav>` in de header; het logo linkt terug naar de homepagina. Zie de [sitemap](docs/ontwerp/sitemap.png).
-- **Hoofdkleur:** donkerbruin `#4B2915` (tekst en knoppen), op de lichte achtergrond `#EAD8BE`.
-- **Aanvullende kleuren:** `#D5B797` (header) en `#DCC3A5` (navigatieknoppen en kaarten). In darkmode: `#F0E1CC` op `#1E1410`.
-- **Lettertype:** Comic Neue (Google Fonts), gewichten 300, 400 en 700.
-- **Leesbaarheid en contrast:** op 16-11-2026 nagerekend met de WCAG-contrastformule (zelfde berekening als de [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)):
+- In de lichte modus staan donkerbruine letters op Vanilla Latte. De knoppen en footer zijn Almond Milk.
+- In de donkere modus (Soft Mocha) staan crèmekleurige letters op een donkerbruine achtergrond.
+- De koppen en navigatie gebruiken Optima, met Candara als alternatief. De overige tekst gebruikt Avenir Next, met Avenir als alternatief. Als die ontbreken, kiest de browser Segoe UI of het standaard schreefloze lettertype.
+- De onderstaande contrastwaarden gelden voor effen achtergronden. Voor normale tekst is de grens 4,5 op 1 (WCAG AA).
 
-  | Combinatie | Verhouding | WCAG AA (4.5:1) |
-  |---|---|---|
-  | Tekst `#4B2915` op achtergrond `#EAD8BE` | 9.26:1 | ja |
-  | Tekst `#4B2915` op header `#D5B797` | 6.79:1 | ja |
-  | Navigatieknop `#4B2915` op `#DCC3A5` | 7.62:1 | ja |
-  | Navigatie hover `#4B2915` op `#C9A681` | 5.69:1 | ja |
-  | Darkmode tekst `#F0E1CC` op `#1E1410` | 14.06:1 | ja |
-  | Darkmode navigatie `#F0E1CC` op `#3A271E` | 10.98:1 | ja |
+  | Onderdeel | Tekst | Achtergrond | Contrast |
+  |---|---|---|---|
+  | Licht · Pagina | `#503529` | `#B5A391` | 4,58 op 1 |
+  | Licht · Header | `#503529` | `#B5A391` | 4,58 op 1 |
+  | Licht · Navigatie | `#503529` | `#E5D2B7` | 7,56 op 1 |
+  | Licht · Navigatie bij hover | `#E5D2B7` | `#6F4E37` | 5,05 op 1 |
+  | Licht · Tekstvak | `#503529` | `#E5D2B7` | 7,56 op 1 |
+  | Donker · Pagina | `#FFF1DF` | `#392B28` | 12,19 op 1 |
+  | Donker · Header | `#FFF1DF` | `#503B35` | 9,37 op 1 |
+  | Donker · Navigatie | `#FFF1DF` | `#76594C` | 5,72 op 1 |
+  | Donker · Navigatie bij hover | `#392B28` | `#E5D2B7` | 9,18 op 1 |
+  | Donker · Tekstvak | `#FFF1DF` | `#60483F` | 7,57 op 1 |
 
 ## Ontwerp week 4
 
