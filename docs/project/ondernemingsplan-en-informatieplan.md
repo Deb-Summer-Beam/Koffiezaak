@@ -51,26 +51,30 @@ Het moodboard staat in: docs/ontwerp/week03-moodboard.png.
 
 ## 4. Informatieplan
 
-Informatie 1: Dienstenoverzicht	
-Voor wie: Bezoeker
-Bron: Opdrachtgever
-Waar gebruikt?: Home Pagina		
-Wie houdt dit bij?: Opdrachtgever 
-Informatie 2: Contact gegevens
-Voor wie: Bezoeker
-Bron: Opdrachtgever
-Waar gebruikt?: Contact Pagina + Footer
-Wie houdt dit bij?: Opdrachtgever
-Informatie 3:Openingstijden
-Voor wie: Bezoeker
-Bron: Opdrachtgever
-Waar gebruikt?: Contact Pagina
-Wie houdt dit bij?: Eigenaar van de website
-Informatie 4: Introductie tekst
-Voor wie: Bezoeker
-Bron: Opdrachtgever
-Waar gebruikt?: Home Pagina
-Wie houdt dit bij?: Team
+In dit hoofdstuk staat welke informatie Cozy Brew nodig heeft, waar die vandaan komt en wie die bijhoudt.
+
+### 4.1 Gegevens
+
+| Gegeven | Wat is het? | Waar komt het vandaan? | Waar op de website? | Wie houdt het bij? | Wie gebruikt het? |
+|---|---|---|---|---|---|
+| Introductietekst | Wat Cozy Brew is en aanbiedt | Eigenaar | Homepagina | Websitebeheerder | Klant |
+| Menu | Naam, categorie, omschrijving en foto per product | Eigenaar | Menukaart en bestelpagina | Websitebeheerder, in `menu-groep.json` | Klant en medewerker |
+| Prijzen | Prijs per product | Eigenaar | Menukaart en bestelpagina | Websitebeheerder, in `menu-groep.json` | Klant en medewerker |
+| Openingstijden | Openings- en sluitingstijd per dag en de sluitingsdagen | Eigenaar | Header van elke pagina en de reserveringspagina | Websitebeheerder | Klant |
+| Contactgegevens | Adres en e-mailadres | Eigenaar | Contactpagina en footer van elke pagina | Websitebeheerder | Klant |
+| Bestellingen | Klantgegevens, producten en aantallen | Klant, via het bestelformulier | Bestelpagina | Medewerker | Medewerker, om de bestelling klaar te maken |
+| Reserveringen | Datum, tijd, aantal personen, klantgegevens en eventueel een opmerking | Klant, via het reserveringsformulier | Reserveringspagina | Medewerker | Medewerker, om een tafel vrij te houden |
+| Contactberichten | Naam, e-mailadres en bericht | Klant, via het contactformulier | Contactpagina | Medewerker | Medewerker, om te antwoorden, en de eigenaar bij moeilijke vragen of kritiek |
+
+De eigenaar bepaalt dus de inhoud, zoals een nieuwe prijs, en de websitebeheerder zet die op de website. Bestellingen, reserveringen en contactberichten worden nu nog niet opgeslagen of verstuurd (zie hoofdstuk 1). De tabel laat zien wie ze in een echte situatie zou gebruiken.
+
+### 4.2 Informatiebehoefte per rol
+
+| Rol | Wat wil deze persoon weten? |
+|---|---|
+| Klant | Wat staat er op het menu en wat kost het? Wanneer is Cozy Brew open? Is mijn bestelling of reservering gelukt? |
+| Medewerker | Welke bestellingen moet ik klaarmaken? Welke tafels zijn gereserveerd, en voor hoeveel personen? Welke berichten moet ik nog beantwoorden? |
+| Eigenaar | Welke producten worden het meest besteld? Hoe druk is het per dag? Welke vragen of kritiek hebben klanten? |
 			
 				
 				
