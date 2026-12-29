@@ -87,8 +87,24 @@ Wie houdt dit bij?: Team
 
 -Contactgegevens staan altijd zichtbaar in de footer en de contact paginas.
 -De contactpaginas tonen telefoonnummer, e-mail en openingstijden in een aparte blad.
--De website verwerkt geen gegevens, maar toont alle benodigde informatie duidelijk.
+-De website controleert ingevulde formulieren en toont direct een melding, maar bewaart geen klantgegevens.
 -De bezoeker hoeft niet te zoeken: alles staat op één plek.
+
+### 5.3 Bestelproces
+
+De tabel laat zien hoe een klant via de website een bestelling plaatst. De klant mag stap 1 tot en met 3 in een andere volgorde doen.
+
+| Stap | Rol | Invoer | Verwerking | Uitvoer |
+|---|---|---|---|---|
+| 1. Product toevoegen | Klant | Product en aantal, gekozen via de menukaart of de bestelpagina | De website controleert of het product bestaat en of het aantal een heel getal vanaf 1 is. Staat het product al in de winkelwagen, dan worden de aantallen opgeteld. | Winkelwagen met per product het aantal en het subtotaal, bijvoorbeeld "2x Zwarte thee - € 5,00", en het totaalbedrag |
+| 2. Product verwijderen | Klant | Klik op "Verwijderen" achter een product | De website haalt het product uit de winkelwagen en berekent het totaal opnieuw. | Bijgewerkte winkelwagen en totaalbedrag |
+| 3. Gegevens invullen | Klant | Naam, e-mailadres, telefoonnummer, adres, postcode en plaats | De website controleert elk veld zodra de klant het verlaat: het veld mag niet leeg zijn en de naam, het e-mailadres, het telefoonnummer en de postcode moeten geldig zijn. | Bij een fout een melding onder het veld, bijvoorbeeld "Vul een geldige postcode in" |
+| 4. Bestelling controleren (niet verplicht) | Klant | Klik op de controleerknop | De website controleert of er een product in de winkelwagen zit en of alle gegevens geldig zijn. | Een overzicht met gegevens, producten en totaalbedrag, of een melding, bijvoorbeeld "Voeg eerst een product toe" |
+| 5. Bestelling plaatsen | Klant | Klik op de bestelknop | De website voert dezelfde controles uit als bij stap 4 en maakt daarna het formulier en de winkelwagen leeg. | De melding "Bedankt voor je bestelling!" of een foutmelding |
+
+De bestelling wordt niet naar Cozy Brew verstuurd en niet opgeslagen, omdat een back-end buiten dit project valt. In een echte situatie zou een medewerker de bestelling ontvangen en klaarmaken.
+
+Het proces staat ook in het [activiteitendiagram van het bestelproces](../uml/activity-bestelproces-volledig.png).
 
 ## 6. Eerste eisen en acceptatiecriteria
 
