@@ -216,6 +216,5 @@ Elke nieuwe functie wordt getest in de browser voordat deze naar `main` gaat. We
 ### 6.2 Bekende beperkingen
 - **Geen back-end.** Bestellingen, reserveringen en contactberichten worden niet opgeslagen of verstuurd. De website toont alleen een bevestiging. Dit valt buiten dit project (zie het ondernemingsplan, hoofdstuk 1).
 - **Contactformulier.** Het contactformulier staat binnen een ander formulier, waardoor het niet goed werkt. Dit wordt opgelost in #111.
-- **Afbeeldingen.** De afbeeldingen zijn groot en maken het laden van de pagina's trager. Dit wordt opgelost in #115.
 - **Meldingen met `alert()`.** Een paar meldingen verschijnen nog als pop-up in plaats van op de pagina. Een pop-up wordt niet altijd goed voorgelezen door een schermlezer. Dit wordt opgelost in #101.
 - **Prestaties en toegankelijkheid.** De meting met Lighthouse en de handmatige toegankelijkheidscheck volgen nog in #112. De resultaten en verbeteringen worden daarna in dit hoofdstuk en in 5.2 aangevuld.

@@ -39,6 +39,7 @@ function maakProductKaart(product) {
     } else {
         const foto = document.createElement("img");
         foto.className = "product-foto";
+        foto.loading = "lazy";
         foto.src = "../images/Producten/" + product.afbeelding;
         foto.alt = "Foto van " + product.naam;
         kaart.appendChild(foto);
@@ -276,9 +277,9 @@ document.getElementById("openGesloten").textContent = openGesloten;
 const koffieFoto = document.querySelector(".koffie-foto");
 
 const koffieAfbeeldingen = [
-    "../images/cozybrew-coffeetruck.png",
-    "../images/cozybrewcoffeebag.png",
-    "../images/cozycupcakes.png"
+    "../images/cozybrew-coffeetruck.webp",
+    "../images/cozybrewcoffeebag.webp",
+    "../images/cozycupcakes.webp"
 ];
 
 let huidigeKoffieFoto = 0;
