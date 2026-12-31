@@ -76,6 +76,12 @@ header {
   @media (max-width: 900px) {
     justify-self: center;
   }
+
+    @media (max-width: 480px) {
+    padding:10px 15px;
+    font-size: 1rem;
+    margin: 5px;
+}
 }
 
 header button {
@@ -89,8 +95,13 @@ header button {
   border-radius: 10px;
   padding: 25px 25px;
   margin: 15px;
-}
+  @media (max-width: 480px) {
+    padding:10px 15px;
+    font-size: 1rem;
+    margin: 5px;
 
+}
+}
 header button:hover {
   background-color: light-dark(#c9a681, #4A3326);
   text-decoration: underline;
@@ -109,6 +120,13 @@ header button:hover {
     text-align: center;
     justify-self: center;
   }
+
+  @media (max-width: 480px) {  
+    gap: 5px;
+    justify-content: space-between;
+   
+
+}
 }
 
 .logo {
@@ -251,6 +269,15 @@ footer {
   padding: 20px;
   background-color: light-dark(#D5B797, #2E1F17);
   color: light-dark(#4B2915, #F0E1CC);
+
+  @media (max-width: 480px) {
+    font-size: 0.875rem;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding: 10px;
+  }
 }
 
 .footerInfo {
@@ -560,6 +587,9 @@ form .button2:hover {
   @media (max-width: 768px) {
     font-size: 1.3rem;
   }
+  @media (max-width: 480px) {
+  font-size: 1rem;
+}
 }
 
 .koffie-informatie p {
@@ -778,6 +808,10 @@ form .button2:hover {
   padding: 20px;
   border: 2px solid #6b4226;
   border-radius: 15px;
+
+  @media (max-width: 360px) {
+    padding: 3px;
+  }
 }
 
 .categorie-kader h2 {
@@ -788,6 +822,10 @@ form .button2:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 24px;
+   @media (max-width: 480px) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  } 
 }
 
 .kaart {
