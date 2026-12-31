@@ -1,18 +1,36 @@
-// Maakt de twee tafelcontroles uit tafel.js beschikbaar.
+import { listenersToevoegen, valideerVelden } from "./validatie.js";
 
 
+// --GEGEVENS--
+const vandaagFormat = new Date().toLocaleDateString('sv-SE'); // formaat: yyyy-mm-dd
 
+// --JSON OPHALEN--
+async function haalOpeningstijdenOp() {
+  const response = await fetch("json/openingstijden.json");
+  if (!response.ok) {
+    throw new Error(`Bestand niet geladen: ${response.status}`);
+  }
+  return response.json();
+}
+
+const openingstijdenData = haalOpeningstijdenOp();
+
+const velden = [
+  "naam",
+  "email",
+  "telefoon",
+  "datum",
+  "tijd",
+  "personen"
+];
+
+
+// --PAGINA ELEMENTEN--
 const reserveerFormulier = document.getElementById("reserveerFormulier");
 const datumVeld = document.getElementById("datum");
 const tijdVeld = document.getElementById("tijd");
 const datumMelding = document.getElementById("datumMelding");
 const reserveerBevestiging = document.getElementById("reserveerBevestiging");
-const naamVeld = document.getElementById("naam");
-const naamMelding = document.getElementById("naamMelding");
-
-naamVeld.addEventListener("input", () => {
-    naamMelding.textContent = "";
-});
 
 
 // --KNOPPEN EN EVENTLISTENERS--
@@ -116,18 +134,6 @@ reserveerFormulier.addEventListener("submit", (event) => {
   const naam = document.getElementById("naam").value;
   const personen = document.getElementById("personen").value;
 
-
-if (isTafelBezet(1, datumVeld.value, tijdVeld.value)) {
-    reserveerBevestiging.textContent = "Helaas, deze tafel is al bezet op de gekozen datum en tijd.";
-    return;
-  }
-
-  // Stop de reservering als de groep niet aan een tafel met vier zitplaatsen past.
-if (!pastAanTafel(4, personen)) {
-  reserveerBevestiging.textContent = "Helaas, er is geen tafel beschikbaar voor dit aantal personen.";
-  return;
-}
-  //Bevestiging met textContent, niet innerHTML (Test van Deborah)
   const datumNL = new Date(datumVeld.value).toLocaleDateString("nl-NL");
   reserveerBevestiging.textContent =
     "Bedankt " + naam.trim() + "! Je tafel voor " + personen + " op " + datumNL + " om " + tijdVeld.value + " is gereserveerd.";
