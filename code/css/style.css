@@ -1,10 +1,31 @@
 /* accessibility */
 :root {
   color-scheme: light;
+  --tekst: #503529;
+  --achtergrondkleur: #B5A391;
+  --header: #B5A391;
+  --footer-knoppen: #E5D2B7;
+  --rand: #61401E;
+  --tekstvak: #E5D2B7;
+  --schaduw: rgba(97, 64, 30, 0.18);
+  --welkomstvlak: rgba(111, 78, 55, 0.75);
+  --hover-achtergrond: #6F4E37;
+  --hover-tekst: #E5D2B7;
+  --welkomsttekst: #E5D2B7;
 }
 
 :root.donker {
   color-scheme: dark;
+  --tekstvak: #60483F;
+  --rand: #E5D2B7;
+  --tekst: #FFF1DF;
+  --achtergrondkleur: #392B28;
+  --header: #503B35;
+  --footer-knoppen: #76594C;
+  --hover-achtergrond: #E5D2B7;
+  --hover-tekst: #392B28;
+  --schaduw: rgba(30, 20, 16, 0.55);
+  --welkomstvlak: #52392FE6;
 }
 
 html.accessibility {
@@ -19,16 +40,23 @@ html.accessibility body {
 
 /* Algemene opmaak Body */
 body {
-  font-family: "Comic Neue", cursive;
+  /* De tekst gebruikt Avenir Next. Ontbreekt dat op je apparaat? Dan probeert de browser het volgende lettertype. */
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
   line-height: 1.6;
-  color: light-dark(#4B2915, #F0E1CC);
-  background-color: light-dark(#EAD8BE, #1E1410);
+  color: var(--tekst);
+  background-color: var(--achtergrondkleur);
   margin: 0;
+}
+
+/* De titels en de links in het menu gebruiken Optima. Met 400 zijn de letters normaal van dikte. */
+h1, h2, h3, nav a {
+  font-family: Optima, Candara, "Segoe UI", sans-serif;
+  font-weight: 400;
 }
 
 /* Algemene opmaak Header */
 header {
-  background-color: light-dark(#D5B797, #2E1F17);
+  background-color: var(--header);
   padding: 15px 30px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -60,12 +88,12 @@ header {
 #openGesloten {
   font-size: 1.25rem;
   font-weight: bold;
-  color: light-dark(#4B2915, #F0E1CC);
+  color: var(--tekst);
   text-decoration: none;
-  background-color: light-dark(#EAD8BE, #1E1410);
+  background-color: var(--tekstvak);
   margin: 15px;
   padding: 25px 25px;
-  border: 1px solid light-dark(#60391F, #C9A681);
+  border: 1px solid var(--rand);
   border-radius: 10px;
   text-align: center;
   vertical-align: middle;
@@ -89,9 +117,9 @@ header button {
   font-family: inherit;
   font-weight: bold;
   font-size: 1.25rem;
-  color: light-dark(#4B2915, #F0E1CC);
-  background-color: light-dark(#EAD8BE, #1E1410);
-  border: 1px solid light-dark(#60391F, #C9A681);
+  color: var(--tekst);
+  background-color: var(--footer-knoppen);
+  border: 1px solid var(--rand);
   border-radius: 10px;
   padding: 25px 25px;
   margin: 15px;
@@ -103,7 +131,8 @@ header button {
 }
 }
 header button:hover {
-  background-color: light-dark(#c9a681, #4A3326);
+  background-color: var(--hover-achtergrond);
+  color: var(--hover-tekst);
   text-decoration: underline;
   transform: translateY(-4px);
 }
@@ -154,7 +183,7 @@ nav {
   gap: 15px;
   padding: 15px 30px;
   justify-content: center;
-  background-color: #f5e9dc;
+  background-color: var(--achtergrondkleur);
 
   @media (max-width: 900px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -174,16 +203,15 @@ nav a {
   margin: 0;
   padding: 18px 10px;
   min-width: 0;
-  background-color: #7b4f3f;
-  color: white;
+  background-color: var(--footer-knoppen);
+  color: var(--tekst);
   border-radius: 12px;
   text-align: center;
   text-decoration: none;
   font-size: 1rem;
-  font-weight: bold;
   transition: background-color 0.3s ease,
     transform 0.3s ease;
-  border: 1px solid light-dark(#60391F, #C9A681);
+  border: 1px solid var(--rand);
 
   @media (max-width: 1024px) {
     margin: 10px;
@@ -204,8 +232,8 @@ nav a {
 }
 
 nav a:hover {
-  color: light-dark(#4b2915, #F0E1CC);
-  background-color: light-dark(#a67358, #4A3326);
+  color: var(--hover-tekst);
+  background-color: var(--hover-achtergrond);
   text-decoration: underline;
   transform: translateY(-4px);
 }
@@ -216,7 +244,7 @@ main {
   max-width: 1150px;
   margin: 0 auto;
   padding: 0 24px 60px 24px;
-  color: light-dark(#4B2915, #F0E1CC);
+  color: var(--tekst);
 
   @media (max-width: 1024px) {
     padding: 0 20px 40px 20px;
@@ -267,17 +295,8 @@ footer {
   flex-direction: row;
   justify-content: space-between;
   padding: 20px;
-  background-color: light-dark(#D5B797, #2E1F17);
-  color: light-dark(#4B2915, #F0E1CC);
-
-  @media (max-width: 480px) {
-    font-size: 0.875rem;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 4px;
-    padding: 10px;
-  }
+  background-color: var(--footer-knoppen);
+  color: var(--tekst);
 }
 
 .footerInfo {
@@ -285,50 +304,6 @@ footer {
 }
 
 /* Algemene opmaak formulieren */
-.sterren {
-  position: absolute;
-  overflow: hidden;
-  white-space: nowrap;
-  color: light-dark(#b9804f, #D9A06B);
-  font-family: Arial, sans-serif;
-  font-size: 0.8rem;
-  pointer-events: none;
-  user-select: none;
-  line-height: 1;
-}
-
-.sterren.boven,
-.sterren.onder {
-  left: 25px;
-  right: 25px;
-  height: 18px;
-  letter-spacing: 8px;
-}
-
-.sterren.boven {
-  top: 8px;
-}
-
-.sterren.onder {
-  bottom: 8px;
-}
-
-.sterren.links,
-.sterren.rechts {
-  top: 30px;
-  bottom: 30px;
-  width: 15px;
-  writing-mode: vertical-rl;
-  letter-spacing: 10px;
-}
-
-.sterren.links {
-  left: 10px;
-}
-
-.sterren.rechts {
-  right: 10px;
-}
 
 form {
   position: relative;
@@ -336,10 +311,10 @@ form {
   margin: 0 auto 40px;
   padding: 45px 50px;
   box-sizing: border-box;
-  background-color: light-dark(#D5B797, #2E1F17);
-  border: 2px solid light-dark(#b9804f, #C9A681);
+  background-color: var(--tekstvak);
+  border: 2px solid var(--rand);
   border-radius: 19px;
-  box-shadow: 0 4px 6px rgba(75, 41, 21, 0.18);
+  box-shadow: 0 4px 6px var(--schaduw);
 
   @media (max-width: 768px) {
     padding: 40px 35px;
@@ -375,9 +350,9 @@ form textarea {
   box-sizing: border-box;
   font-family: inherit;
   font-size: 1rem;
-  color: light-dark(#4B2915, #F0E1CC);
-  background-color: light-dark(#FFF8EE, #2E1F17);
-  border: 1px solid light-dark(#60391F, #C9A681);
+  color: var(--tekst);
+  background-color: var(--tekstvak);
+  border: 1px solid var(--rand);
   border-radius: 10px;
 }
 
@@ -394,7 +369,7 @@ form input:focus-visible,
 form select:focus-visible,
 form textarea:focus-visible,
 form button:focus-visible {
-  outline: 3px solid #b9804f;
+  outline: 3px solid var(--rand);
   outline-offset: 2px;
 }
 
@@ -404,8 +379,8 @@ form button {
   font-family: inherit;
   font-size: 1rem;
   font-weight: 700;
-  color: light-dark(#EAD8BE, #1E1410);
-  background-color: light-dark(#4B2915, #D9A06B);
+  color: var(--tekst);
+  background-color: var(--footer-knoppen);
   border: none;
   border-radius: 10px;
   cursor: pointer;
@@ -417,17 +392,19 @@ form button {
 }
 
 form button:hover {
-  background-color: light-dark(#6B3D20, #C9A681);
+  background-color: var(--hover-achtergrond);
+  color: var(--hover-tekst);
 }
 
 form .button2 {
-  background-color: light-dark(#EAD8BE, #1E1410);
-  color: light-dark(#4B2915, #F0E1CC);
-  border: 1px solid light-dark(#60391F, #C9A681);
+  background-color: var(--footer-knoppen);
+  color: var(--tekst);
+  border: 1px solid var(--rand);
 }
 
 form .button2:hover {
-  background-color: light-dark(#c9a681, #4A3326);
+  background-color: var(--hover-achtergrond);
+  color: var(--hover-tekst);
 }
 
 .veld {
@@ -435,46 +412,9 @@ form .button2:hover {
   text-align: center;
 }
 
-/* Lettertypes */
-.comic-neue-light {
-  font-family: "Comic Neue", cursive;
-  font-weight: 300;
-  font-style: normal;
-}
-
-.comic-neue-regular {
-  font-family: "Comic Neue", cursive;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.comic-neue-bold {
-  font-family: "Comic Neue", cursive;
-  font-weight: 700;
-  font-style: normal;
-}
-
-.comic-neue-light-italic {
-  font-family: "Comic Neue", cursive;
-  font-weight: 300;
-  font-style: italic;
-}
-
-.comic-neue-regular-italic {
-  font-family: "Comic Neue", cursive;
-  font-weight: 400;
-  font-style: italic;
-}
-
-.comic-neue-bold-italic {
-  font-family: "Comic Neue", cursive;
-  font-weight: 700;
-  font-style: italic;
-}
-
 /* Pagina Home */
 .achtergrond {
-  background: linear-gradient(light-dark(#D5B797, #2E1F17) 450px, transparent 450px);
+  background: linear-gradient(var(--achtergrondkleur) 450px, transparent 450px);
   padding: 0;
   margin: 0;
 }
@@ -536,8 +476,8 @@ form .button2:hover {
   max-width: 750px;
   padding: 30px;
   text-align: center;
-  color: white;
-  background-color: rgba(45, 28, 20, 0.65);
+  color: var(--welkomsttekst);
+  background-color: var(--welkomstvlak);
   border-radius: 20px;
 
   @media (max-width: 768px) {
@@ -546,18 +486,15 @@ form .button2:hover {
 }
 
 .koffie-welkomsttekst h2 {
-  font-size: 2.625rem;
+  /* De letters van de welkomsttitel worden groter als het venster breder wordt.
+     4vw betekent 4% van de breedte van het venster.
+     Bij een standaardlettergrootte van 16 pixels blijven de letters tussen 26 en 48 pixels groot. */
+  font-size: clamp(1.625rem, 4vw, 3rem);
   margin-bottom: 15px;
-  color: white;
-
-  @media (max-width: 768px) {
-    font-size: 1.75rem;
-  }
 }
 
 .koffie-welkomsttekst p {
   font-size: 1.3rem;
-  color: white;
 
   @media (max-width: 768px) {
     font-size: 1rem;
@@ -568,9 +505,9 @@ form .button2:hover {
   max-width: 1000px;
   margin: 50px auto;
   padding: 40px 50px;
-  background-color: #f5e9dc;
+  background-color: var(--tekstvak);
   border-radius: 20px;
-  box-shadow: 0 6px 20px rgba(60, 35, 25, 0.12);
+  box-shadow: 0 6px 20px var(--schaduw);
 
   @media (max-width: 768px) {
     padding: 25px 20px;
@@ -579,7 +516,7 @@ form .button2:hover {
 }
 
 .koffie-informatie h2 {
-  color: #7b4f3f;
+  color: var(--tekst);
   font-size: 1.75rem;
   text-align: center;
   margin-bottom: 30px;
@@ -593,7 +530,7 @@ form .button2:hover {
 }
 
 .koffie-informatie p {
-  color: #4a3328;
+  color: var(--tekst);
   font-size: 1.1rem;
   margin-bottom: 20px;
   text-align: left;
@@ -723,9 +660,9 @@ form .button2:hover {
   gap: 15px;
   padding: 10px 15px;
   margin-bottom: 8px;
-  background-color: light-dark(#FFF8EE, #2E1F17);
+  background-color: var(--tekstvak);
   border-radius: 10px;
-  border: 1px solid light-dark(#60391F, #C9A681);
+  border: 1px solid var(--rand);
 
   @media (max-width: 480px) {
     flex-wrap: wrap;
@@ -736,13 +673,14 @@ form .button2:hover {
   min-height: 0;
   padding: 6px 12px;
   font-size: 0.9rem;
-  color: light-dark(#4B2915, #F0E1CC);
+  color: var(--tekst);
   background-color: transparent;
-  border: 1px solid light-dark(#60391F, #C9A681);
+  border: 1px solid var(--rand);
 }
 
 #bestelFormulier .verwijderBtn:hover {
-  background-color: light-dark(#c9a681, #4A3326);
+  color: var(--hover-tekst);
+  background-color: var(--hover-achtergrond);
 }
 
 #totaalTekstBestelling {
@@ -759,8 +697,8 @@ form .button2:hover {
 #controleOverzicht:not(:empty) {
   margin-top: 25px;
   padding: 20px 25px;
-  background-color: light-dark(#FFF8EE, #2E1F17);
-  border: 2px dashed light-dark(#b9804f, #C9A681);
+  background-color: var(--tekstvak);
+  border: 2px dashed var(--rand);
   border-radius: 10px;
 }
 
@@ -773,7 +711,7 @@ form .button2:hover {
   text-align: center;
   flex: 1 1 300px;
   border-radius: 10px;
-  border: 2px solid #b9804f;
+  border: 2px solid var(--rand);
   padding: 20px;
 }
 
@@ -806,7 +744,7 @@ form .button2:hover {
 
 .categorie-kader {
   padding: 20px;
-  border: 2px solid #6b4226;
+  border: 2px solid var(--rand);
   border-radius: 15px;
 
   @media (max-width: 360px) {
@@ -831,10 +769,10 @@ form .button2:hover {
 .kaart {
   display: flex;
   flex-direction: column;
-  background-color: light-dark(#dcc3a5, #3A271E);
+  background-color: var(--tekstvak);
   border-radius: 19px;
   overflow: hidden;
-  box-shadow: 0 4px 6px light-dark(rgba(75, 41, 21, 0.18), rgba(75, 41, 21, 0.4));
+  box-shadow: 0 4px 6px var(--schaduw);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -845,7 +783,7 @@ form .button2:hover {
 
 .kaart:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 22px rgba(75, 41, 21, 0.28);
+  box-shadow: 0 10px 22px var(--schaduw);
 }
 
 .product-foto {
@@ -875,11 +813,12 @@ form .button2:hover {
 }
 
 .winkelwagen-knop {
-  font-family: "Comic Neue", cursive;
+  /* De knop gebruikt hetzelfde lettertype als het vak waarin hij staat. */
+  font-family: inherit;
   font-size: 1rem;
   font-weight: 700;
-  color: light-dark(#EAD8BE, #1E1410);
-  background-color: light-dark(#4B2915, #D9A06B);
+  color: var(--tekst);
+  background-color: var(--footer-knoppen);
   border: none;
   padding: 12px;
   cursor: pointer;
@@ -888,7 +827,8 @@ form .button2:hover {
 }
 
 .winkelwagen-knop:hover {
-  background-color: light-dark(#6B3D20, #C9A681);
+  background-color: var(--hover-achtergrond);
+  color: var(--hover-tekst);
 }
 
 /* Pagina Reservering */
@@ -933,8 +873,8 @@ form .button2:hover {
 #reserveerBevestiging:not(:empty) {
   margin-top: 25px;
   padding: 20px 25px;
-  background-color: light-dark(#FFF8EE, #2E1F17);
-  border: 2px dashed light-dark(#b9804f, #C9A681);
+  background-color: var(--tekstvak);
+  border: 2px dashed var(--rand);
   border-radius: 10px;
 }
 
