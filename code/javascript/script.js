@@ -240,37 +240,37 @@ if (accessibilityKnop) {
 checkLocalStorageAccessibility();
 
 
-// --OPENINGSTIJDEN--
-const dagNaam = new Date().toLocaleDateString('nl-NL', { weekday: 'long' });
+// --DATUM--
+const dagNaam = new Date().toLocaleDateString("nl-NL", { weekday: "long" }).toLowerCase();
 const dagNummer = new Date().getDate();
 const maandNummer = new Date().getMonth() + 1; // Maanden tellen vanaf 0, dus +1
 
-// Open of gesloten melding met openingstijden
-let openGesloten;
-if (dagNummer === 1 && maandNummer === 1) {
-    openGesloten = "Gesloten";
-} else if (dagNummer === 25 && maandNummer === 12) {
-    openGesloten = "Gesloten";
-} else if (dagNummer === 26 && maandNummer === 12) {
-    openGesloten = "Gesloten";
-} else if (dagNaam === "maandag") {
-    openGesloten = "Vandaag zijn we open van\n12:00 tot 18:00.";
-} else if (dagNaam === "dinsdag") {
-    openGesloten = "Vandaag zijn we open van\n12:00 tot 18:00.";
-} else if (dagNaam === "woensdag") {
-    openGesloten = "Vandaag zijn we open van\n12:00 tot 18:00.";
-} else if (dagNaam === "donderdag") {
-    openGesloten = "Vandaag zijn we open van\n12:00 tot 21:00.";
-} else if (dagNaam === "vrijdag") {
-    openGesloten = "Vandaag zijn we open van\n12:00 tot 18:00.";
-} else if (dagNaam === "zaterdag") {
-    openGesloten = "Vandaag zijn we open van\n09:00 tot 16:00.";
-} else if (dagNaam === "zondag") {
-    openGesloten = "Vandaag zijn we open van\n10:00 tot 16:00.";
-} else {
-    openGesloten = "Er is iets misgegaan bij het berekenen van de dag.";
+// Openingstijden op website
+async function laadOpeningstijden() {
+    const element = document.getElementById("openGesloten");
+
+    try {
+        const response = await fetch("json/openingstijden.json");
+        const data = await response.json();
+
+        function dicht(geslotenDag) {
+            return geslotenDag.dag === dagNummer && geslotenDag.maand === maandNummer;
+        }
+        const gesloten = data.dagenGesloten.some(dicht);
+
+        if (gesloten) {
+            element.textContent = "Vandaag zijn we\ngesloten.";
+        } else {
+            const tijden = data.dagenOpen[dagNaam];
+            element.textContent = `Vandaag zijn we open van\n${tijden.open} tot ${tijden.sluit}.`;
+        }
+
+    } catch (error) {
+        element.textContent = "Openingstijden konden niet worden geladen.";
+    }
 }
-document.getElementById("openGesloten").textContent = openGesloten;
+
+laadOpeningstijden();
 
 
 // --FOTO'S HOMEPAGINA--
