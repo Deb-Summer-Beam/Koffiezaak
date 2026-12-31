@@ -419,25 +419,6 @@ form .button2:hover {
   margin: 0;
 }
 
-.cursor {
-  display: inline-block;
-  width: 3px;
-  height: 1em;
-  background-color: currentColor;
-  margin-left: 5px;
-  animation: blink 0.7s infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-.typewriter {
-  margin: 0 auto;
-}
-
 .koffie-banner {
   position: relative;
   width: 100%;
