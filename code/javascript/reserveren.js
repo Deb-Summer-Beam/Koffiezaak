@@ -1,5 +1,5 @@
 import { listenersToevoegen, valideerVelden } from "./validatie.js";
-
+import { pastAanTafel, isTafelBezet } from "./tafel.js";
 
 // --GEGEVENS--
 const vandaagFormat = new Date().toLocaleDateString('sv-SE'); // formaat: yyyy-mm-dd
@@ -133,6 +133,18 @@ reserveerFormulier.addEventListener("submit", (event) => {
   //Gegevens ophalen
   const naam = document.getElementById("naam").value;
   const personen = document.getElementById("personen").value;
+
+  // Tafel reserveren checks
+  if (isTafelBezet(1, datumVeld.value, tijdVeld.value)) {
+    reserveerBevestiging.textContent = "Helaas, deze tafel is al bezet op de gekozen datum en tijd.";
+    return;
+  }
+
+  // Stop de reservering als de groep niet aan een tafel met vier zitplaatsen past.
+  if (!pastAanTafel(4, personen)) {
+    reserveerBevestiging.textContent = "Helaas, er is geen tafel beschikbaar voor dit aantal personen.";
+    return;
+  }
 
   const datumNL = new Date(datumVeld.value).toLocaleDateString("nl-NL");
   reserveerBevestiging.textContent =
