@@ -104,6 +104,12 @@ header {
   @media (max-width: 900px) {
     justify-self: center;
   }
+
+    @media (max-width: 480px) {
+    padding:10px 15px;
+    font-size: 1rem;
+    margin: 5px;
+}
 }
 
 header button {
@@ -117,8 +123,13 @@ header button {
   border-radius: 10px;
   padding: 25px 25px;
   margin: 15px;
-}
+  @media (max-width: 480px) {
+    padding:10px 15px;
+    font-size: 1rem;
+    margin: 5px;
 
+}
+}
 header button:hover {
   background-color: var(--hover-achtergrond);
   color: var(--hover-tekst);
@@ -138,6 +149,13 @@ header button:hover {
     text-align: center;
     justify-self: center;
   }
+
+  @media (max-width: 480px) {  
+    gap: 5px;
+    justify-content: space-between;
+   
+
+}
 }
 
 .logo {
@@ -506,6 +524,9 @@ form .button2:hover {
   @media (max-width: 768px) {
     font-size: 1.3rem;
   }
+  @media (max-width: 480px) {
+  font-size: 1rem;
+}
 }
 
 .koffie-informatie p {
@@ -626,13 +647,13 @@ form .button2:hover {
   }
 }
 
-#winkelmandje {
+#winkelwagenLijst {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-#winkelmandje li {
+#winkelwagenLijst li {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -662,7 +683,7 @@ form .button2:hover {
   background-color: var(--hover-achtergrond);
 }
 
-#totaalBestelling {
+#totaalTekstBestelling {
   margin: 15px 0;
   font-size: 1.3rem;
   font-weight: 700;
@@ -725,6 +746,10 @@ form .button2:hover {
   padding: 20px;
   border: 2px solid var(--rand);
   border-radius: 15px;
+
+  @media (max-width: 360px) {
+    padding: 3px;
+  }
 }
 
 .categorie-kader h2 {
@@ -735,6 +760,10 @@ form .button2:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 24px;
+   @media (max-width: 480px) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  } 
 }
 
 .kaart {

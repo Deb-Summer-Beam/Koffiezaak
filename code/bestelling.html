@@ -7,7 +7,7 @@
   <title>CozyBrew - Bestellen</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="javascript/script.js" defer> </script>
-  <script src="javascript/bestellen.js" defer></script>
+  <script src="javascript/bestellen.js" defer type="module"></script>
 </head>
 
 <body>
@@ -15,7 +15,7 @@
     <div id="openGesloten"></div>
 
     <a href="index.html" aria-label="Terug naar homepage">
-      <img src="../images/cozybrew_logo.png" alt="Logo van CozyBrew" class="logo">
+      <img src="../images/cozybrew_logo.webp" alt="Logo van CozyBrew" class="logo" width="650" height="260">
     </a>
 
     <div class="headerKnoppen">
@@ -50,7 +50,7 @@
 
         <div class="veld">
           <label for="naam">Naam:</label>
-          <input type="text" id="naam" name="naam" required minlength="2" aria-describedby="naam-fout">
+          <input type="text" id="naam" name="naam" required aria-describedby="naam-fout">
           <span id="naam-fout" class="foutmelding" role="alert"></span>
         </div>
 
@@ -62,7 +62,7 @@
 
         <div class="veld">
           <label for="telefoon">Telefoonnummer:</label>
-          <input type="tel" id="telefoon" name="telefoon" required aria-describedby="telefoon-fout">
+          <input type="tel" id="telefoon" name="telefoon" required pattern="[0-9+ ]{10,15}" aria-describedby="telefoon-fout">
           <span id="telefoon-fout" class="foutmelding" role="alert"></span>
         </div>
 
@@ -89,7 +89,7 @@
       <div class="productRij">
         <div class="productVeld">
           <label for="product">Product:</label>
-          <select id="product" name="product">
+          <select id="product" name="product" aria-describedby="product-fout">
             <option value="">-- Kies een product --</option>
           </select>
           <span id="product-fout" class="foutmelding" role="alert"></span>
@@ -97,7 +97,8 @@
 
         <div class="productVeld">
           <label for="aantal">Aantal:</label>
-          <input type="number" id="aantal" name="aantal" min="1" value="1">
+          <input type="number" id="aantal" name="aantal" min="1" value="1" aria-describedby="aantal-fout">
+          <span id="aantal-fout" class="foutmelding" role="alert"></span>
         </div>
       </div>
 
@@ -109,9 +110,9 @@
       </div>
 
       <h2 class="formulierTitel">Jouw bestelling</h2>
-      <ul id="winkelmandje"></ul>
-      <p id="totaalBestelling">
-        Totaal bestelling: €0.00
+      <ul id="winkelwagenLijst"></ul>
+      <p id="totaalTekstBestelling">
+        Totaal bestelling: € 0,00
       </p>
 
       <div class="bestelActies">
@@ -122,6 +123,8 @@
           Bestelling plaatsen
         </button>
       </div>
+
+      <span id="bestelbevestiging" role="status"></span>
 
       <!-- Dit is het controleoverzicht -->
       <div id="controleOverzicht"></div>

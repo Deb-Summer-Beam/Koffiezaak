@@ -7,7 +7,7 @@
     <title>CozyBrew - Reservering</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="javascript/script.js" defer></script>
-    <script src="javascript/reserveren.js" defer></script>
+    <script src="javascript/reserveren.js" type="module"></script>
 </head>
 
 <body>
@@ -15,7 +15,7 @@
         <div id="openGesloten"></div>
 
         <a href="index.html" aria-label="Terug naar homepage">
-            <img src="../images/cozybrew_logo.png" alt="Logo van CozyBrew" class="logo">
+            <img src="../images/cozybrew_logo.webp" alt="Logo van CozyBrew" class="logo" width="650" height="260">
         </a>
 
         <div class="headerKnoppen">
@@ -44,25 +44,26 @@
             Kies een datum en tijd en vul je gegevens in. Je ziet alleen de tijden waarop CozyBrew open is.
         </p>
 
-        <form id="reserveerFormulier">
-
+        <form id="reserveerFormulier" novalidate>
             <h2>Wanneer kom je?</h2>
             <div class="reserveerRij">
                 <div class="veld">
                     <label for="datum">Datum:</label>
-                    <input type="date" id="datum" name="datum" required>
+                    <input type="date" id="datum" name="datum" required aria-describedby="datum-fout">
+                    <span id="datum-fout" class="foutmelding" role="alert"></span>
                 </div>
 
                 <div class="veld">
                     <label for="tijd">Tijd:</label>
-                    <select id="tijd" name="tijd" required disabled>
+                    <select id="tijd" name="tijd" required disabled aria-describedby="tijd-fout">
                         <option value="">-- Kies eerst een datum --</option>
                     </select>
+                    <span id="tijd-fout" class="foutmelding" role="alert"></span>
                 </div>
 
                 <div class="veld">
                     <label for="personen">Aantal personen:</label>
-                    <select id="personen" name="personen" required>
+                    <select id="personen" name="personen" required aria-describedby="personen-fout">
                         <option value="">-- Kies --</option>
                         <option value="1">1 persoon</option>
                         <option value="2">2 personen</option>
@@ -73,6 +74,7 @@
                         <option value="7">7 personen</option>
                         <option value="8">8 personen</option>
                     </select>
+                    <span id="personen-fout" class="foutmelding" role="alert"></span>
                 </div>
             </div>
 
@@ -83,18 +85,20 @@
             <div class="klantgegevens">
                 <div class="veld">
                     <label for="naam">Naam:</label>
-                    <input type="text" id="naam" name="naam" autocomplete="name" required>
+                    <input type="text" id="naam" name="naam" required aria-describedby="naam-fout">
+                    <span id="naam-fout" class="foutmelding" role="alert"></span>
                 </div>
 
                 <div class="veld">
                     <label for="email">E-mailadres:</label>
-                    <input type="email" id="email" name="email" autocomplete="email" required>
+                    <input type="email" id="email" name="email" required aria-describedby="email-fout">
+                    <span id="email-fout" class="foutmelding" role="alert"></span>
                 </div>
 
                 <div class="veld">
                     <label for="telefoon">Telefoonnummer:</label>
-                    <input type="tel" id="telefoon" name="telefoon" autocomplete="tel" pattern="06[0-9]{8}"
-                        title="Gebruik een mobiel nummer van 10 cijfers, beginnend met 06" required>
+                    <input type="tel" id="telefoon" name="telefoon" required pattern="[0-9+ ]{10,15}" aria-describedby="telefoon-fout">
+                        <span id="telefoon-fout" class="foutmelding" role="alert"></span>
                 </div>
             </div>
 

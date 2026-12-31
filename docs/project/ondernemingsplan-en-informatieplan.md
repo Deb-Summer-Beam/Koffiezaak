@@ -51,26 +51,30 @@ Het moodboard staat in: docs/ontwerp/week03-moodboard.png.
 
 ## 4. Informatieplan
 
-Informatie 1: Dienstenoverzicht	
-Voor wie: Bezoeker
-Bron: Opdrachtgever
-Waar gebruikt?: Home Pagina		
-Wie houdt dit bij?: Opdrachtgever 
-Informatie 2: Contact gegevens
-Voor wie: Bezoeker
-Bron: Opdrachtgever
-Waar gebruikt?: Contact Pagina + Footer
-Wie houdt dit bij?: Opdrachtgever
-Informatie 3:Openingstijden
-Voor wie: Bezoeker
-Bron: Opdrachtgever
-Waar gebruikt?: Contact Pagina
-Wie houdt dit bij?: Eigenaar van de website
-Informatie 4: Introductie tekst
-Voor wie: Bezoeker
-Bron: Opdrachtgever
-Waar gebruikt?: Home Pagina
-Wie houdt dit bij?: Team
+In dit hoofdstuk staat welke informatie Cozy Brew nodig heeft, waar die vandaan komt en wie die bijhoudt.
+
+### 4.1 Gegevens
+
+| Gegeven | Wat is het? | Waar komt het vandaan? | Waar op de website? | Wie houdt het bij? | Wie gebruikt het? |
+|---|---|---|---|---|---|
+| Introductietekst | Wat Cozy Brew is en aanbiedt | Eigenaar | Homepagina | Websitebeheerder | Klant |
+| Menu | Naam, categorie, omschrijving en foto per product | Eigenaar | Menukaart en bestelpagina | Websitebeheerder, in `menu-groep.json` | Klant en medewerker |
+| Prijzen | Prijs per product | Eigenaar | Menukaart en bestelpagina | Websitebeheerder, in `menu-groep.json` | Klant en medewerker |
+| Openingstijden | Openings- en sluitingstijd per dag en de sluitingsdagen | Eigenaar | Header van elke pagina en de reserveringspagina | Websitebeheerder | Klant |
+| Contactgegevens | Adres en e-mailadres | Eigenaar | Contactpagina en footer van elke pagina | Websitebeheerder | Klant |
+| Bestellingen | Klantgegevens, producten en aantallen | Klant, via het bestelformulier | Bestelpagina | Medewerker | Medewerker, om de bestelling klaar te maken |
+| Reserveringen | Datum, tijd, aantal personen, klantgegevens en eventueel een opmerking | Klant, via het reserveringsformulier | Reserveringspagina | Medewerker | Medewerker, om een tafel vrij te houden |
+| Contactberichten | Naam, e-mailadres en bericht | Klant, via het contactformulier | Contactpagina | Medewerker | Medewerker, om te antwoorden, en de eigenaar bij moeilijke vragen of kritiek |
+
+De eigenaar bepaalt dus de inhoud, zoals een nieuwe prijs, en de websitebeheerder zet die op de website. Bestellingen, reserveringen en contactberichten worden nu nog niet opgeslagen of verstuurd (zie hoofdstuk 1). De tabel laat zien wie ze in een echte situatie zou gebruiken.
+
+### 4.2 Informatiebehoefte per rol
+
+| Rol | Wat wil deze persoon weten? |
+|---|---|
+| Klant | Wat staat er op het menu en wat kost het? Wanneer is Cozy Brew open? Is mijn bestelling of reservering gelukt? |
+| Medewerker | Welke bestellingen moet ik klaarmaken? Welke tafels zijn gereserveerd, en voor hoeveel personen? Welke berichten moet ik nog beantwoorden? |
+| Eigenaar | Welke producten worden het meest besteld? Hoe druk is het per dag? Welke vragen of kritiek hebben klanten? |
 			
 				
 				
@@ -87,8 +91,24 @@ Wie houdt dit bij?: Team
 
 -Contactgegevens staan altijd zichtbaar in de footer en de contact paginas.
 -De contactpaginas tonen telefoonnummer, e-mail en openingstijden in een aparte blad.
--De website verwerkt geen gegevens, maar toont alle benodigde informatie duidelijk.
+-De website controleert ingevulde formulieren en toont direct een melding, maar bewaart geen klantgegevens.
 -De bezoeker hoeft niet te zoeken: alles staat op één plek.
+
+### 5.3 Bestelproces
+
+De tabel laat zien hoe een klant via de website een bestelling plaatst. De klant mag stap 1 tot en met 3 in een andere volgorde doen.
+
+| Stap | Rol | Invoer | Verwerking | Uitvoer |
+|---|---|---|---|---|
+| 1. Product toevoegen | Klant | Product en aantal, gekozen via de menukaart of de bestelpagina | De website controleert of het product bestaat en of het aantal een heel getal vanaf 1 is. Staat het product al in de winkelwagen, dan worden de aantallen opgeteld. | Winkelwagen met per product het aantal en het subtotaal, bijvoorbeeld "2x Zwarte thee - € 5,00", en het totaalbedrag |
+| 2. Product verwijderen | Klant | Klik op "Verwijderen" achter een product | De website haalt het product uit de winkelwagen en berekent het totaal opnieuw. | Bijgewerkte winkelwagen en totaalbedrag |
+| 3. Gegevens invullen | Klant | Naam, e-mailadres, telefoonnummer, adres, postcode en plaats | De website controleert elk veld zodra de klant het verlaat: het veld mag niet leeg zijn en de naam, het e-mailadres, het telefoonnummer en de postcode moeten geldig zijn. | Bij een fout een melding onder het veld, bijvoorbeeld "Vul een geldige postcode in" |
+| 4. Bestelling controleren (niet verplicht) | Klant | Klik op de controleerknop | De website controleert of er een product in de winkelwagen zit en of alle gegevens geldig zijn. | Een overzicht met gegevens, producten en totaalbedrag, of een melding, bijvoorbeeld "Voeg eerst een product toe" |
+| 5. Bestelling plaatsen | Klant | Klik op de bestelknop | De website voert dezelfde controles uit als bij stap 4 en maakt daarna het formulier en de winkelwagen leeg. | De melding "Bedankt voor je bestelling!" of een foutmelding |
+
+De bestelling wordt niet naar Cozy Brew verstuurd en niet opgeslagen, omdat een back-end buiten dit project valt. In een echte situatie zou een medewerker de bestelling ontvangen en klaarmaken.
+
+Het proces staat ook in het [activiteitendiagram van het bestelproces](../uml/activity-bestelproces-volledig.png).
 
 ## 6. Eerste eisen en acceptatiecriteria
 

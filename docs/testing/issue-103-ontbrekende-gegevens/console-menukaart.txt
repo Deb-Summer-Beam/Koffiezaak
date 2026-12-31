@@ -1,0 +1,28 @@
+[log] Vandaag zijn we open van
+10:00 tot 16:00.
+[log] Gekozen product uit menukaart: null
+[log] Producten uit JSON geladen: 37
+[log] Centrale productlijst beschikbaar: 37
+[log] Keuzelijst voorbereiden voor: 37 producten
+[warning] Ongeldig product zonder geldige prijs: Object
+[warning] Ongeldig product zonder naam: Object
+[warning] Ongeldig product zonder naam: Object
+[warning] Ongeldig product zonder geldige prijs: Object
+[warning] Ongeldig product zonder geldige prijs: Object
+[log] Opgeslagen winkelwagen: Array(1)
+[log] Opgeslagen winkelwagen: Array(1)
+[log] Winkelwagenproduct gecontroleerd: Object
+[log] Opgeslagen winkelwagen: Array(2)
+[log] Vandaag zijn we open van
+10:00 tot 16:00.
+[warning] Product zonder naam gevonden: {categorie: "Koffie", afbeelding: "flat-white.png", omschrijving: "Zachte koffie met een lichte schuimlaag en een rijke smaak.", prijs: 3.75}
+[warning] Product zonder naam gevonden: {naam: 123, categorie: "Gebak", afbeelding: "brownie.png", omschrijving: "Naam is een getal.", prijs: 2.5}
+[warning] Product buiten de gedefinieerde categorieën gevonden: {naam: "Havermelk Latte", afbeelding: "havermelk-latte.png", omschrijving: "Koffie met romige havermelk en een lichte schuimlaag.", prijs: 3.5}
+[warning] Product buiten de gedefinieerde categorieën gevonden: {naam: "Americano", categorie: "koffie", afbeelding: "americano.png", omschrijving: "Espresso aangevuld met heet water, voor een milde maar volle koffiesmaak.", prijs: 3}
+[warning] Espresso heeft geen omschrijving
+[warning] Cappuccino heeft geen geldige prijs
+[warning] Latte macchiato heeft geen afbeelding
+[warning] Testproduct prijs als tekst heeft geen geldige prijs
+[warning] Testproduct prijs null heeft geen geldige prijs
+[log] Winkelwagen opgeslagen: {0: Object}
+[alert] Espresso is toegevoegd aan je winkelwagen!

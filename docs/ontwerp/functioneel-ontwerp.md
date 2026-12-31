@@ -42,7 +42,7 @@ Een warme plek voor koffie, thee en gebak
 
 Avans • Projectdocumentatie
 
-# 1. Inleiding
+## 1. Inleiding
 
 Cozy Brew is een website voor een koffiezaak waar bezoekers informatie kunnen vinden over het assortiment koffie, thee en gebak. De website heeft als doel het aanbod en de bijbehorende prijzen op een duidelijke en overzichtelijke manier te presenteren.
 
@@ -50,7 +50,7 @@ In dit functioneel ontwerp beschrijven we het doel van de website, de doelgroep,
 
 Dit document wordt tijdens de ontwikkeling van het project bijgewerkt wanneer de wensen, functionaliteit of ontwerpen veranderen.
 
-## 1.1 Doel van de website
+### 1.1 Doel van de website
 
 Het doel van de Cozy Brew-website is om bezoekers op een duidelijke en toegankelijke manier te informeren over de koffiezaak en haar assortiment.
 
@@ -58,7 +58,7 @@ Via de website kunnen bezoekers het aanbod van koffie, thee en gebak bekijken, i
 
 De website ondersteunt hiermee de online presentatie van Cozy Brew en helpt potentiële klanten om kennis te maken met de koffiezaak.
 
-## 1.2 Doelgroep
+### 1.2 Doelgroep
 
 De Cozy Brew-website richt zich op mensen die graag koffie of thee drinken en op zoek zijn naar een gezellige koffiezaak met een gevarieerd assortiment.
 
@@ -66,7 +66,7 @@ De doelgroep bestaat onder andere uit bezoekers die vooraf het aanbod en de prij
 
 Om de wensen en behoeften van de doelgroep beter in kaart te brengen, heeft het projectteam twee persona’s opgesteld: Erik Pieterson en Sophie van Dijk. Deze persona’s worden gebruikt als uitgangspunt bij het ontwerpen van een gebruiksvriendelijke website.
 
-## 1.3 Afbakening van het product 
+### 1.3 Afbakening van het product 
 
 De Cozy Brew-website richt zich op de ontwikkeling van een overzichtelijke en gebruiksvriendelijke website voor een koffiezaak.
 
@@ -76,11 +76,11 @@ De huidige groepsversie bevat onder andere pagina’s voor het menu, contact, re
 
 Een online bestelsysteem met winkelmandje is gepland als uitbreiding van de Cozy Brew-website en zal in een volgende ontwikkelingsfase worden toegevoegd. Hiermee kunnen bezoekers producten selecteren en aan hun winkelmandje toevoegen. De precieze werking en eventuele aanvullende functionaliteiten worden tijdens de verdere ontwikkeling door het projectteam vastgesteld en gedocumenteerd.
 
-# 2. Requirements
+## 2. Requirements
 
 Voor het prioriteren van de requirements van Cozy Brew wordt de MoSCoW-methode gebruikt. Deze methode verdeelt de eisen in vier categorieën: Must Have, Should Have, Could Have en Won’t Have. Hiermee kan het projectteam bepalen welke functionaliteiten noodzakelijk zijn en welke eventueel later kunnen worden (Wikipedia-bijdragers, 2026).
 
-## 2.1 Functionele requirements
+### 2.1 Functionele requirements
 
 | ID    | Functionele requirement                                                                                                                                                                                                                                                                                           | Prioriteit  | Acceptatiecriterium                                                                                                                                                                                                                                                                            |
 |-------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -93,7 +93,7 @@ Voor het prioriteren van de requirements van Cozy Brew wordt de MoSCoW-methode g
 | FR-07 | De bezoeker kan de pagina “Werken bij Cozy Brew” openen en informatie over werken bij de koffiezaak bekijken                                                                                                                                                                                                      | Could Have  | De pagina is bereikbaar via de website en toont de beschikbare informatie over werken bij Cozy Brew                                                                                                                                                                                            |
 | FR-08 | De bezoeker kan via de pagina "Contact" een contactbericht sturen naar Cozy Brew. | Should Have | De bezoeker krijgt, na het volledig invullen van het formulier, de bevestiging 'Bericht is succesvol verzonden'. De bezoeker krijgt bij het leeg laten van een veld de melding dat het veld ingevuld moet worden. De bezoeker krijgt bij met missen van een '@' in het veld 'Email' een melding om een '@' toe te voegen |
 
-## 2.2 Niet-functionele requirements
+### 2.2 Niet-functionele requirements
 
 Niet-functionele requirements beschrijven aan welke kwaliteitseisen de website van Cozy Brew moet voldoen. Hierbij gaat het bijvoorbeeld om gebruiksvriendelijkheid, toegankelijkheid, prestaties en veiligheid. Deze eisen zorgen ervoor dat de website niet alleen goed functioneert, maar ook prettig, betrouwbaar en veilig te gebruiken is.
 
@@ -105,13 +105,13 @@ Niet-functionele requirements beschrijven aan welke kwaliteitseisen de website v
 | NFR-04 | De website moet pagina’s binnen een redelijke tijd laden                                                 | Should Have | De homepage en menupagina laden binnen maximaal 3 seconden bij een gesimuleerde snelle 4G-verbinding                           |
 | NFR-05 | De website moet gebruikersinvoer veilig verwerken en beschermen tegen ongewenste scripts                 | Must Have   | Invoer van gebruikers wordt als tekst weergegeven en niet als uitvoerbare HTML of JavaScript                                   |
 
-# 3. Gebruikersroutes en usecases
+## 3. Gebruikersroutes en usecases
 
 In dit hoofdstuk worden de belangrijkste gebruikersroutes en usecases van de Cozy Brew-website beschreven. Een gebruikersroute laat zien welke stappen een bezoeker doorloopt om een bepaald doel te bereiken. Een usecase beschrijft hoe een gebruiker met de website communiceert om een specifieke handeling uit te voeren.
 
 Deze beschrijvingen helpen het projectteam om de website logisch, overzichtelijk en gebruiksvriendelijk te ontwerpen.
 
-## 3.1 Gebruikersroute: Het menu bekijken
+### 3.1 Gebruikersroute: Het menu bekijken
 
 Doel: De bezoeker wil bekijken welke koffie, thee en gebakjes Cozy Brew aanbiedt en wat deze producten kosten.
 
@@ -127,7 +127,7 @@ Gebruikersroute:
 
 Verwacht resultaat: De bezoeker kan het assortiment en de prijzen bekijken zonder eerst een account aan te maken of een bestelling te plaatsen.
 
-## 3.2 Gebruikersroute: Contactinformatie vinden
+### 3.2 Gebruikersroute: Contactinformatie vinden
 
 Doel: De bezoeker wil de contactgegevens van Cozy Brew vinden om contact op te kunnen nemen met de koffiezaak.
 
@@ -143,7 +143,7 @@ Gebruikersroute:
 
 Verwacht resultaat: De bezoeker kan de contactgegevens van Cozy Brew eenvoudig vinden, zonder daarvoor andere pagina’s te hoeven doorzoeken.
 
-## 3.3 Gebruikersroute: Een reservering maken
+### 3.3 Gebruikersroute: Een reservering maken
 
 Doel: De bezoeker wil via de website van Cozy Brew een tafel reserveren.
 
@@ -161,7 +161,7 @@ Gebruikersroute:
 
 Verwacht resultaat: De bezoeker kan het reserveringsformulier invullen en verzenden. De website geeft duidelijk aan of het formulier correct is verwerkt.
 
-## 3.4 Gebruikersroute: Producten bestellen
+### 3.4 Gebruikersroute: Producten bestellen
 
 Doel: De bezoeker wil via de website van Cozy Brew
 producten selecteren en een bestelling samenstellen.
@@ -170,7 +170,7 @@ De bezoeker kan op twee manieren producten toevoegen
 aan het winkelmandje: via de menukaart of rechtstreeks
 via de bestelpagina.
 
-### 3.4.1 Route 1 – Producten toevoegen via de menukaart
+#### 3.4.1 Route 1 – Producten toevoegen via de menukaart
 
 1. De bezoeker opent de website van Cozy Brew.
 2. De bezoeker gaat naar de menukaart.
@@ -187,7 +187,7 @@ via de bestelpagina.
 10. De website toont de producten, aantallen en
     het totaalbedrag.
 
-### 3.4.2 Route 2 – Producten toevoegen via de bestelpagina
+#### 3.4.2 Route 2 – Producten toevoegen via de bestelpagina
 
 1. De bezoeker opent de website van Cozy Brew.
 2. De bezoeker gaat naar de bestelpagina.
@@ -198,7 +198,7 @@ via de bestelpagina.
 6. De website toont de geselecteerde producten
    en berekent het totaalbedrag.
 
-### 3.4.3 Gemeenschappelijk bestelproces
+#### 3.4.3 Gemeenschappelijk bestelproces
 
 Beide gebruikersroutes kunnen worden gecombineerd
 binnen hetzelfde winkelmandje.
@@ -219,7 +219,7 @@ binnen hetzelfde winkelmandje.
 10. Het bestelformulier en het winkelmandje worden
     gereset voor een nieuwe bestelling.
 
-### 3.4.4 Verwacht resultaat
+#### 3.4.4 Verwacht resultaat
 
 De bezoeker kan via de menukaart en rechtstreeks
 via de bestelpagina producten toevoegen aan
@@ -237,16 +237,16 @@ wordt vernieuwd.
 Na het succesvol afronden van de bestelling wordt
 het winkelmandje leeggemaakt.
 
-### 3.4.5 Testbewijs
+#### 3.4.5 Testbewijs
 
 De werking van beide gebruikersroutes is gecontroleerd
 met twaalf functionele tests.
 
 Zie het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md).
 
-## 3.5 Usecases
+### 3.5 Usecases
 
-### UC-01: Menu bekijken
+#### UC-01: Menu bekijken
 
 | **Onderdeel**        | **Beschrijving**                                                                                                |
 |----------------------|-----------------------------------------------------------------------------------------------------------------|
@@ -259,7 +259,7 @@ Zie het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/is
 | Alternatief scenario | Als de menupagina niet geladen kan worden, kan de bezoeker het assortiment niet bekijken                        |
 | Resultaat            | De bezoeker kan het assortiment van Cozy Brew en de bijbehorende prijzen bekijken                               |
 
-### UC-02: Contactinformatie vinden
+#### UC-02: Contactinformatie vinden
 
 | **Onderdeel**        | **Beschrijving**                                                                                                                                    |
 |----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -272,7 +272,7 @@ Zie het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/is
 | Alternatief scenario | Als de contactpagina niet geladen kan worden, kan de bezoeker de contactinformatie via deze pagina niet bekijken                                    |
 | Resultaat            | De bezoeker kan de beschikbare contactgegevens van Cozy Brew bekijken                                                                               |
 
-### UC-03: Een tafel reserveren
+#### UC-03: Een tafel reserveren
 
 | **Onderdeel**        | **Beschrijving**                                                                                                                                                                                                                                  |
 |----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -285,7 +285,7 @@ Zie het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/is
 | Alternatief scenario | Als verplichte gegevens ontbreken of ongeldig zijn, krijgt de bezoeker een melding en kan deze de gegevens corrigeren                                                                                                                             |
 | Resultaat            | De bezoeker heeft het reserveringsformulier ingevuld en verzonden en krijgt duidelijkheid over de verwerking ervan                                                                                                                                |
 
-### UC-04: Producten bestellen en bestelling controleren
+#### UC-04: Producten bestellen en bestelling controleren
 
 | Onderdeel | Beschrijving |
 |---|---|
@@ -302,7 +302,7 @@ Zie het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/is
 | Gerelateerde gebruikersroute | Paragraaf 3.4 – Producten bestellen. |
 | Testbewijs | [Testverslag Issue #60](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md#testverslag--issue-60-winkelwagen-menukaart) – 12 functionele tests geslaagd. |
 
-### UC-05: Contactbericht versturen
+#### UC-05: Contactbericht versturen
 
 | Onderdeel | Beschrijving |
 |---|---|
@@ -315,7 +315,7 @@ Zie het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/is
 | Alternatief scenario | Als de bezoeker een veld leeg laat, krijgt de bezoeker een melding om het veld in te vullen. Als de bezoeker geen '@' in het emailveld invult, krijgt de bezoeker een melding om een '@' toe te voegen. |
 | Resultaat | De bezoeker heeft succesvol een bericht kunnen sturen naar Cozy Brew |
 
-# 4. Sitemap en navigatiestructuur
+## 4. Sitemap en navigatiestructuur
 
 ![Diagram of wireframe](sitemap.png)
 
@@ -323,13 +323,13 @@ De sitemap geeft een overzicht van de paginastructuur van de Cozy Brew-website. 
 
 De website bestaat uit de pagina’s Home, Menu, Contact, Over ons, Reserveren, Werken bij en Bestellen. Deze structuur zorgt ervoor dat de bezoekers eenvoudig kunnen navigeren en de gewenste informatie of functionaliteit kunnen vinden.
 
-# 5. Wireframes en schermontwerp
+## 5. Wireframes en schermontwerp
 
 Tijdens de beginfase van het Cozy Brew-project zijn wireframes opgesteld om de globale indeling van de website te bepalen. Deze schematische ontwerpen geven inzicht in de plaatsing van de navigatie, afbeeldingen, teksten, productinformatie en footer.
 
 De oorspronkelijke wireframes zijn gemaakt voor de homepage en de menupagina. Tijdens de verdere ontwikkeling is de website uitgebreid met extra pagina’s en functionaliteiten. Hierdoor kan de huidige uitvoering op onderdelen afwijken van de eerste ontwerpen.
 
-## 5.1 Wireframe homepage
+### 5.1 Wireframe homepage
 
 ![Diagram of wireframe](../../design/wireframes/wireframe-home.png)
 
@@ -339,7 +339,7 @@ Verder bevat het ontwerp een overzicht van het assortiment, waaronder koffie, th
 
 Dit wireframe diende als uitgangspunt voor de eerste ontwikkeling van de homepage. Tijdens het project is de website verder uitgebreid en aangepast.
 
-## 5.2 Wireframe menupagina
+### 5.2 Wireframe menupagina
 
 ![Diagram of wireframe](../../design/wireframes/wireframe-menu.png)
 
@@ -349,13 +349,13 @@ Daaronder bevindt zich een overzicht van de verschillende producten, waaronder k
 
 Dit wireframe vormde het uitgangspunt voor de ontwikkeling van de menupagina. Tijdens de verdere ontwikkeling zijn de vormgeving en presentatie van de producten aangepast en uitgebreid.
 
-# 6. Functionele beschrijving van de pagina's
+## 6. Functionele beschrijving van de pagina's
 
 > In dit hoofdstuk worden de belangrijkste functies van de verschillende pagina’s van de Cozy Brew-website beschreven. Per pagina wordt toegelicht welke informatie beschikbaar is en welke handelingen een bezoeker kan uitvoeren.
 >
 > De functionele beschrijving vormt een aanvulling op de requirements en gebruikersroutes uit de voorgaande hoofdstukken. Hierbij ligt de nadruk op de werking van de website vanuit het perspectief van de bezoeker.
 
-## 6.1 Homepage
+### 6.1 Homepage
 
 > De homepage is het centrale startpunt van de Cozy Brew-website. Op deze pagina maken bezoekers kennis met de koffiezaak en krijgen zij een eerste indruk van het assortiment en de uitstraling van Cozy Brew.
 >
@@ -363,7 +363,7 @@ Dit wireframe vormde het uitgangspunt voor de ontwikkeling van de menupagina. Ti
 >
 > De homepage heeft als belangrijkste functie bezoekers te informeren en hen op een eenvoudige en overzichtelijke manier naar de gewenste pagina te begeleiden.
 
-## 6.2 Menupagina
+### 6.2 Menupagina
 
 De menupagina geeft bezoekers een overzicht van het assortiment van Cozy Brew. De producten zijn onderverdeeld in verschillende categorieën, waaronder koffie, thee en gebak.
 
@@ -371,7 +371,7 @@ Bij de producten worden de bijbehorende prijzen weergegeven, zodat bezoekers een
 
 De belangrijkste functie van de pagina is het duidelijk presenteren van het assortiment en de prijzen, zonder dat de bezoekers hiervoor een account hoeven aan te maken of een bestelling hoeven te plaatsen.
 
-## 6.3 Contactpagina
+### 6.3 Contactpagina
 
 De contactpagina biedt bezoekers de mogelijkheid om contact op te nemen met Cozy Brew. Op deze pagina vinden de bezoekers de contactgegevens van de koffiezaak en kunnen zij een bericht versturen via het contactformulier.
 
@@ -379,7 +379,7 @@ Via het contactformulier kunnen bezoekers hun gegevens en een bericht invullen. 
 
 De belangrijkste functie van deze pagina is het toegankelijk maken van de communicatie tussen bezoekers en Cozy Brew.
 
-## 6.4 Over ons
+### 6.4 Over ons
 
 De pagina “Over ons” geeft de bezoekers informatie over Cozy Brew en de achtergrond van de koffiezaak. Op deze pagina maken bezoekers kennis met het concept, de sfeer en de identiteit van Cozy Brew.
 
@@ -387,7 +387,7 @@ De informatie helpt bezoekers om een beter beeld te krijgen van de koffiezaak en
 
 De belangrijkste functie van deze pagina is het informeren van bezoekers en het versterken van de herkenbaarheid en uitstraling van Cozy Brew.
 
-## 6.5 Reserveringspagina
+### 6.5 Reserveringspagina
 
 De reserveringspagina biedt bezoekers de mogelijkheid om een reservering bij Cozy Brew aan te vragen. Via het reserveringsformulier kunnen bezoekers de benodigde gegevens invullen, zoals hun naam, contactgegevens, gewenste datum, tijd en het aantal personen.
 
@@ -395,7 +395,7 @@ Het formulier helpt bezoekers om hun reserveringsaanvraag op een overzichtelijke
 
 De belangrijkste functie van deze pagina is het eenvoudig en toegankelijk maken van het aanvragen van een reservering bij Cozy Brew.
 
-## 6.6 Werken bij Cozy Brew
+### 6.6 Werken bij Cozy Brew
 
 De pagina “Werken bij Cozy Brew” informeert bezoekers over de mogelijkheden om bij de koffiezaak te werken. Op deze pagina kunnen geïnteresseerden informatie vinden over werken bij Cozy Brew en eventuele beschikbare vacatures.
 
@@ -403,13 +403,13 @@ De pagina biedt potentiële medewerkers de mogelijkheid om kennis te maken met C
 
 De belangrijkste functie van deze pagina is het informeren en motiveren van bezoekers die geïnteresseerd zijn in een baan bij Cozy Brew.
 
-## 6.7 Bestelpagina en winkelmandje
+### 6.7 Bestelpagina en winkelmandje
 
 De bestelpagina biedt bezoekers de mogelijkheid om
 producten uit het assortiment van Cozy Brew te
 selecteren en aan een winkelmandje toe te voegen.
 
-### 6.7.1 Koppeling tussen menukaart en bestelpagina
+#### 6.7.1 Koppeling tussen menukaart en bestelpagina
 
 Bezoekers kunnen op twee manieren producten aan
 het winkelmandje toevoegen:
@@ -431,7 +431,7 @@ in het winkelmandje.
 Beide gebruikersroutes kunnen worden gecombineerd
 binnen hetzelfde bestelproces.
 
-### 6.7.2 Beheer van het winkelmandje
+#### 6.7.2 Beheer van het winkelmandje
 
 Bezoekers kunnen de gewenste producten en aantallen
 kiezen. Het winkelmandje toont een overzicht van
@@ -452,7 +452,7 @@ de bestelpagina vernieuwt.
 Verwijderde producten verschijnen niet opnieuw
 na het vernieuwen van de bestelpagina.
 
-### 6.7.3 Controleren en bevestigen van de bestelling
+#### 6.7.3 Controleren en bevestigen van de bestelling
 
 Om een bestelling te plaatsen, vullen bezoekers
 hun persoonlijke gegevens en de benodigde
@@ -469,7 +469,7 @@ producten, aantallen en het totaalbedrag.
 De bezoeker kan eventuele fouten corrigeren voordat
 de bestelling definitief wordt bevestigd.
 
-### 6.7.4 Afronding en reset
+#### 6.7.4 Afronding en reset
 
 Na het succesvol plaatsen van de bestelling toont
 de website een bedankmelding.
@@ -484,7 +484,7 @@ wanneer de bestelpagina wordt vernieuwd.
 Het bestelformulier is daarna klaar voor een nieuwe
 bestelling.
 
-### 6.7.5 Functioneel resultaat
+#### 6.7.5 Functioneel resultaat
 
 De belangrijkste functie van deze pagina is het
 aanbieden van een duidelijk, samenhangend en
@@ -499,7 +499,7 @@ Zie het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/is
 
 
 
-# 7. Testen en acceptatiecriteria
+## 7. Testen en acceptatiecriteria
 
 In dit hoofdstuk wordt beschreven hoe wordt gecontroleerd of de Cozy Brew-website voldoet aan de vastgestelde functionele en niet-functionele requirements.
 
@@ -507,7 +507,7 @@ Aan de hand van testscenario’s wordt nagegaan of de belangrijkste functies van
 
 De acceptatiecriteria geven aan welke voorwaarden de website moet vervullen om als correct functionerend te worden beschouwd.
 
-## 7.1 Testscenario's
+### 7.1 Testscenario's
 
 > Om te controleren of de Cozy Brew-website correct functioneert, worden verschillende testscenario’s opgesteld. Deze scenario’s beschrijven welke handelingen een bezoeker uitvoert en welk resultaat daarbij wordt verwacht.
 >
@@ -859,12 +859,12 @@ De acceptatiecriteria geven aan welke voorwaarden de website moet vervullen om a
 >
 > **Testbewijs:** Alle twaalf uitgevoerde functionele tests zijn geslaagd. De afzonderlijke testresultaten en screenshots zijn opgenomen in het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md#testverslag--issue-60-winkelwagen-menukaart).
 
-## 7.2 Acceptatiecriteria
+### 7.2 Acceptatiecriteria
 
 De algemene acceptatiecriteria zijn vastgelegd bij de functionele en
 niet-functionele requirements in hoofdstuk 2.
 
-### 7.2.1 Aanvullende acceptatiecriteria – Issue #52
+#### 7.2.1 Aanvullende acceptatiecriteria – Issue #52
 
 Issue #52 ondersteunt de bestaande requirements FR-01 en FR-04.
 Het doel is om de productgegevens en prijzen vanuit één centrale
@@ -880,7 +880,7 @@ JSON-bron te beheren en prijsverschillen te voorkomen.
 | AC-52-06 | Het toevoegen en verwijderen van producten en het berekenen van het totaalbedrag blijven correct functioneren. | Testverslag Issue #52 | Geslaagd |
 | AC-52-07 | De bestaande bestelprocedure blijft correct functioneren na de aanpassing. | Testverslag Issue #52 | Geslaagd |
 
-### Conclusie Issue #52
+#### Conclusie Issue #52
 
 Op basis van de uitgevoerde lokale tests is vastgesteld dat de
 centrale productgegevens correct worden geladen en verwerkt.
@@ -893,6 +893,6 @@ in het onderstaande testverslag.
 [Testverslag Issue #52](../testing/issue-52-centrale-productgegevens/issue-52-testverslag.md)
 
 
-# Literatuurlijst
+## Literatuurlijst
 
 Wikipedia-bijdragers. (2026, mei 27). *MoSCoW-methode*. Opgeroepen op oktober 19, 2026, van Wikipedia: https://nl.wikipedia.org/wiki/MoSCoW-methode

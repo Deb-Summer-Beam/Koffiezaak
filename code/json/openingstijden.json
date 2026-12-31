@@ -1,0 +1,49 @@
+{
+    "dagenOpen": {
+        "maandag": {
+            "open": "12:00",
+            "sluit": "18:00"
+        },
+        "dinsdag": {
+            "open": "12:00",
+            "sluit": "18:00"
+        },
+        "woensdag": {
+            "open": "12:00",
+            "sluit": "18:00"
+        },
+        "donderdag": {
+            "open": "12:00",
+            "sluit": "21:00"
+        },
+        "vrijdag": {
+            "open": "12:00",
+            "sluit": "18:00"
+        },
+        "zaterdag": {
+            "open": "09:00",
+            "sluit": "16:00"
+        },
+        "zondag": {
+            "open": "10:00",
+            "sluit": "16:00"
+        }
+    },
+    "dagenGesloten": [
+        {
+            "dag": 1,
+            "maand": 1,
+            "naam": "Nieuwjaarsdag"
+        },
+        {
+            "dag": 25,
+            "maand": 12,
+            "naam": "Eerste Kerstdag"
+        },
+        {
+            "dag": 26,
+            "maand": 12,
+            "naam": "Tweede Kerstdag"
+        }
+    ]
+}
