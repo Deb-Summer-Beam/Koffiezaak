@@ -1,222 +1,280 @@
+import { listenersToevoegen, valideerVelden } from "./validatie.js";
 
-const prijzen = {
-    espresso: 2.50,
-    americano: 3.00,
-    cappuccino: 3.50,
-    latte: 3.75,
-    flatwhite: 3.75,
-    ijskoffie: 3.75,
 
-    zwartethee: 2.50,
-    groenethee: 3.00,
-    muntthee: 3.50,
-    kamillethee: 3.50,
-    chailatte: 3.75,
-    vruchtenthee: 3.75,
+// --GEGEVENS--
+let menuProducten = [];
+let winkelwagen = haalOpgeslagenWinkelwagenOp();
+let winkelwagenTotaal = 0;
 
-    appeltaart: 4.00,
-    cheesecake: 5.00,
-    chocoladetaart: 5.00,
-    muffin: 4.00,
-    croissant: 2.75,
-    koekjes: 3.00,
-    gebakjes: 3.75
-};
+const velden = [
+    "naam",
+    "email",
+    "telefoon",
+    "adres",
+    "postcode",
+    "plaats"
+];
+
+
+// --PAGINA ELEMENTEN--
+const productKeuzelijst = document.getElementById("product");
+const aantalVeld = document.getElementById("aantal");
+const productFout = document.getElementById("product-fout");
+const bestelBevestiging = document.getElementById("bestelbevestiging");
+
+const toevoegenBtn = document.getElementById("toevoegenBtn");
+const winkelwagenLijst = document.getElementById("winkelwagenLijst");
+const totaalTekstBestelling = document.getElementById("totaalTekstBestelling");
+
+const controleerBtn = document.getElementById("controleerBtn");
+const controleOverzicht = document.getElementById("controleOverzicht");
+const bestelFormulier = document.getElementById("bestelFormulier");
+
+
+// --MENU--
+// Productgegevens ophalen uit JSON
+async function haalMenuProductenOp() {
+    try {
+        const response = await fetch("json/menu-groep.json");
+
+        if (!response.ok) {
+            throw new Error("Producten laden mislukt: " + response.status);
+        }
+
+        const producten = await response.json();
+
+        return producten;
+
+    } catch (error) {
+        console.error("Fout bij ophalen producten:", error);
+
+        productFout.textContent = "De producten konden niet worden geladen. Probeer de pagina opnieuw op te laden";
+
+        return null;
+    }
+}
+
+// Productkeuzelijst vanuit JSON vullen
+function vulProductKeuzelijst(producten) {
+
+    // Producten uit de JSON toevoegen
+    producten.forEach(function (item) {
+        const heeftNaam = typeof item.naam === "string" && item.naam.trim() !== "";
+        if (!heeftNaam) {
+            console.warn("Ongeldig product zonder naam:", item);
+            return;
+        }
+
+        const heeftPrijs = typeof item.prijs === "number";
+
+        const optie = document.createElement("option");
+        optie.value = item.naam;
+
+        if (heeftPrijs) {
+            optie.textContent = item.naam + " - " + formatteerPrijs(item.prijs);
+        } else {
+            console.warn("Ongeldig product zonder geldige prijs:", item);
+            optie.textContent = item.naam + " - prijs niet beschikbaar";
+            optie.disabled = true;
+        }
+
+        productKeuzelijst.appendChild(optie);
+
+    });
+}
+
+
+// --PRIJZEN--
 function berekenTotaal(prijs, aantal) {
     return prijs * aantal;
 }
 
-const product = document.getElementById("product");
-const aantal = document.getElementById("aantal");
+function formatteerPrijs(bedrag) {
+    return bedrag.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+}
 
-const toevoegenBtn = document.getElementById("toevoegenBtn");
-const winkelmandje = document.getElementById("winkelmandje");
-const totaalBestelling = document.getElementById("totaalBestelling");
 
-let winkelmandTotaal = 0;
+// --WINKELWAGEN--
+// Opgeslagen winkelwagen ophalen
+function haalOpgeslagenWinkelwagenOp() {
+    const winkelwagen = JSON.parse(
+        sessionStorage.getItem("winkelwagen") || "[]"
+    );
+    return winkelwagen;
+}
 
-toevoegenBtn.addEventListener("click", () => {
+function slaWinkelwagenOp() {
+    sessionStorage.setItem("winkelwagen", JSON.stringify(winkelwagen));
+}
 
-    const gekozenProduct = product.value;
-    const gekozenAantal = Number(aantal.value);
+function toonWinkelwagen() {
+    winkelwagenTotaal = 0;
+    winkelwagenLijst.textContent = "";
+    controleOverzicht.textContent = "";
 
-    if (gekozenProduct === "") {
-    alert("Kies eerst een product.");
-    return;
-    }
-    if (!Number.isInteger(gekozenAantal) || gekozenAantal < 1) {
-    alert("Kies een geldig heel aantal vanaf 1.");
-    return;
-    }
+    winkelwagen.forEach(function (itemInWinkelwagen) {
+        // Zoek door het menu naar het product met de naam van itemInWinkelwagen
+        const gevondenProduct = menuProducten.find(function (itemInMenu) {
+            return itemInMenu.naam === itemInWinkelwagen.naam;
+        });
 
-    const prijs = prijzen[gekozenProduct];
-    const totaal = berekenTotaal(prijs, gekozenAantal);
-    
-    const regel = document.createElement("li");
-    const regelSpan = document.createElement('span');
-    regel.appendChild(regelSpan);
+        if (!gevondenProduct) {
+            return;
+        }
+        // Gebruik de prijs uit het menu om het totaalbedrag enkel van dit artikel te berekenen
+        const regelTotaal = berekenTotaal(gevondenProduct.prijs, itemInWinkelwagen.aantal);
+        winkelwagenTotaal += regelTotaal;
 
-    // aantal, product en prijs in het winkelmandje zetten
-    regelSpan.textContent =
-        gekozenAantal + " x " +
-        gekozenProduct +
-        " - €" +
-        totaal.toFixed(2); // bedrag met 2 decimalen
-    
-    regelSpan.classList.add('regelSpan');
+        // Maak alle elementen aan voor een regel het besteloverzicht, inclusief verwijderknop
+        const regel = document.createElement("li");
+        regel.textContent = `${itemInWinkelwagen.aantal}x ${itemInWinkelwagen.naam} - ${formatteerPrijs(regelTotaal)}`;
+        const verwijderKnop = document.createElement("button");
+        verwijderKnop.classList.add('verwijderBtn');
+        verwijderKnop.type = "button";
+        verwijderKnop.textContent = "Verwijderen";
+        verwijderKnop.addEventListener("click", function () {
+            verwijderProduct(itemInWinkelwagen.naam);
+        });
+        regel.appendChild(verwijderKnop);
+        winkelwagenLijst.appendChild(regel);
+    });
+    totaalTekstBestelling.textContent = `Totaal bestelling: ${formatteerPrijs(winkelwagenTotaal)}`;
+}
 
-    const verwijderBtn = document.createElement("button");
-    verwijderBtn.type = "button";
-    
-    verwijderBtn.textContent = "❌ Verwijderen";
-    verwijderBtn.classList.add("verwijderBtn");
+function verwijderProduct(naam) {
+    // Filter items weg die overeenkomen met de naam van het verwijderde product
+    winkelwagen = winkelwagen.filter(function (itemInWinkelwagen) {
+        return itemInWinkelwagen.naam !== naam;
+    });
+    slaWinkelwagenOp();
+    toonWinkelwagen();
+}
 
-    verwijderBtn.addEventListener("click", () => {
 
-    regel.remove();
-    winkelmandTotaal = winkelmandTotaal - totaal;
+// --CONTROLEOVERZICHT--
+// Maak een nieuwe regel met element type en text als parameters
+function voegRegelToe(type, tekst) {
+    const regelElement = document.createElement(type);
+    regelElement.textContent = tekst;
+    controleOverzicht.appendChild(regelElement);
+}
 
-        totaalBestelling.textContent =
-            "Totaal bestelling: €" + winkelmandTotaal.toFixed(2);
+function voegProductRegelToe(product) {
+    voegRegelToe("p", `${product.aantal}x ${product.naam}`);
+}
 
-});
-    regel.appendChild(verwijderBtn);
-
-    winkelmandje.appendChild(regel);//voeg nieuwe regel-node toe als kind van de winkelmandje-node
-
-    winkelmandTotaal = winkelmandTotaal + totaal;
-
-    totaalBestelling.textContent =
-        "Totaal bestelling: €" + winkelmandTotaal.toFixed(2);
-});
-const controleerBtn = document.getElementById("controleerBtn");
-const controleOverzicht = document.getElementById("controleOverzicht");
-
-controleerBtn.addEventListener("click", () => {
-
-    if (winkelmandTotaal === 0) {
-    alert("Voeg eerst een product toe aan je bestelling.");
-    return;//test eerst als het een lege winkelwagen is
-    }    
-   
-
+// Controleoverzicht opbouwen
+function toonControleOverzicht() {
     const naam = document.getElementById("naam").value;
     const email = document.getElementById("email").value;
     const telefoon = document.getElementById("telefoon").value;
     const adres = document.getElementById("adres").value;
     const postcode = document.getElementById("postcode").value;
     const plaats = document.getElementById("plaats").value;
+    controleOverzicht.textContent = "";
 
-    if (
-    naam === "" ||
-    email === "" ||
-    telefoon === "" ||
-    adres === "" ||
-    postcode === "" ||
-    plaats === ""
-) {
-    alert("Vul eerst alle klantgegevens in.");
-    return;//alert geven als een van de gegevens ontbreekt
+    voegRegelToe("h3", "Controleer je gegevens");
+    voegRegelToe("p", `Naam: ${naam}`);
+    voegRegelToe("p", `E-mail: ${email}`);
+    voegRegelToe("p", `Telefoon: ${telefoon}`);
+    voegRegelToe("p", `Adres: ${adres}`);
+    voegRegelToe("p", `Postcode: ${postcode}`);
+    voegRegelToe("p", `Plaats: ${plaats}`);
+    voegRegelToe("h3", "Jouw bestelling");
+
+    winkelwagen.forEach(voegProductRegelToe);
+
+    voegRegelToe("p", "Totaal bestelling: " + formatteerPrijs(winkelwagenTotaal));
 }
 
-    const producten = winkelmandje.querySelectorAll("li");//alle <li>'s  uit winkelmaandje verzameld
 
-    function productRegels(product) {
-        const productRegel = document.createElement('p');
-        productRegel.textContent = product.querySelector('.regelSpan').textContent;
-        controleOverzicht.appendChild(productRegel);
+// --KNOPPEN EN EVENTLISTENERS--
+// Voegt voor elk veld een eventListener 'blur' toe wanneer de pagina laadt
+velden.forEach(listenersToevoegen);
+
+toevoegenBtn.addEventListener("click", () => {
+    bestelBevestiging.textContent = "";
+
+    if (!valideerVelden(["aantal", "product"])) {
+        return;
     }
 
-    // Creëer alle elementen en geef ze met textContent text
-    function appendControleOverzicht() {
-        controleOverzicht.textContent = "";
+    const gekozenProductNaam = productKeuzelijst.value;
+    const gekozenAantal = Number(aantalVeld.value);
+    const gekozenProduct = menuProducten.find(function (item) {
+        return item.naam === gekozenProductNaam;
+    });
 
-        const titel = document.createElement('h3');
-        titel.textContent = '👤 Controleer je gegevens';
-
-        const naamE = document.createElement('p');
-        naamE.textContent = `Naam: ${naam} `;
-
-        const emailE = document.createElement('p');
-        emailE.textContent = `E-mail: ${email} `;
-
-        const telefoonE = document.createElement('p');
-        telefoonE.textContent = `Telefoon: ${telefoon} `;
-
-        const adresE = document.createElement('p');
-        adresE.textContent = `Adres: ${adres} `;
-
-        const postcodeE = document.createElement('p');
-        postcodeE.textContent = `Postcode: ${postcode} `;
-
-        const plaatsE = document.createElement('p');
-        plaatsE.textContent = `Plaats: ${plaats} `;
-
-        const bestellingE = document.createElement('h3');
-        bestellingE.textContent = '🛒 Jouw bestelling';
-
-        const totaalE = document.createElement('p');
-        totaalE.textContent = `Totaal bestelling: €${winkelmandTotaal.toFixed(2)}`;
-
-        // Voeg alle gecreëerde elementen toe aan #controleOverzicht
-        controleOverzicht.appendChild(titel);
-        controleOverzicht.appendChild(naamE);
-        controleOverzicht.appendChild(emailE);
-        controleOverzicht.appendChild(telefoonE);
-        controleOverzicht.appendChild(adresE);
-        controleOverzicht.appendChild(postcodeE);
-        controleOverzicht.appendChild(plaatsE);
-        controleOverzicht.appendChild(bestellingE);
-        producten.forEach(productRegels);
-        controleOverzicht.appendChild(totaalE);
+    if (!gekozenProduct) {
+        productFout.textContent = "Dit product is niet gevonden in de menukaart";
+        return;
     }
 
-    appendControleOverzicht();
+    const bestaandProduct = winkelwagen.find(function (item) {
+        return item.naam === gekozenProductNaam;
+    });
 
+    if (bestaandProduct) {
+        bestaandProduct.aantal += gekozenAantal;
+    } else {
+        winkelwagen.push({
+            naam: gekozenProductNaam,
+            aantal: gekozenAantal
+        });
+    }
+
+    slaWinkelwagenOp();
+    toonWinkelwagen();
 });
-//hier voorkomen we dat bj het submitten de pagina opnieuw laadt
-const bestelFormulier = document.getElementById("bestelFormulier");
+
+controleerBtn.addEventListener("click", () => {
+
+    if (winkelwagenTotaal === 0) {
+        productFout.textContent = "Voeg eerst een product toe";
+        return; // test eerst als het een lege winkelwagen is
+    }
+
+    // Valideer ingevulde gegevens
+    if (!valideerVelden(velden)) {
+        return;
+    }
+
+    toonControleOverzicht();
+});
 
 bestelFormulier.addEventListener("submit", (event) => {
 
-    event.preventDefault();//deze voorkomt dat de pagina opnieuw verzend of herlaadt
-                            // hier neemt javascript over 
+    event.preventDefault(); // voorkomen dat de pagina refeshed
 
-    if (winkelmandTotaal === 0) {
-        alert("Voeg eerst een product toe aan je bestelling.");
-        return;//als de winkelwagen nog 0 is,de functie stopt hier
+    if (winkelwagenTotaal === 0) {
+        productFout.textContent = "Voeg eerst een product toe";
+        return;
     }
 
-    const naam = document.getElementById("naam").value;
-const email = document.getElementById("email").value;
-const telefoon = document.getElementById("telefoon").value;
-const adres = document.getElementById("adres").value;
-const postcode = document.getElementById("postcode").value;
-const plaats = document.getElementById("plaats").value;
+    // Valideer ingevulde gegevens
+    if (!valideerVelden(velden)) {
+        return;
+    }
 
-if (
-    naam === "" ||
-    email === "" ||
-    telefoon === "" ||
-    adres === "" ||
-    postcode === "" ||
-    plaats === ""
-) {
-    alert("Vul eerst alle klantgegevens in.");
-    return;
+    bestelBevestiging.textContent = "Bedankt voor je bestelling!";
+
+    bestelFormulier.reset(); // Reset het formulier naar beginstaat toen de pagina was geladen
+    winkelwagen = [];
+    slaWinkelwagenOp();
+    toonWinkelwagen();
+});
+
+
+// --OVERIG--
+async function vulBestelpaginaMetWinkelwagen() {
+    menuProducten = await haalMenuProductenOp();
+
+    if (menuProducten === null) {
+        return;
+    }
+
+    vulProductKeuzelijst(menuProducten);
+    toonWinkelwagen();
 }
 
-    alert("☕ Bedankt voor je bestelling!");//anders krijgt dit
-
-    
-    bestelFormulier.reset();// verwijder de klantgegevens voor de volgende klant
-
-    winkelmandje.textContent = "";//leegt winkelwagen
-    winkelmandTotaal = 0;
-    totaalBestelling.textContent = "Totaal bestelling: €0.00";//leegt totaal bestellingen
-    controleOverzicht.textContent = "";//controleoverzicht leegmaken
-    
-
-
-
-});
+vulBestelpaginaMetWinkelwagen();

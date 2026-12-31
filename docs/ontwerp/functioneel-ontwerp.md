@@ -42,7 +42,7 @@ Een warme plek voor koffie, thee en gebak
 
 Avans • Projectdocumentatie
 
-# 1. Inleiding
+## 1. Inleiding
 
 Cozy Brew is een website voor een koffiezaak waar bezoekers informatie kunnen vinden over het assortiment koffie, thee en gebak. De website heeft als doel het aanbod en de bijbehorende prijzen op een duidelijke en overzichtelijke manier te presenteren.
 
@@ -50,7 +50,7 @@ In dit functioneel ontwerp beschrijven we het doel van de website, de doelgroep,
 
 Dit document wordt tijdens de ontwikkeling van het project bijgewerkt wanneer de wensen, functionaliteit of ontwerpen veranderen.
 
-## 1.1 Doel van de website
+### 1.1 Doel van de website
 
 Het doel van de Cozy Brew-website is om bezoekers op een duidelijke en toegankelijke manier te informeren over de koffiezaak en haar assortiment.
 
@@ -58,7 +58,7 @@ Via de website kunnen bezoekers het aanbod van koffie, thee en gebak bekijken, i
 
 De website ondersteunt hiermee de online presentatie van Cozy Brew en helpt potentiële klanten om kennis te maken met de koffiezaak.
 
-## 1.2 Doelgroep
+### 1.2 Doelgroep
 
 De Cozy Brew-website richt zich op mensen die graag koffie of thee drinken en op zoek zijn naar een gezellige koffiezaak met een gevarieerd assortiment.
 
@@ -66,7 +66,7 @@ De doelgroep bestaat onder andere uit bezoekers die vooraf het aanbod en de prij
 
 Om de wensen en behoeften van de doelgroep beter in kaart te brengen, heeft het projectteam twee persona’s opgesteld: Erik Pieterson en Sophie van Dijk. Deze persona’s worden gebruikt als uitgangspunt bij het ontwerpen van een gebruiksvriendelijke website.
 
-## 1.3 Afbakening van het product 
+### 1.3 Afbakening van het product 
 
 De Cozy Brew-website richt zich op de ontwikkeling van een overzichtelijke en gebruiksvriendelijke website voor een koffiezaak.
 
@@ -76,11 +76,11 @@ De huidige groepsversie bevat onder andere pagina’s voor het menu, contact, re
 
 Een online bestelsysteem met winkelmandje is gepland als uitbreiding van de Cozy Brew-website en zal in een volgende ontwikkelingsfase worden toegevoegd. Hiermee kunnen bezoekers producten selecteren en aan hun winkelmandje toevoegen. De precieze werking en eventuele aanvullende functionaliteiten worden tijdens de verdere ontwikkeling door het projectteam vastgesteld en gedocumenteerd.
 
-# 2. Requirements
+## 2. Requirements
 
 Voor het prioriteren van de requirements van Cozy Brew wordt de MoSCoW-methode gebruikt. Deze methode verdeelt de eisen in vier categorieën: Must Have, Should Have, Could Have en Won’t Have. Hiermee kan het projectteam bepalen welke functionaliteiten noodzakelijk zijn en welke eventueel later kunnen worden (Wikipedia-bijdragers, 2026).
 
-## 2.1 Functionele requirements
+### 2.1 Functionele requirements
 
 | ID    | Functionele requirement                                                                                                                                                                                                                                                                                           | Prioriteit  | Acceptatiecriterium                                                                                                                                                                                                                                                                            |
 |-------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -93,7 +93,7 @@ Voor het prioriteren van de requirements van Cozy Brew wordt de MoSCoW-methode g
 | FR-07 | De bezoeker kan de pagina “Werken bij Cozy Brew” openen en informatie over werken bij de koffiezaak bekijken                                                                                                                                                                                                      | Could Have  | De pagina is bereikbaar via de website en toont de beschikbare informatie over werken bij Cozy Brew                                                                                                                                                                                            |
 | FR-08 | De bezoeker kan via de pagina "Contact" een contactbericht sturen naar Cozy Brew. | Should Have | De bezoeker krijgt, na het volledig invullen van het formulier, de bevestiging 'Bericht is succesvol verzonden'. De bezoeker krijgt bij het leeg laten van een veld de melding dat het veld ingevuld moet worden. De bezoeker krijgt bij met missen van een '@' in het veld 'Email' een melding om een '@' toe te voegen |
 
-## 2.2 Niet-functionele requirements
+### 2.2 Niet-functionele requirements
 
 Niet-functionele requirements beschrijven aan welke kwaliteitseisen de website van Cozy Brew moet voldoen. Hierbij gaat het bijvoorbeeld om gebruiksvriendelijkheid, toegankelijkheid, prestaties en veiligheid. Deze eisen zorgen ervoor dat de website niet alleen goed functioneert, maar ook prettig, betrouwbaar en veilig te gebruiken is.
 
@@ -105,13 +105,13 @@ Niet-functionele requirements beschrijven aan welke kwaliteitseisen de website v
 | NFR-04 | De website moet pagina’s binnen een redelijke tijd laden                                                 | Should Have | De homepage en menupagina laden binnen maximaal 3 seconden bij een gesimuleerde snelle 4G-verbinding                           |
 | NFR-05 | De website moet gebruikersinvoer veilig verwerken en beschermen tegen ongewenste scripts                 | Must Have   | Invoer van gebruikers wordt als tekst weergegeven en niet als uitvoerbare HTML of JavaScript                                   |
 
-# 3. Gebruikersroutes en usecases
+## 3. Gebruikersroutes en usecases
 
 In dit hoofdstuk worden de belangrijkste gebruikersroutes en usecases van de Cozy Brew-website beschreven. Een gebruikersroute laat zien welke stappen een bezoeker doorloopt om een bepaald doel te bereiken. Een usecase beschrijft hoe een gebruiker met de website communiceert om een specifieke handeling uit te voeren.
 
 Deze beschrijvingen helpen het projectteam om de website logisch, overzichtelijk en gebruiksvriendelijk te ontwerpen.
 
-## 3.1 Gebruikersroute: Het menu bekijken
+### 3.1 Gebruikersroute: Het menu bekijken
 
 Doel: De bezoeker wil bekijken welke koffie, thee en gebakjes Cozy Brew aanbiedt en wat deze producten kosten.
 
@@ -127,7 +127,7 @@ Gebruikersroute:
 
 Verwacht resultaat: De bezoeker kan het assortiment en de prijzen bekijken zonder eerst een account aan te maken of een bestelling te plaatsen.
 
-## 3.2 Gebruikersroute: Contactinformatie vinden
+### 3.2 Gebruikersroute: Contactinformatie vinden
 
 Doel: De bezoeker wil de contactgegevens van Cozy Brew vinden om contact op te kunnen nemen met de koffiezaak.
 
@@ -143,7 +143,7 @@ Gebruikersroute:
 
 Verwacht resultaat: De bezoeker kan de contactgegevens van Cozy Brew eenvoudig vinden, zonder daarvoor andere pagina’s te hoeven doorzoeken.
 
-## 3.3 Gebruikersroute: Een reservering maken
+### 3.3 Gebruikersroute: Een reservering maken
 
 Doel: De bezoeker wil via de website van Cozy Brew een tafel reserveren.
 
@@ -161,35 +161,92 @@ Gebruikersroute:
 
 Verwacht resultaat: De bezoeker kan het reserveringsformulier invullen en verzenden. De website geeft duidelijk aan of het formulier correct is verwerkt.
 
-## 3.4 Gebruikersroute: Producten bestellen 
+### 3.4 Gebruikersroute: Producten bestellen
 
-Doel: De bezoeker wil via de website van Cozy Brew producten selecteren en een bestelling samenstellen.
+Doel: De bezoeker wil via de website van Cozy Brew
+producten selecteren en een bestelling samenstellen.
 
-Gebruikersroute:
+De bezoeker kan op twee manieren producten toevoegen
+aan het winkelmandje: via de menukaart of rechtstreeks
+via de bestelpagina.
 
-1.  De bezoeker opent de website van Cozy Brew.
+#### 3.4.1 Route 1 – Producten toevoegen via de menukaart
 
-2.  De bezoeker gaat naar de bestelpagina.
+1. De bezoeker opent de website van Cozy Brew.
+2. De bezoeker gaat naar de menukaart.
+3. De bezoeker kiest een product.
+4. De bezoeker klikt op "In winkelwagen".
+5. De website toont een bevestigingsmelding.
+6. De bezoeker kan verder winkelen en meerdere
+   producten toevoegen.
+7. Wanneer hetzelfde product opnieuw wordt toegevoegd,
+   wordt het aantal met één verhoogd.
+8. De bezoeker navigeert naar de bestelpagina.
+9. De gekozen producten verschijnen automatisch
+   in het winkelmandje.
+10. De website toont de producten, aantallen en
+    het totaalbedrag.
 
-3.  De bezoeker selecteert een product en vult het gewenste aantal in.
+#### 3.4.2 Route 2 – Producten toevoegen via de bestelpagina
 
-4.  De bezoeker voegt het product toe aan het winkelmandje.
+1. De bezoeker opent de website van Cozy Brew.
+2. De bezoeker gaat naar de bestelpagina.
+3. De bezoeker selecteert een product en vult
+   het gewenste aantal in.
+4. De bezoeker klikt op "Toevoegen aan bestelling".
+5. De website voegt het product toe aan het winkelmandje.
+6. De website toont de geselecteerde producten
+   en berekent het totaalbedrag.
 
-5.  De website toont de geselecteerde producten en berekent het totaalbedrag.
+#### 3.4.3 Gemeenschappelijk bestelproces
 
-6.  De bezoeker kan de bestelling aanpassen door de aantallen te wijzigen of producten uit het winkelmandje te verwijderen.
+Beide gebruikersroutes kunnen worden gecombineerd
+binnen hetzelfde winkelmandje.
 
-7.  De website berekent na iedere wijziging opnieuw het totaalbedrag.
+1. De bezoeker kan aanvullende producten toevoegen.
+2. De bezoeker kan de bestelling aanpassen door
+   aantallen te wijzigen of producten te verwijderen.
+3. De website berekent na iedere wijziging opnieuw
+   het totaalbedrag.
+4. De bezoeker vult de verplichte persoonsgegevens in.
+5. De bezoeker klikt op "Controleer bestelling".
+6. De bezoeker controleert de persoonsgegevens,
+   geselecteerde producten, aantallen en het totaalbedrag.
+7. Eventuele fouten kunnen vóór de definitieve
+   bevestiging worden aangepast.
+8. De bezoeker klikt op "Bestelling plaatsen".
+9. De website toont een bedankmelding.
+10. Het bestelformulier en het winkelmandje worden
+    gereset voor een nieuwe bestelling.
 
-8.  De bezoeker controleert de ingevulde persoonsgegevens, geselecteerde producten, aantallen en het totaalbedrag. Eventuele fouten kunnen vóór de definitieve bevestiging worden aangepast.
+#### 3.4.4 Verwacht resultaat
 
-9.  Nadat de bezoeker alle gegevens heeft gecontroleerd, bevestigt deze de bestelling.
+De bezoeker kan via de menukaart en rechtstreeks
+via de bestelpagina producten toevoegen aan
+hetzelfde winkelmandje.
 
-Verwacht resultaat: De bezoeker kan meerdere producten aan het winkelmandje toevoegen, toevoegen, aantallen aanpassen, het totaalbedrag bekijken, de persoonsgegevens en bestelling controleren en de bestelling bevestigen.
+De bezoeker kan aantallen aanpassen, producten
+verwijderen, het totaalbedrag bekijken, persoonsgegevens
+invullen, de bestelling controleren en de bestelling
+definitief bevestigen.
 
-## 3.5 Usecases
+De inhoud van het winkelmandje blijft binnen dezelfde
+browsersessie behouden wanneer de bestelpagina
+wordt vernieuwd.
 
-### UC-01: Menu bekijken
+Na het succesvol afronden van de bestelling wordt
+het winkelmandje leeggemaakt.
+
+#### 3.4.5 Testbewijs
+
+De werking van beide gebruikersroutes is gecontroleerd
+met twaalf functionele tests.
+
+Zie het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md).
+
+### 3.5 Usecases
+
+#### UC-01: Menu bekijken
 
 | **Onderdeel**        | **Beschrijving**                                                                                                |
 |----------------------|-----------------------------------------------------------------------------------------------------------------|
@@ -202,7 +259,7 @@ Verwacht resultaat: De bezoeker kan meerdere producten aan het winkelmandje toev
 | Alternatief scenario | Als de menupagina niet geladen kan worden, kan de bezoeker het assortiment niet bekijken                        |
 | Resultaat            | De bezoeker kan het assortiment van Cozy Brew en de bijbehorende prijzen bekijken                               |
 
-### UC-02: Contactinformatie vinden
+#### UC-02: Contactinformatie vinden
 
 | **Onderdeel**        | **Beschrijving**                                                                                                                                    |
 |----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -215,7 +272,7 @@ Verwacht resultaat: De bezoeker kan meerdere producten aan het winkelmandje toev
 | Alternatief scenario | Als de contactpagina niet geladen kan worden, kan de bezoeker de contactinformatie via deze pagina niet bekijken                                    |
 | Resultaat            | De bezoeker kan de beschikbare contactgegevens van Cozy Brew bekijken                                                                               |
 
-### UC-03: Een tafel reserveren
+#### UC-03: Een tafel reserveren
 
 | **Onderdeel**        | **Beschrijving**                                                                                                                                                                                                                                  |
 |----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -228,20 +285,24 @@ Verwacht resultaat: De bezoeker kan meerdere producten aan het winkelmandje toev
 | Alternatief scenario | Als verplichte gegevens ontbreken of ongeldig zijn, krijgt de bezoeker een melding en kan deze de gegevens corrigeren                                                                                                                             |
 | Resultaat            | De bezoeker heeft het reserveringsformulier ingevuld en verzonden en krijgt duidelijkheid over de verwerking ervan                                                                                                                                |
 
-### UC-04: Producten bestellen en bestelling controleren
+#### UC-04: Producten bestellen en bestelling controleren
 
-| Onderdeel            | Beschrijving                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Usecase-ID           | UC-04                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Naam                 | Producten bestellen en bestellingen controleren                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| Actor                | Bezoeker van de website                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| Doel                 | Producten bestellen en alle gegevens controleren vóór de definitieve bevestiging                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Voorwaarde           | De bezoeker heeft de bestelpagina geopend                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Hoofdscenario        | 1\. De bezoeker selecteert producten en aantallen. 2-De bezoeker voegt producten toe aan het winkelmandje. 3. De website berekent het totaalbedrag. 4. De bezoeker kan aantallen wijzingen of producten verwijderen. 5. De website herberekent het totaalbedrag. 6. De bezoeker vult de persoonsgegevens in. 7. De website toont een overzicht van de bestelling en persoonsgegevens. 8. De bezoeker controleert en corrigeert eventuele fouten. 9. De bezoeker bevestigt de bestelling |
-| Alternatief scenario | Als verplichte gegevens ontbreken, aantallen ongeldig zijn of het winkelmandje leeg is, kan de bezoeker de bestelling niet bevestigen en krijgt deze een duidelijke melding                                                                                                                                                                                                                                                                                                             |
-| Resultaat            | De bezoeker kan een bestelling samenstellen, aanpassen, controleren en bevestigen                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Onderdeel | Beschrijving |
+|---|---|
+| Usecase-ID | UC-04 |
+| Naam | Producten bestellen en bestelling controleren |
+| Actor | Bezoeker van de website |
+| Doel | Producten bestellen via de menukaart of bestelpagina en alle gegevens controleren vóór de definitieve bevestiging. |
+| Voorwaarde | De bezoeker heeft de menukaart of de bestelpagina geopend. |
+| Hoofdscenario | 1. De bezoeker opent de bestelpagina. 2. De bezoeker selecteert producten en aantallen. 3. De bezoeker voegt producten toe aan het winkelmandje. 4. De website berekent het totaalbedrag. 5. De bezoeker kan aantallen wijzigen of producten verwijderen. 6. De website herberekent het totaalbedrag. 7. De bezoeker vult de persoonsgegevens in. 8. De bezoeker klikt op "Controleer bestelling". 9. De website toont een overzicht van de bestelling en persoonsgegevens. 10. De bezoeker controleert en corrigeert eventuele fouten. 11. De bezoeker klikt op "Bestelling plaatsen". 12. De website toont een bedankmelding en reset het bestelformulier en winkelmandje. |
+| Alternatief scenario 1 – Via de menukaart | 1. De bezoeker opent de menukaart. 2. De bezoeker kiest een product en klikt op "In winkelwagen". 3. De website toont een bevestigingsmelding. 4. De bezoeker kan meerdere producten toevoegen. 5. Bij het opnieuw toevoegen van hetzelfde product wordt het aantal verhoogd. 6. De bezoeker navigeert naar de bestelpagina. 7. De opgeslagen producten verschijnen automatisch in het winkelmandje. 8. De bezoeker vervolgt het hoofdscenario vanaf stap 4. |
+| Alternatief scenario 2 – Ongeldige invoer | Als verplichte gegevens ontbreken, aantallen ongeldig zijn of het winkelmandje leeg is, kan de bezoeker de bestelling niet bevestigen en krijgt deze een duidelijke melding. |
+| Resultaat | De bezoeker kan via beide gebruikersroutes een bestelling samenstellen, aanpassen, controleren en bevestigen. Na het afronden van de bestelling is het winkelmandje leeg en het bestelformulier klaar voor een nieuwe bestelling. |
+| Gerelateerde usecase | UC-01 – Menukaart bekijken. |
+| Gerelateerde gebruikersroute | Paragraaf 3.4 – Producten bestellen. |
+| Testbewijs | [Testverslag Issue #60](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md#testverslag--issue-60-winkelwagen-menukaart) – 12 functionele tests geslaagd. |
 
-### UC-05: Contactbericht versturen
+#### UC-05: Contactbericht versturen
 
 | Onderdeel | Beschrijving |
 |---|---|
@@ -254,7 +315,7 @@ Verwacht resultaat: De bezoeker kan meerdere producten aan het winkelmandje toev
 | Alternatief scenario | Als de bezoeker een veld leeg laat, krijgt de bezoeker een melding om het veld in te vullen. Als de bezoeker geen '@' in het emailveld invult, krijgt de bezoeker een melding om een '@' toe te voegen. |
 | Resultaat | De bezoeker heeft succesvol een bericht kunnen sturen naar Cozy Brew |
 
-# 4. Sitemap en navigatiestructuur
+## 4. Sitemap en navigatiestructuur
 
 ![Diagram of wireframe](sitemap.png)
 
@@ -262,13 +323,13 @@ De sitemap geeft een overzicht van de paginastructuur van de Cozy Brew-website. 
 
 De website bestaat uit de pagina’s Home, Menu, Contact, Over ons, Reserveren, Werken bij en Bestellen. Deze structuur zorgt ervoor dat de bezoekers eenvoudig kunnen navigeren en de gewenste informatie of functionaliteit kunnen vinden.
 
-# 5. Wireframes en schermontwerp
+## 5. Wireframes en schermontwerp
 
 Tijdens de beginfase van het Cozy Brew-project zijn wireframes opgesteld om de globale indeling van de website te bepalen. Deze schematische ontwerpen geven inzicht in de plaatsing van de navigatie, afbeeldingen, teksten, productinformatie en footer.
 
 De oorspronkelijke wireframes zijn gemaakt voor de homepage en de menupagina. Tijdens de verdere ontwikkeling is de website uitgebreid met extra pagina’s en functionaliteiten. Hierdoor kan de huidige uitvoering op onderdelen afwijken van de eerste ontwerpen.
 
-## 5.1 Wireframe homepage
+### 5.1 Wireframe homepage
 
 ![Diagram of wireframe](../../design/wireframes/wireframe-home.png)
 
@@ -278,7 +339,7 @@ Verder bevat het ontwerp een overzicht van het assortiment, waaronder koffie, th
 
 Dit wireframe diende als uitgangspunt voor de eerste ontwikkeling van de homepage. Tijdens het project is de website verder uitgebreid en aangepast.
 
-## 5.2 Wireframe menupagina
+### 5.2 Wireframe menupagina
 
 ![Diagram of wireframe](../../design/wireframes/wireframe-menu.png)
 
@@ -288,13 +349,13 @@ Daaronder bevindt zich een overzicht van de verschillende producten, waaronder k
 
 Dit wireframe vormde het uitgangspunt voor de ontwikkeling van de menupagina. Tijdens de verdere ontwikkeling zijn de vormgeving en presentatie van de producten aangepast en uitgebreid.
 
-# 6. Functionele beschrijving van de pagina's
+## 6. Functionele beschrijving van de pagina's
 
 > In dit hoofdstuk worden de belangrijkste functies van de verschillende pagina’s van de Cozy Brew-website beschreven. Per pagina wordt toegelicht welke informatie beschikbaar is en welke handelingen een bezoeker kan uitvoeren.
 >
 > De functionele beschrijving vormt een aanvulling op de requirements en gebruikersroutes uit de voorgaande hoofdstukken. Hierbij ligt de nadruk op de werking van de website vanuit het perspectief van de bezoeker.
 
-## 6.1 Homepage
+### 6.1 Homepage
 
 > De homepage is het centrale startpunt van de Cozy Brew-website. Op deze pagina maken bezoekers kennis met de koffiezaak en krijgen zij een eerste indruk van het assortiment en de uitstraling van Cozy Brew.
 >
@@ -302,7 +363,7 @@ Dit wireframe vormde het uitgangspunt voor de ontwikkeling van de menupagina. Ti
 >
 > De homepage heeft als belangrijkste functie bezoekers te informeren en hen op een eenvoudige en overzichtelijke manier naar de gewenste pagina te begeleiden.
 
-## 6.2 Menupagina
+### 6.2 Menupagina
 
 De menupagina geeft bezoekers een overzicht van het assortiment van Cozy Brew. De producten zijn onderverdeeld in verschillende categorieën, waaronder koffie, thee en gebak.
 
@@ -310,7 +371,7 @@ Bij de producten worden de bijbehorende prijzen weergegeven, zodat bezoekers een
 
 De belangrijkste functie van de pagina is het duidelijk presenteren van het assortiment en de prijzen, zonder dat de bezoekers hiervoor een account hoeven aan te maken of een bestelling hoeven te plaatsen.
 
-## 6.3 Contactpagina
+### 6.3 Contactpagina
 
 De contactpagina biedt bezoekers de mogelijkheid om contact op te nemen met Cozy Brew. Op deze pagina vinden de bezoekers de contactgegevens van de koffiezaak en kunnen zij een bericht versturen via het contactformulier.
 
@@ -318,7 +379,7 @@ Via het contactformulier kunnen bezoekers hun gegevens en een bericht invullen. 
 
 De belangrijkste functie van deze pagina is het toegankelijk maken van de communicatie tussen bezoekers en Cozy Brew.
 
-## 6.4 Over ons
+### 6.4 Over ons
 
 De pagina “Over ons” geeft de bezoekers informatie over Cozy Brew en de achtergrond van de koffiezaak. Op deze pagina maken bezoekers kennis met het concept, de sfeer en de identiteit van Cozy Brew.
 
@@ -326,7 +387,7 @@ De informatie helpt bezoekers om een beter beeld te krijgen van de koffiezaak en
 
 De belangrijkste functie van deze pagina is het informeren van bezoekers en het versterken van de herkenbaarheid en uitstraling van Cozy Brew.
 
-## 6.5 Reserveringspagina
+### 6.5 Reserveringspagina
 
 De reserveringspagina biedt bezoekers de mogelijkheid om een reservering bij Cozy Brew aan te vragen. Via het reserveringsformulier kunnen bezoekers de benodigde gegevens invullen, zoals hun naam, contactgegevens, gewenste datum, tijd en het aantal personen.
 
@@ -334,7 +395,7 @@ Het formulier helpt bezoekers om hun reserveringsaanvraag op een overzichtelijke
 
 De belangrijkste functie van deze pagina is het eenvoudig en toegankelijk maken van het aanvragen van een reservering bij Cozy Brew.
 
-## 6.6 Werken bij Cozy Brew
+### 6.6 Werken bij Cozy Brew
 
 De pagina “Werken bij Cozy Brew” informeert bezoekers over de mogelijkheden om bij de koffiezaak te werken. Op deze pagina kunnen geïnteresseerden informatie vinden over werken bij Cozy Brew en eventuele beschikbare vacatures.
 
@@ -342,17 +403,103 @@ De pagina biedt potentiële medewerkers de mogelijkheid om kennis te maken met C
 
 De belangrijkste functie van deze pagina is het informeren en motiveren van bezoekers die geïnteresseerd zijn in een baan bij Cozy Brew.
 
-## 6.7 Bestelpagina en winkelmandje
+### 6.7 Bestelpagina en winkelmandje
 
-De bestelpagina biedt bezoekers de mogelijkheid om producten uit het assortiment van Cozy Brew te selecteren en aan een winkelmandje toe te voegen.
+De bestelpagina biedt bezoekers de mogelijkheid om
+producten uit het assortiment van Cozy Brew te
+selecteren en aan een winkelmandje toe te voegen.
 
-Bezoekers kunnen de gewenste producten en aantallen kiezen. Het winkelmandje toont een overzicht van de geselecteerde producten, de bijbehorende prijzen en het totaalbedrag. Daarnaast kunnen bezoekers de aantallen aanpassen of producten verwijderen. Het totaalbedrag wordt hierbij automatisch bijgewerkt.
+#### 6.7.1 Koppeling tussen menukaart en bestelpagina
 
-Om een bestelling te plaatsen, vullen bezoekers hun persoonlijke gegevens en de benodigde bestelgegevens in. Het formulier controleert of de verplichte gegevens correct zijn ingevuld voordat de bestelling wordt bevestigd.
+Bezoekers kunnen op twee manieren producten aan
+het winkelmandje toevoegen:
 
-De belangrijkste functie van deze pagina is het aanbieden van een duidelijk en gebruiksvriendelijk bestelproces, waarbij bezoekers hun bestelling kunnen samenstellen, controleren en bevestigen.
+- Via de knop "In winkelwagen" op de menukaart.
+- Rechtstreeks via de productkeuzelijst op de bestelpagina.
 
-# 7. Testen en acceptatiecriteria
+Wanneer een bezoeker een product via de menukaart
+toevoegt, toont de website een bevestigingsmelding.
+
+De bezoeker blijft op de menukaart en kan verder
+winkelen. Wanneer hetzelfde product opnieuw wordt
+toegevoegd, wordt het aantal met één verhoogd.
+
+Bij het openen van de bestelpagina verschijnen
+de eerder geselecteerde producten automatisch
+in het winkelmandje.
+
+Beide gebruikersroutes kunnen worden gecombineerd
+binnen hetzelfde bestelproces.
+
+#### 6.7.2 Beheer van het winkelmandje
+
+Bezoekers kunnen de gewenste producten en aantallen
+kiezen. Het winkelmandje toont een overzicht van
+de geselecteerde producten, de bijbehorende prijzen
+en het totaalbedrag.
+
+Daarnaast kunnen bezoekers de aantallen aanpassen
+of producten verwijderen. Het totaalbedrag wordt
+hierbij automatisch bijgewerkt.
+
+De inhoud van het winkelmandje wordt tijdelijk
+opgeslagen met sessionStorage.
+
+Hierdoor blijven de producten en aantallen binnen
+dezelfde browsersessie behouden wanneer de bezoeker
+de bestelpagina vernieuwt.
+
+Verwijderde producten verschijnen niet opnieuw
+na het vernieuwen van de bestelpagina.
+
+#### 6.7.3 Controleren en bevestigen van de bestelling
+
+Om een bestelling te plaatsen, vullen bezoekers
+hun persoonlijke gegevens en de benodigde
+bestelgegevens in.
+
+Het formulier controleert of de verplichte gegevens
+correct zijn ingevuld voordat de bestelling wordt
+bevestigd.
+
+Via de knop "Controleer bestelling" krijgt de
+bezoeker een overzicht van de persoonsgegevens,
+producten, aantallen en het totaalbedrag.
+
+De bezoeker kan eventuele fouten corrigeren voordat
+de bestelling definitief wordt bevestigd.
+
+#### 6.7.4 Afronding en reset
+
+Na het succesvol plaatsen van de bestelling toont
+de website een bedankmelding.
+
+Het winkelmandje wordt leeggemaakt, het totaalbedrag
+wordt teruggezet naar € 0,00 en het bestelformulier
+wordt gereset.
+
+De eerder bestelde producten verschijnen niet opnieuw
+wanneer de bestelpagina wordt vernieuwd.
+
+Het bestelformulier is daarna klaar voor een nieuwe
+bestelling.
+
+#### 6.7.5 Functioneel resultaat
+
+De belangrijkste functie van deze pagina is het
+aanbieden van een duidelijk, samenhangend en
+gebruiksvriendelijk bestelproces, waarbij bezoekers
+via beide gebruikersroutes hun bestelling kunnen
+samenstellen, aanpassen, controleren en bevestigen.
+
+De bestaande functionaliteit is gecontroleerd
+met twaalf functionele tests.
+
+Zie het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md#testverslag--issue-60-winkelwagen-menukaart).
+
+
+
+## 7. Testen en acceptatiecriteria
 
 In dit hoofdstuk wordt beschreven hoe wordt gecontroleerd of de Cozy Brew-website voldoet aan de vastgestelde functionele en niet-functionele requirements.
 
@@ -360,7 +507,7 @@ Aan de hand van testscenario’s wordt nagegaan of de belangrijkste functies van
 
 De acceptatiecriteria geven aan welke voorwaarden de website moet vervullen om als correct functionerend te worden beschouwd.
 
-## 7.1 Testscenario's
+### 7.1 Testscenario's
 
 > Om te controleren of de Cozy Brew-website correct functioneert, worden verschillende testscenario’s opgesteld. Deze scenario’s beschrijven welke handelingen een bezoeker uitvoert en welk resultaat daarbij wordt verwacht.
 >
@@ -574,7 +721,7 @@ De acceptatiecriteria geven aan welke voorwaarden de website moet vervullen om a
 >
 > **Doel:** Controleren of de bestelpagina van Cozy Brew zich aanpast aan verschillende schermformaten.
 >
-> **Testgegevens:** Schermbreedtes van 1230 px (laptop), 768 px (tablet), 375 px en 320 px (klein mobiel scherm), getest met Chrome DevTools.
+> **Testgegevens:** Schermbreedtes van 1440 px (desktop), 768 px (tablet), 375 px en 320 px (klein mobiel scherm), getest met Chrome DevTools. De schermbreedte van 1230 px is tijdens eerdere tests gecontroleerd.
 >
 > **Teststappen:**
 >
@@ -586,12 +733,166 @@ De acceptatiecriteria geven aan welke voorwaarden de website moet vervullen om a
 >
 > **4.** Vergelijk de indeling bij de verschillende schermformaten.
 >
-> **Verwacht resultaat:** De belangrijkste onderdelen blijven zichtbaar en de indeling past zich aan de beschikbare schermbreedte aan.
+> **Verwacht resultaat:** Bij schermbreedtes van 1440 px, 768 px, 375 px en 320 px past de indeling zich aan de beschikbare ruimte aan. De navigatie, klantgegevens, productselectie, het winkelmandje en de bestelknoppen blijven zichtbaar en bruikbaar. De tekst blijft leesbaar en horizontaal scrollen is niet nodig.
 >
-> **Werkelijk resultaat:** De bestelpagina is getest op schermbreedtes van 1230 px, 768 px, 375 px en 320 px. De indeling paste zich aan de verschillende schermformaten. Op laptop werden de klantgegevens in drie kolommen weergegeven. Op tablet en mobiel bleven de belangrijkste onderdelen zichtbaar en werden de knoppen aangepast aan de beschikbare ruimte.
+> **Werkelijk resultaat:** De bestelpagina is getest op schermbreedtes van 1440 px, 768 px, 375 px en 320 px met Chrome DevTools. Bij alle vier de schermbreedtes paste de indeling zich correct aan. De navigatie, klantgegevens, productselectie, het winkelmandje en de bestelknoppen bleven zichtbaar en bruikbaar. De tekst bleef leesbaar en horizontaal scrollen was niet nodig. Ook de eerder uitgevoerde test op 1230 px was geslaagd.
 >
 > **Teststatus:** Geslaagd.
+>
+> **Testscenario 11 – Veilige weergave van gebruikersinvoer (NFR-05)**
+>
+> **Doel:** Controleren of HTML-code die een bezoeker invoert als gewone tekst wordt weergegeven en niet als HTML wordt uitgevoerd.
+>
+> **Testgegevens:** De HTML-code `<b>test</b>` wordt ingevuld in het naamveld van het bestelformulier.
+>
+> **Teststappen:**
+>
+> **1.** Open de bestelpagina van Cozy Brew in Chrome.
+>
+> **2.** Vul in het naamveld letterlijk `<b>test</b>` in.
+>
+> **3.** Vul de overige verplichte klantgegevens in en voeg een product toe aan het winkelmandje.
+>
+> **4.** Open het besteloverzicht en controleer hoe de ingevoerde naam wordt weergegeven.
+>
+> **Verwacht resultaat:** De ingevoerde HTML-code `<b>test</b>` wordt letterlijk als gewone tekst weergegeven in het besteloverzicht. De browser voert de HTML-code niet uit en het woord 'test' verschijnt niet als vetgedrukte tekst.
+>
+> **Werkelijk resultaat:** De HTML-code `<b>test</b>` is ingevuld in het naamveld van het bestelformulier. In het besteloverzicht werd de volledige invoer letterlijk als gewone tekst weergegeven. De HTML-code werd niet uitgevoerd en het woord 'test' verscheen niet als vetgedrukte tekst. De overige klantgegevens en de cappuccino werden correct weergegeven.
+>
+> **Teststatus:** Geslaagd.
+>
+> **Testscenario 12 – Centrale productgegevens en prijsberekening (Issue #52)**
+>
+> **Doel:** Controleren of de bestelpagina de producten en prijzen uit één centrale JSON-bron ophaalt en het totaalbedrag correct berekent.
+>
+> **Testgegevens:** 34 producten uit `menu-groep.json`, twee cappuccino's van € 3,50 en drie espresso's van € 2,50 per stuk.
+>
+> **Teststappen:**
+>
+> **1.** Open de bestelpagina van Cozy Brew.
+>
+> **2.** Controleer of alle 34 producten in de productkeuzelijst beschikbaar zijn.
+>
+> **3.** Voeg twee cappuccino's toe aan het winkelmandje.
+>
+> **4.** Voeg drie espresso's toe aan het winkelmandje.
+>
+> **5.** Controleer de afzonderlijke bedragen en het totaalbedrag.
+>
+> **Verwacht resultaat:** Alle 34 producten worden vanuit de centrale JSON-bron geladen. De twee cappuccino's kosten samen € 7,00 en de drie espresso's kosten samen € 7,50. Het totaalbedrag bedraagt € 14,50.
+>
+> **Werkelijk resultaat:** Alle 34 producten werden correct geladen. De producten, aantallen, prijzen en het totaalbedrag werden correct weergegeven.
+>
+> **Teststatus:** Geslaagd.
+>
+> **Testbewijs:** [Testverslag Issue #52](../testing/issue-52-centrale-productgegevens/issue-52-testverslag.md)
+>
+> **Testscenario 13 – Foutafhandeling en herstel bij JSON-laadfout (Issue #52)**
+>
+> **Doel:** Controleren of de bezoeker een begrijpelijke foutmelding krijgt wanneer de centrale productgegevens niet kunnen worden geladen en of de bestelpagina zich na herstel correct gedraagt.
+>
+> **Testgegevens:** Het bestand `menu-groep.json` en Chrome DevTools.
+>
+> **Teststappen:**
+>
+> **1.** Open de bestelpagina van Cozy Brew.
+>
+> **2.** Blokkeer tijdelijk het netwerkverzoek naar `menu-groep.json` via Chrome DevTools.
+>
+> **3.** Vernieuw de bestelpagina.
+>
+> **4.** Controleer de productkeuzelijst en de zichtbaarheid van de foutmelding.
+>
+> **5.** Schakel de netwerkblokkering uit en vernieuw de bestelpagina opnieuw.
+>
+> **6.** Controleer of de producten opnieuw worden geladen en de foutmelding verdwijnt.
+>
+> **Verwacht resultaat:** Wanneer de productgegevens niet beschikbaar zijn, verschijnt een begrijpelijke foutmelding onder de productkeuzelijst. Alleen de standaardoptie blijft beschikbaar. Na herstel worden de producten opnieuw geladen en verdwijnt de foutmelding.
+>
+> **Werkelijk resultaat:** Tijdens de netwerkblokkering verscheen de foutmelding correct onder de productkeuzelijst. Na het uitschakelen van de blokkering werden de producten opnieuw geladen en werkte de bestelpagina weer correct.
+>
+> **Teststatus:** Geslaagd.
+>
+> **Testbewijs:** [Testverslag Issue #52 – Test 7 en Test 8](../testing/issue-52-centrale-productgegevens/issue-52-testverslag.md)
+>
+> **Testscenario Issue #60 – Productoverdracht van menukaart naar bestelpagina (FR-01 en FR-04)**
+>
+> **Doel:** Controleren of bezoekers via de menukaart en rechtstreeks via de bestelpagina producten kunnen toevoegen aan hetzelfde winkelmandje en het volledige bestelproces kunnen doorlopen.
+>
+> **Testgegevens:** Cappuccino (€ 3,50), Espresso (€ 2,50), Flat White (€ 3,75) en fictieve klantgegevens.
+>
+> **Teststappen:**
+>
+> **1.** Open de menukaart van Cozy Brew.
+>
+> **2.** Voeg één cappuccino toe via de knop "In winkelwagen" en controleer de bevestigingsmelding.
+>
+> **3.** Navigeer naar de bestelpagina en controleer of de cappuccino automatisch in het winkelmandje verschijnt.
+>
+> **4.** Ga terug naar de menukaart en voeg opnieuw een cappuccino toe.
+>
+> **5.** Voeg via de menukaart één espresso toe.
+>
+> **6.** Open de bestelpagina en controleer de producten, aantallen en het totaalbedrag van € 9,50.
+>
+> **7.** Vernieuw de bestelpagina en controleer of alle producten behouden blijven.
+>
+> **8.** Voeg rechtstreeks via de bestelpagina één Flat White toe. Controleer het totaalbedrag van € 13,25.
+>
+> **9.** Verwijder de espresso en controleer het aangepaste totaalbedrag van € 10,75.
+>
+> **10.** Vernieuw de bestelpagina en controleer of de espresso verwijderd blijft.
+>
+> **11.** Vul de verplichte klantgegevens in en klik op "Controleer bestelling".
+>
+> **12.** Controleer het besteloverzicht en bevestig de bestelling via "Bestelling plaatsen".
+>
+> **13.** Controleer de bedankmelding en de reset van het bestelformulier.
+>
+> **14.** Vernieuw de bestelpagina en controleer of het winkelmandje leeg blijft.
+>
+> **Verwacht resultaat:** Producten worden via beide gebruikersroutes correct toegevoegd aan hetzelfde winkelmandje. De aantallen en totaalbedragen worden correct verwerkt. Toegevoegde en verwijderde producten worden binnen dezelfde browsersessie correct behouden na het vernieuwen van de pagina. De bezoeker kan de bestelling controleren en bevestigen. Na het afronden van de bestelling blijft het winkelmandje leeg.
+>
+> **Werkelijk resultaat:** Beide gebruikersroutes functioneren correct. De producten, aantallen en totaalbedragen komen overeen met de verwachte resultaten. De bevestigingsmelding, productoverdracht, verwijdering, het controleoverzicht, de bedankmelding en de reset functioneren correct binnen het lokale front-endprototype.
+>
+> **Teststatus:** Geslaagd.
+>
+> **Testbewijs:** Alle twaalf uitgevoerde functionele tests zijn geslaagd. De afzonderlijke testresultaten en screenshots zijn opgenomen in het [testverslag van Issue #60](../testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md#testverslag--issue-60-winkelwagen-menukaart).
 
-# Literatuurlijst
+### 7.2 Acceptatiecriteria
+
+De algemene acceptatiecriteria zijn vastgelegd bij de functionele en
+niet-functionele requirements in hoofdstuk 2.
+
+#### 7.2.1 Aanvullende acceptatiecriteria – Issue #52
+
+Issue #52 ondersteunt de bestaande requirements FR-01 en FR-04.
+Het doel is om de productgegevens en prijzen vanuit één centrale
+JSON-bron te beheren en prijsverschillen te voorkomen.
+
+| ID | Acceptatiecriterium | Testbewijs | Status |
+| --- | --- | --- | --- |
+| AC-52-01 | De vaste product- en prijslijst is verwijderd uit bestellen.js. | Codecontrole | Geslaagd |
+| AC-52-02 | De bestelpagina haalt de producten en prijzen op uit menu-groep.json. | Testscenario 12 | Geslaagd |
+| AC-52-03 | De productkeuzelijst bevat alle 34 producten uit de centrale JSON-bron. | Testscenario 12 | Geslaagd |
+| AC-52-04 | De klant krijgt een begrijpelijke foutmelding wanneer de productgegevens niet kunnen worden geladen. | Testscenario 13 | Geslaagd |
+| AC-52-05 | Na herstel worden de productgegevens opnieuw correct geladen. | Testscenario 13 | Geslaagd |
+| AC-52-06 | Het toevoegen en verwijderen van producten en het berekenen van het totaalbedrag blijven correct functioneren. | Testverslag Issue #52 | Geslaagd |
+| AC-52-07 | De bestaande bestelprocedure blijft correct functioneren na de aanpassing. | Testverslag Issue #52 | Geslaagd |
+
+#### Conclusie Issue #52
+
+Op basis van de uitgevoerde lokale tests is vastgesteld dat de
+centrale productgegevens correct worden geladen en verwerkt.
+De foutafhandeling werkt zoals verwacht en de geteste onderdelen
+van de bestelprocedure blijven functioneren.
+
+De uitgevoerde tests en het bijbehorende testbewijs zijn opgenomen
+in het onderstaande testverslag.
+
+[Testverslag Issue #52](../testing/issue-52-centrale-productgegevens/issue-52-testverslag.md)
+
+
+## Literatuurlijst
 
 Wikipedia-bijdragers. (2026, mei 27). *MoSCoW-methode*. Opgeroepen op oktober 19, 2026, van Wikipedia: https://nl.wikipedia.org/wiki/MoSCoW-methode

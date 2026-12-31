@@ -11,10 +11,17 @@
   --lettertype: "Comic Neue", cursive;
 }
 
-/* Papierformaat en marges voor de PDF (fase 5) */
+/* Papierformaat, marges en paginanummer voor de PDF */
 @page {
   size: A4;
   margin: 18mm 16mm;
+
+  @bottom-center {
+    content: "Pagina " counter(page) " van " counter(pages);
+    font-family: var(--lettertype);
+    font-size: 9pt;
+    color: var(--bruin-donker);
+  }
 }
 
 * {
@@ -65,11 +72,13 @@ h1 {
   font-size: 22pt;
 }
 
+/* Elk hoofdstuk op een nieuwe pagina laten beginnen */
 h2 {
   margin-top: 28px;
   padding-bottom: 4px;
   font-size: 16pt;
   border-bottom: 2px solid var(--karamel);
+  break-before: page;
 }
 
 h3 {
@@ -77,7 +86,8 @@ h3 {
 }
 
 /* kop niet los onderaan een pagina laten staan */
-h2, h3 {
+h2,
+h3 {
   break-after: avoid;
 }
 
@@ -90,7 +100,8 @@ a {
   color: var(--olijf);
 }
 
-ul, ol {
+ul,
+ol {
   padding-left: 24px;
 }
 
@@ -113,7 +124,6 @@ table {
   width: 100%;
   margin: 16px 0;
   border-collapse: collapse;
-  break-inside: avoid;
 }
 
 th {
@@ -126,6 +136,17 @@ th {
 td {
   padding: 6px 10px;
   border-bottom: 1px solid var(--beige);
+}
+
+/* tabelrij niet over twee pagina's verdelen */
+tr {
+  break-inside: avoid;
+}
+
+/* ID-kolom (bijv. FR-01) niet afbreken */
+td:first-child,
+th:first-child {
+  white-space: nowrap;
 }
 
 tr:nth-child(even) td {
@@ -157,4 +178,33 @@ pre {
 
 pre code {
   padding: 0;
+}
+
+/* Inhoudsopgave (maakt het script automatisch bij 3 of meer hoofdstukken) */
+.inhoudsopgave {
+  margin: 24px 0;
+  padding: 12px 20px;
+  background-color: var(--creme);
+  border-left: 4px solid var(--karamel);
+}
+
+.toc-titel {
+  margin: 0 0 8px;
+  font-size: 14pt;
+  font-weight: 700;
+}
+
+.inhoudsopgave ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.inhoudsopgave ul ul {
+  padding-left: 20px;
+}
+
+.inhoudsopgave a {
+  color: var(--bruin-donker);
+  text-decoration: none;
 }
