@@ -24,7 +24,7 @@ In de HTML staat per veld aan welke regels de invoer moet voldoen:
 - `type="date"`: de bezoeker kiest een datum uit een kalender;
 - `type="number"` met `min="1"`: het aantal is minimaal 1.
 
-Op de formulieren staat ook `novalidate`. De browser toont dan geen eigen pop-ups. In plaats daarvan controleert `validatie.js` de velden en zet het een Nederlandse melding onder het veld dat niet klopt. Het veld krijgt ook `aria-invalid="true"`, zodat een schermlezer weet dat er een fout in zit. Voor de postcode en de lengte van de naam staat de regel in `validatie.js` zelf.
+Op de formulieren staat ook `novalidate`. De browser toont dan geen eigen pop-ups. In plaats daarvan controleert `validatie.js` de velden en zet het een Nederlandse melding onder het veld dat niet klopt. Het veld krijgt ook `aria-invalid="true"`, zodat een schermlezer weet dat er een fout in zit. Door `novalidate` houdt de browser lege velden niet tegen. Daarom controleert `validatie.js` ook zelf of een veld leeg is, of de naam minimaal 2 tekens heeft en of de postcode klopt.
 
 Sommige controles horen bij één pagina. `bestellen.js` controleert of er een product in de winkelwagen zit. `reserveren.js` controleert of Cozy Brew op de gekozen dag open is. Op een sluitingsdag verschijnt de melding "Helaas, we zijn gesloten op deze dag." en kan de bezoeker geen tijd kiezen. Op andere dagen staan alleen de tijden binnen de openingstijden in de lijst.
 
@@ -43,8 +43,9 @@ Alle opmaak staat in één bestand: `style.css`. Voor de layout gebruiken we twe
 **Grid** verdeelt de ruimte in rijen én kolommen tegelijk. Dit gebruiken we waar meerdere onderdelen netjes uitgelijnd in een raster moeten staan, zoals de `header`, de navigatie, de producten op het menu (`.categorie-producten`) en de velden van het bestel- en reserveerformulier (`.klantgegevens`, `.productRij` en `.reserveerRij`).
 
 #### CSS: responsive met media queries
-De opmaak is eerst gemaakt voor een groot scherm. Met media queries (`max-width`) passen we de layout aan voor kleinere schermen, vooral op drie breakpoints:
+De opmaak is eerst gemaakt voor een groot scherm. Met media queries (`max-width`) passen we de layout aan voor kleinere schermen, vooral op vier breakpoints:
 - 1024px: kleine laptops en tablets in liggende stand;
+- 900px: de onderdelen van de header komen onder elkaar en de navigatie gaat van zes naar twee kolommen;
 - 768px: tablets;
 - 480px: telefoons.
 
@@ -160,7 +161,8 @@ Code die we op meerdere plekken nodig hebben, schrijven we één keer. Zo hoeven
 | `listenersToevoegen(veldId)` | `validatie.js` | `bestellen.js`, `reserveren.js` en `contact.js` | Controleert een veld zodra de bezoeker het verlaat, en bij een fout opnieuw tijdens het typen |
 | `pastAanTafel(zitplaatsen, personen)` | `tafel.js` | `reserveren.js` | Controleert of de groep aan de tafel past |
 | `isTafelBezet(tafelnummer, datum, tijd)` | `tafel.js` | `reserveren.js` | Controleert of de tafel op dat moment al bezet is |
-| `maakProductKaart(product)` | `script.js` | De menukaart, één keer per product | Maakt een kaart met foto, naam, omschrijving, prijs en knop |
+| `maakCategorieKader(categorie, producten)` | `script.js` | De menukaart, één keer per categorie en voor "Overige producten" | Maakt een kader met een titel en zet daarin de kaarten van de producten |
+| `maakProductKaart(product)` | `script.js` | `maakCategorieKader()`, één keer per product | Maakt een kaart met foto, naam, omschrijving, prijs en knop |
 | `formatteerPrijs(bedrag)` | `bestellen.js` | Keuzelijst, winkelwagen en controleoverzicht | Zet een getal om naar een bedrag in euro's |
 
 ## 4. API-verwerking
@@ -249,7 +251,7 @@ Elke nieuwe functie wordt getest in de browser voordat deze naar `main` gaat. We
 | Testverslag | Onderwerp |
 |---|---|
 | [deel1-testoverzicht.md](../testing/deel1-testoverzicht.md) | Navigatie, HTML-validatie en schermformaten |
-| [deel2-testoverzicht.md](../testing/deel2-testoverzicht.md) | Bestelformulier: toevoegen, totaalbedrag en foutmeldingen |
+| [deel2-testoverzicht.md](../testing/deel2-testoverzicht.md) | Bestellen, menu, contact en reserveren: invoer, foutmeldingen en bevestigingen |
 | [week13-securitycheck.md](../testing/week13-securitycheck.md) | Invoercontrole, veilige weergave met `textContent`, XSS en toetsenbord |
 | [issue-52-testverslag.md](../testing/issue-52-centrale-productgegevens/issue-52-testverslag.md) | Producten uit `menu-groep.json` en foutmelding bij een laadfout |
 | [issue-56-testverslag.md](../testing/issue-56-menukaart/issue-56-testverslag.md) | Menukaart, winkelwagen en schermbreedtes |
@@ -257,7 +259,8 @@ Elke nieuwe functie wordt getest in de browser voordat deze naar `main` gaat. We
 
 ### 6.2 Bekende beperkingen
 - **Geen back-end.** Bestellingen, reserveringen en contactberichten worden niet opgeslagen of verstuurd. De website toont alleen een bevestiging. Dit valt buiten dit project (zie het ondernemingsplan, hoofdstuk 1).
-- **Reserveren met één tafel.** De controle in `tafel.js` rekent met één tafel voor vier personen en één vaste voorbeeldreservering. Een groep van vijf tot en met acht personen kan wel worden gekozen, maar krijgt de melding dat er geen tafel beschikbaar is.
+- **Reserveren met één tafel.** De controle in `tafel.js` rekent met één tafel voor vier personen en één vaste voorbeeldreservering. Een groep van vijf tot en met acht personen kan wel worden gekozen, maar krijgt de melding dat er geen tafel beschikbaar is. Dit wordt opgelost in #146.
 - **Controle van adres, plaats en telefoonnummer.** Bij adres en plaats controleren we alleen of het veld is ingevuld. Bij het telefoonnummer telt een spatie ook als teken. Dit wordt verbeterd in #133.
+- **Knop verschuift door een foutmelding.** Verschijnt er een foutmelding onder een veld, dan schuift de knop onderaan het formulier omlaag. De bezoeker kan de knop daardoor missen en moet dan nog een keer klikken. Dit wordt opgelost in #129.
 - **Footer op kleine schermen.** Op een scherm van 320 px is de footer te breed, waardoor de bezoeker horizontaal moet scrollen. Dit wordt opgelost in #143.
 - **Prestaties en toegankelijkheid.** De nulmeting met Lighthouse is gedaan. De hermeting en de handmatige toegankelijkheidscheck volgen nog in #112. De resultaten en verbeteringen worden daarna in dit hoofdstuk en in 5.2 aangevuld.
