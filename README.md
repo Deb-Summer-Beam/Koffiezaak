@@ -17,7 +17,7 @@ Cozy Brew is een website voor (deeltijd)studenten en werkenden die in hun drukke
 
 | Pagina | Wat de bezoeker er kan doen |
 |---|---|
-| [Home](code/index.html) | Een eerste indruk krijgen: zien of Cozy Brew nu open is, een tekst met typ-effect, waar Cozy Brew voor staat en een carrousel met foto's. |
+| [Home](code/index.html) | Een eerste indruk krijgen: zien of Cozy Brew nu open is, een welkomsttekst met wisselende foto's, waar Cozy Brew voor staat en een carrousel met foto's. |
 | [Menu](code/menu.html) | Alle producten bekijken met foto, omschrijving en prijs, en producten in de winkelwagen zetten. |
 | [Contact](code/contact.html) | Het adres en e-mailadres vinden en een vraag stellen via het contactformulier. |
 | [Reservering](code/reservering.html) | Een tafel reserveren met een datum, tijd, aantal personen en eventueel een opmerking. Op een gesloten dag krijgt de bezoeker een melding en er zijn alleen tijden binnen de openingstijden te kiezen. |
@@ -135,8 +135,16 @@ Koffiezaak/
 ├── code/                 de website
 │   ├── *.html            de pagina's (index, menu, contact, reservering, bestelling, werkenbij)
 │   ├── css/style.css     opmaak voor alle pagina's
-│   ├── javascript/       script.js (algemeen), bestellen.js, reserveren.js
-│   └── json/             menu-groep.json: alle producten en prijzen
+│   ├── javascript/
+│   │   ├── script.js         alle pagina's: menu, openingstijden, darkmode en makkelijker lezen
+│   │   ├── bestellen.js      bestelpagina
+│   │   ├── reserveren.js     reserveringspagina
+│   │   ├── contact.js        contactpagina
+│   │   ├── validatie.js      module: controle van formuliervelden
+│   │   └── tafel.js          module: controle van tafels
+│   └── json/
+│       ├── menu-groep.json       alle producten en prijzen
+│       └── openingstijden.json   openingstijden en sluitingsdagen
 ├── images/               logo, foto's en productfoto's (images/Producten)
 ├── design/wireframes/    wireframes van de home- en menupagina
 └── docs/
@@ -146,7 +154,7 @@ Koffiezaak/
     ├── uml/              use-case-, activiteiten- en sequentiediagram
     ├── testing/          testoverzichten, securitycheck en testverslagen per issue
     ├── ai-terugblik/     terugblik op AI-gebruik per teamlid
-    └── tools/            hulpmiddel md-naar-pdf
+    └── tools/            hulpmiddelen: md-naar-pdf en planningsoverzicht
 ```
 
 ## Installatie en gebruik
