@@ -259,7 +259,7 @@ Elke nieuwe functie wordt getest in de browser voordat deze naar `main` gaat. We
 
 ### 6.2 Bekende beperkingen
 - **Geen back-end.** Bestellingen, reserveringen en contactberichten worden niet opgeslagen of verstuurd. De website toont alleen een bevestiging. Dit valt buiten dit project (zie het ondernemingsplan, hoofdstuk 1).
-- **Reserveren met één tafel.** De controle in `tafel.js` rekent met één tafel voor vier personen en één vaste voorbeeldreservering. Een groep van vijf tot en met acht personen kan wel worden gekozen, maar krijgt de melding dat er geen tafel beschikbaar is. Dit wordt opgelost in #146.
+- **Reserveren met één tafel.** De controle in `tafel.js` rekent met één tafel voor vier personen en één vaste voorbeeldreservering. Een groep van vijf tot en met acht personen kan wel worden gekozen, maar krijgt de melding dat er geen tafel beschikbaar is. Dit wordt opgelost in #146. De controle houdt ook geen rekening met hoelang iemand aan tafel zit: is de tafel om 15:00 gereserveerd, dan kan een andere klant hem om 15:30 alsnog reserveren.
 - **Controle van adres, plaats en telefoonnummer.** Bij adres en plaats controleren we alleen of het veld is ingevuld. Bij het telefoonnummer telt een spatie ook als teken. Dit wordt verbeterd in #133.
 - **Knop verschuift door een foutmelding.** Verschijnt er een foutmelding onder een veld, dan schuift de knop onderaan het formulier omlaag. De bezoeker kan de knop daardoor missen en moet dan nog een keer klikken. Dit wordt opgelost in #129.
 - **Footer op kleine schermen.** Op een scherm van 320 px is de footer te breed, waardoor de bezoeker horizontaal moet scrollen. Dit wordt opgelost in #143.
