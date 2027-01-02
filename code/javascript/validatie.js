@@ -19,7 +19,8 @@ function valideerInput(inputVeld) {
     }
 
     if (veldNaam === "telefoon") {
-        if (inputVeld.validity.patternMismatch) {
+        const cijfers = input.replace(/[^0-9]/g, "");
+        if (!/^\+?[0-9 -]+$/.test(input) || cijfers.length < 10 || cijfers.length > 15) {
             return `Vul een geldig telefoonnummer in`;
         }
     }
@@ -37,8 +38,20 @@ function valideerInput(inputVeld) {
     }
 
     if (veldNaam === "aantal") {
-        if(!inputVeld.validity.valid) {
+        if (!inputVeld.validity.valid) {
             return `Kies een heel aantal vanaf 1`;
+        }
+    }
+
+    if (veldNaam === "adres") {
+        if (!/[a-zA-Z]/.test(input) || !/[0-9]/.test(input)) {
+            return `Vul een straat en huisnummer in`;
+        }
+    }
+
+    if (veldNaam === "plaats") {
+        if (/[0-9]/.test(input)) {
+            return `Vul een geldige plaats in`;
         }
     }
     return "";
