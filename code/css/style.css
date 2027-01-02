@@ -466,12 +466,13 @@ form .button2:hover {
   }
 }
 
-.koffie-welkomsttekst h2 {
+.koffie-welkomsttekst h1 {
   /* De letters van de welkomsttitel worden groter als het venster breder wordt.
      4vw betekent 4% van de breedte van het venster.
      Bij een standaardlettergrootte van 16 pixels blijven de letters tussen 26 en 48 pixels groot. */
   font-size: clamp(1.625rem, 4vw, 3rem);
   margin-bottom: 15px;
+  padding: 10px 20px;
 }
 
 .koffie-welkomsttekst p {
