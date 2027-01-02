@@ -50,19 +50,19 @@
 
         <div class="veld">
           <label for="naam">Naam:</label>
-          <input type="text" id="naam" name="naam" required aria-describedby="naam-fout">
+          <input type="text" id="naam" name="naam" required aria-describedby="naam-fout" autocomplete="name">
           <span id="naam-fout" class="foutmelding" role="alert"></span>
         </div>
 
         <div class="veld">
           <label for="email">E-mailadres:</label>
-          <input type="email" id="email" name="email" required aria-describedby="email-fout">
+          <input type="email" id="email" name="email" required aria-describedby="email-fout" autocomplete="email">
           <span id="email-fout" class="foutmelding" role="alert"></span>
         </div>
 
         <div class="veld">
           <label for="telefoon">Telefoonnummer:</label>
-          <input type="tel" id="telefoon" name="telefoon" required pattern="[0-9+ ]{10,15}" aria-describedby="telefoon-fout">
+          <input type="tel" id="telefoon" name="telefoon" required aria-describedby="telefoon-fout" autocomplete="tel">
           <span id="telefoon-fout" class="foutmelding" role="alert"></span>
         </div>
 
