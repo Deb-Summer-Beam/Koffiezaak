@@ -2,6 +2,25 @@
 
 In dit verslag hebben we de tests verwerkt van de code die op main staat. Tests die niet direct zijn geslaagd worden omgezet naar een issue en later in het verslag nogmaals getest. 
 
+## Securitycheck: invoervelden van het bestelformulier
+
+Voor de securitycheck hebben we het bestelformulier gekozen, omdat dit formulier de meeste velden heeft en de invoer vervolgens ook weer op de pagina laat zien. Uiteindelijk gebruiken reserveren en contact dezelfde controles uit `validatie.js`. 
+
+Een leeg veld wordt altijd geweigerd, daarnaast komt er bij foute invoer een melding bij het veld te staan. Het bestelformulier heeft het attribuut `novalidate` om te voorkomen dat de browser zelf een foutmelding laat zien. Op die manier kunnen we zelf bepalen welke foutmeldingen we laten zien en in welke style/locatie dat gebeurt. In plaats van de browser zelf zorgt `validatie.js` er dus voor dat foute invoer niet wordt toegelaten. 
+
+| Veld | Validatieregel | Waar de invoer wordt getoond |
+|---|---|---|
+| Naam | Minimaal 2 tekens | Controleoverzicht |
+| E-mailadres | Geldige vorm van een e-mailadres. `validatie.js` gebruikt hiervoor de controle van de browser (`type="email"`) | Controleoverzicht |
+| Telefoonnummer | 10 tot 15 cijfers, met eventueel spaties, streepjes en een + aan het begin | Controleoverzicht |
+| Adres | Minimaal een letter en een cijfer | Controleoverzicht |
+| Postcode | 4 cijfers (niet beginnend met 0) en 2 letters, met of zonder spatie ertussen | Controleoverzicht |
+| Plaats | Geen cijfers | Controleoverzicht |
+| Product | Er moet een product gekozen zijn | Winkelwagen en controleoverzicht |
+| Aantal | Heel getal vanaf 1 | Winkelwagen en controleoverzicht |
+
+Alle invoer die op de pagina getoond moet worden laten we tonen via `textContent`, zodat HTML-code als gewone tekst op de pagina te zien is, zoals getest in test 10. In de code staan geen `innerHTML`, `insertAdjacentHTML` of inline eventhandlers.
+
 ## Testen 27 december 2026
 
 Deze tests zijn uitgevoerd nadat de JavaScript opnieuw is geordend.
