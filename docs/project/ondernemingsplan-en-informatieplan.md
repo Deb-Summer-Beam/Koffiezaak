@@ -129,9 +129,9 @@ Het proces staat ook in het [activiteitendiagram van het bestelproces](../uml/ac
 -Acceptatiecriteria: Lighthouse-test toont laadtijd ≤ 3s.
 
 
-## 7. Start testoverzicht
+## 7. Testverslag
 
-Het testoverzicht staat in docs/testing/deel1-testoverzicht.md.
+De testen staan in het [testverslag](../testing/testverslag.md).
 
 ## 8. Globale planning
 

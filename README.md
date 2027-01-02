@@ -58,7 +58,7 @@ Ook de [bestelpagina](code/bestelling.html) haalt de producten en prijzen uit de
   <img src="../images/cozybrew_logo.png" alt="Logo van CozyBrew" class="logo">
   </a>
   ```
-- **Links en afbeeldingen:** eerder getest, zie [testoverzicht week 3](docs/testing/deel1-testoverzicht.md): alle links werken en de homepagina is vanaf iedere pagina bereikbaar.
+- **Links en afbeeldingen:** eerder getest: alle links werken en de homepagina is vanaf iedere pagina bereikbaar.
 - **Vervolg:** issue [#72](https://github.com/Deb-Summer-Beam/Koffiezaak/issues/72) aangemaakt.
 
 ## Controle week 2
@@ -96,7 +96,7 @@ Ook de [bestelpagina](code/bestelling.html) haalt de producten en prijzen uit de
 
 - **Layoutkeuze:** de header en navigatie gebruiken **Flexbox** met `flex-wrap: wrap` en `gap`, zodat de knoppen op een smaller scherm doorlopen naar een volgende regel. Het menu gebruikt **Grid** met `repeat(auto-fill, minmax(220px, 1fr))`: er passen zoveel kaarten naast elkaar als het scherm toelaat, minimaal 220px breed. De formulieren voor bestellen en reserveren gebruiken Grid met vaste kolommen.
 - **Breakpoints:** `max-width: 1024px` (tablet liggend / kleine laptop), `768px` (tablet staand) en `480px` (mobiel). Op mobiel is de header niet meer sticky, omdat die anders te veel schermruimte inneemt, en staan de formuliervelden onder elkaar.
-- **Gecontroleerd op:** ongeveer 375, 768 en 1280 pixels breed, zie het [testoverzicht week 4](docs/testing/deel1-testoverzicht.md).
+- **Gecontroleerd op:** ongeveer 375, 768 en 1280 pixels breed.
 
 ## API week 7
 
@@ -120,12 +120,9 @@ Ook de [bestelpagina](code/bestelling.html) haalt de producten en prijzen uit de
 | Use-case-diagram (week 3) | [docs/uml/week03-usecase-start.png](docs/uml/week03-usecase-start.png) |
 | Activiteitendiagram (week 5) | [docs/uml/week05-activity.png](docs/uml/week05-activity.png) |
 | Sequentiediagram (week 7) | [docs/uml/week07-sequence.png](docs/uml/week07-sequence.png) |
-| Testoverzicht deel 1 | [docs/testing/deel1-testoverzicht.md](docs/testing/deel1-testoverzicht.md) |
 | Activiteitendiagram bestelproces | [docs/uml/activity-bestelproces-volledig.png](docs/uml/activity-bestelproces-volledig.png) |
 | Plan van aanpak | [docs/project/Plan van aanpak - CozyBrew.docx](docs/project/Plan%20van%20aanpak%20-%20CozyBrew.docx) |
-| Testoverzicht deel 2 | [docs/testing/deel2-testoverzicht.md](docs/testing/deel2-testoverzicht.md) |
-| Securitycheck en tests week 13 | [docs/testing/week13-securitycheck.md](docs/testing/week13-securitycheck.md) |
-| Testverslagen per issue | [#52](docs/testing/issue-52-centrale-productgegevens/issue-52-testverslag.md), [#56](docs/testing/issue-56-menukaart/issue-56-testverslag.md), [#60](docs/testing/issue-60-winkelwagen-menukaart/issue-60-testverslag.md) |
+| Testverslag met securitycheck | [docs/testing/testverslag.md](docs/testing/testverslag.md) |
 
 ## Projectstructuur
 
@@ -152,7 +149,7 @@ Koffiezaak/
     ├── ontwerp/          functioneel ontwerp, moodboard en sitemap
     ├── technisch/        technisch ontwerp
     ├── uml/              use-case-, activiteiten- en sequentiediagram
-    ├── testing/          testoverzichten, securitycheck en testverslagen per issue
+    ├── testing/          testverslag met ssecuritycheck en testdata
     ├── ai-terugblik/     terugblik op AI-gebruik per teamlid
     └── tools/            hulpmiddelen: md-naar-pdf en planningsoverzicht
 ```
