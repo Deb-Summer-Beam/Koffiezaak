@@ -381,7 +381,7 @@ form button {
   font-weight: 700;
   color: var(--tekst);
   background-color: var(--footer-knoppen);
-  border: none;
+  border: 1px solid var(--rand);
   border-radius: 10px;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -801,6 +801,7 @@ form .button2:hover {
   color: var(--tekst);
   background-color: var(--footer-knoppen);
   border: none;
+  border-top: 1px solid var(--rand);
   padding: 12px;
   cursor: pointer;
   transition: background-color 0.2s ease;
