@@ -1,0 +1,187 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="Ib-rSO3ZeRGz1B21k8jd">
+    <mxGraphModel dx="1791" dy="755" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="89EcqQrhMd8YrwfiIOGt-8" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="laadt" vertex="1">
+          <mxGeometry height="30" width="60" x="217" y="102.5" as="geometry" />
+        </mxCell>
+        <mxCell id="89EcqQrhMd8YrwfiIOGt-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="importeert tafelcontroles" vertex="1">
+          <mxGeometry height="30" width="170" x="493" y="102.5" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-6" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="150" width="150" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="89EcqQrhMd8YrwfiIOGt-1" parent="k0xx2fRXLcuKDNlSW2YP-6" style="html=1;whiteSpace=wrap;" value="&lt;code dir=&quot;ltr&quot;&gt;reservering.html&lt;/code&gt;" vertex="1">
+          <mxGeometry height="75" width="150" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-5" parent="k0xx2fRXLcuKDNlSW2YP-6" style="html=1;whiteSpace=wrap;" value="Toont het reserveringsformulier waarmee de bezoeker een tafel kan reserveren." vertex="1">
+          <mxGeometry height="75" width="150" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-14" edge="1" parent="k0xx2fRXLcuKDNlSW2YP-6" source="89EcqQrhMd8YrwfiIOGt-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;" target="89EcqQrhMd8YrwfiIOGt-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-11" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="150" width="170" x="323" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="89EcqQrhMd8YrwfiIOGt-2" parent="k0xx2fRXLcuKDNlSW2YP-11" style="html=1;whiteSpace=wrap;" value="&lt;code dir=&quot;ltr&quot;&gt;reserveren.js&lt;/code&gt;" vertex="1">
+          <mxGeometry height="75" width="170" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-10" parent="k0xx2fRXLcuKDNlSW2YP-11" style="html=1;whiteSpace=wrap;" value="Regelt het verloop van de reservering, controleert of alles is ingevuld en geeft een bevestigingsmelding of foutmelding." vertex="1">
+          <mxGeometry height="75" width="170" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-13" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="150" width="150" x="670" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="89EcqQrhMd8YrwfiIOGt-3" parent="k0xx2fRXLcuKDNlSW2YP-13" style="html=1;whiteSpace=wrap;" value="&lt;code dir=&quot;ltr&quot;&gt;tafel.js&lt;/code&gt;" vertex="1">
+          <mxGeometry height="75" width="150" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-12" parent="k0xx2fRXLcuKDNlSW2YP-13" style="html=1;whiteSpace=wrap;" value="Controleert of de tafel beschikbaar is op de gekozen datum en tijd en of er voldoende zitplaatsen zijn." vertex="1">
+          <mxGeometry height="75" width="150" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-18" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="140" width="170" x="323" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-16" parent="k0xx2fRXLcuKDNlSW2YP-18" style="html=1;whiteSpace=wrap;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;validatie.js&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="70" width="170" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-17" parent="k0xx2fRXLcuKDNlSW2YP-18" style="html=1;whiteSpace=wrap;" value="&lt;p&gt;&lt;span&gt;Controleert of alle verplichte velden zijn ingevuld en of de gegevens geldig zijn.&lt;/span&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="70" width="170" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;importeert veldcontroles&lt;/p&gt;" vertex="1">
+          <mxGeometry height="30" width="170" x="240" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-24" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="140" width="160" x="540" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-21" parent="k0xx2fRXLcuKDNlSW2YP-24" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;openingstijden.json&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="70" width="160" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-22" parent="k0xx2fRXLcuKDNlSW2YP-24" style="rounded=0;whiteSpace=wrap;html=1;" value="Bevat de openings- en sluitingstijden van de koffiezaak per dag." vertex="1">
+          <mxGeometry height="70" width="160" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-31" edge="1" parent="1" style="endArrow=classicThin;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0;entryY=0.75;entryDx=0;entryDy=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" value="">
+          <mxGeometry relative="1" width="160" x="0.0051" as="geometry">
+            <Array as="points" />
+            <mxPoint x="493" y="130" as="sourcePoint" />
+            <mxPoint x="670" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-36" edge="1" parent="1" source="k0xx2fRXLcuKDNlSW2YP-10" style="endArrow=classicThin;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.447;exitY=1.04;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.453;entryY=-0.029;entryDx=0;entryDy=0;entryPerimeter=0;" target="k0xx2fRXLcuKDNlSW2YP-16" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="320" y="360" as="sourcePoint" />
+            <mxPoint x="480" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-37" edge="1" parent="1" source="k0xx2fRXLcuKDNlSW2YP-10" style="endArrow=classicThin;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.806;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="k0xx2fRXLcuKDNlSW2YP-21" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="280" />
+              <mxPoint x="620" y="280" />
+            </Array>
+            <mxPoint x="320" y="360" as="sourcePoint" />
+            <mxPoint x="480" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-38" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;p&gt;haalt openingstijden op&amp;nbsp;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="30" width="140" x="470" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-40" edge="1" parent="1" style="endArrow=classicThin;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="170.5" y="130" as="sourcePoint" />
+            <mxPoint x="323.5" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-45" edge="1" parent="1" source="k0xx2fRXLcuKDNlSW2YP-5" style="endArrow=classicThin;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="k0xx2fRXLcuKDNlSW2YP-46" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="70" y="295" as="sourcePoint" />
+            <mxPoint x="95" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-48" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="140" width="150" x="20" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-46" parent="k0xx2fRXLcuKDNlSW2YP-48" style="html=1;whiteSpace=wrap;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;style.css &lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="70" width="150" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-47" parent="k0xx2fRXLcuKDNlSW2YP-48" style="html=1;whiteSpace=wrap;" value="Zorgt voor de opmaak van de website, zoals kleuren, lettertypes en de indeling." vertex="1">
+          <mxGeometry height="70" width="150" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-50" parent="1" style="text;align=center;fontStyle=1;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;laadt de opmaak&lt;/span&gt;" vertex="1">
+          <mxGeometry height="26" width="80" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-54" edge="1" parent="1" source="k0xx2fRXLcuKDNlSW2YP-55" style="endArrow=classicThin;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="k0xx2fRXLcuKDNlSW2YP-47" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="340" y="560" as="sourcePoint" />
+            <mxPoint x="340" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-57" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="130" width="150" x="20" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-55" parent="k0xx2fRXLcuKDNlSW2YP-57" style="html=1;whiteSpace=wrap;" value="&lt;code dir=&quot;ltr&quot;&gt;menu.html&lt;/code&gt;" vertex="1">
+          <mxGeometry height="65.00000000000001" width="150" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-56" parent="k0xx2fRXLcuKDNlSW2YP-57" style="html=1;whiteSpace=wrap;" value="Toont de menukaart met de producten en bijbehorende prijzen." vertex="1">
+          <mxGeometry height="65.00000000000001" width="150" y="65.00000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-58" parent="1" style="text;align=center;fontStyle=1;verticalAlign=middle;spacingLeft=3;spacingRight=3;strokeColor=none;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;html=1;" value="&lt;span style=&quot;font-weight: normal;&quot;&gt;laadt de opmaak&lt;/span&gt;" vertex="1">
+          <mxGeometry height="26" width="80" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-60" edge="1" parent="1" source="k0xx2fRXLcuKDNlSW2YP-55" style="endArrow=classicThin;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="k0xx2fRXLcuKDNlSW2YP-61" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="270" y="600" as="sourcePoint" />
+            <mxPoint x="290" y="621.25" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-63" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="130" width="170" x="290" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-61" parent="k0xx2fRXLcuKDNlSW2YP-63" style="html=1;whiteSpace=wrap;" value="&lt;code dir=&quot;ltr&quot;&gt;script.js&lt;/code&gt;" vertex="1">
+          <mxGeometry height="65.00000000000001" width="170" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-62" parent="k0xx2fRXLcuKDNlSW2YP-63" style="html=1;whiteSpace=wrap;" value="Haalt producten en prijzen op, toont de menukaart en regelt de winkelmand en website-instellingen." vertex="1">
+          <mxGeometry height="65.00000000000001" width="170" y="65.00000000000001" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-64" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="laadt" vertex="1">
+          <mxGeometry height="30" width="60" x="200" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-69" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="130" width="160" x="650" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-67" parent="k0xx2fRXLcuKDNlSW2YP-69" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;code dir=&quot;ltr&quot;&gt;menu-groep.json&lt;/code&gt;" vertex="1">
+          <mxGeometry height="65" width="160" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-68" parent="k0xx2fRXLcuKDNlSW2YP-69" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;p&gt;Bevat de productgegevens van de menukaart, zoals namen en prijzen.&lt;/p&gt;" vertex="1">
+          <mxGeometry height="65" width="160" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-70" edge="1" parent="1" source="k0xx2fRXLcuKDNlSW2YP-61" style="endArrow=classicThin;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="k0xx2fRXLcuKDNlSW2YP-67" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points" />
+            <mxPoint x="440" y="628.75" as="sourcePoint" />
+            <mxPoint x="569" y="628.75" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-71" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="haalt productgegevens op" vertex="1">
+          <mxGeometry height="30" width="150" x="480" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-74" edge="1" parent="1" source="k0xx2fRXLcuKDNlSW2YP-5" style="endArrow=classicThin;dashed=1;endFill=0;endSize=12;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.8;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="k0xx2fRXLcuKDNlSW2YP-61" value="">
+          <mxGeometry relative="1" width="160" x="-0.0291" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="280" />
+              <mxPoint x="220" y="280" />
+              <mxPoint x="220" y="510" />
+              <mxPoint x="375" y="510" />
+            </Array>
+            <mxPoint x="320" y="400" as="sourcePoint" />
+            <mxPoint x="480" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k0xx2fRXLcuKDNlSW2YP-75" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="laadt" vertex="1">
+          <mxGeometry height="30" width="60" x="210" y="370" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
