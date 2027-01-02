@@ -70,3 +70,34 @@ Deze tests zijn uitgevoerd nadat de JavaScript opnieuw is geordend.
 W3C-validator is op dit moment niet online en heeft ook geen informatie over een datum wanneer we de validator weer kunnen gebruiken. (https://status.w3.org/incidents/rldclvrkyfxb#validate_by_upload) Hier is voor nu een issue aangemaakt [#130](https://github.com/Deb-Summer-Beam/Koffiezaak/issues/130)
 
 Test 8, 14 en 16 worden opgelost in issue [#129](https://github.com/Deb-Summer-Beam/Koffiezaak/issues/129)
+
+## Testen januari 2027
+
+In deze ronde testen we de eisen die nog geen test hadden en wat er gebeurt als het menu niet goed geladen kan worden.
+
+- Datum:
+- Browser:
+- Schermbreedte: 1440 px, tenzij er iets anders bij de test staat
+- Versie (commit):
+- Uitvoering:
+
+### Eisen uit het FO
+
+| Nr | Eis | Doel | Uit te voeren stappen | Verwacht resultaat | Werkelijk resultaat | Status |
+|---|---|---|---|---|---|---|
+| 17 | FR-01 | Menu bekijken | Open de menupagina en scroll helemaal naar beneden | "34 producten geladen" staat bovenaan. Elk product heeft een foto, naam en prijs | | Nog niet uitgevoerd |
+| 18 | FR-02 | Navigeren | Klik op elke pagina op alle links in het navigatiemenu | Elke link opent de juiste pagina | | Nog niet uitgevoerd |
+| 19 | FR-03 | Contactgegevens vinden | Klik op de homepage op "Contact" | De contactpagina opent, met het formulier en in de footer het adres en e-mailadres | | Nog niet uitgevoerd |
+| 20 | FR-06 | Informatie over CozyBrew bekijken | Open de homepage en scroll naar de tekst onder het navigatiemenu | Er staat een korte beschrijving van CozyBrew | | Nog niet uitgevoerd |
+| 21 | FR-07 | Informatie over werken bij CozyBrew bekijken | Klik op de homepage op "Werken bij" | De pagina opent en laat zien wat CozyBrew zoekt en hoe je solliciteert | | Nog niet uitgevoerd |
+| 22 | NFR-01 | Menu snel bereiken | Ga vanaf elke andere pagina naar het menu en tel de klikken | Het menu is steeds met 1 klik te bereiken | | Nog niet uitgevoerd |
+| 23 | NFR-02 | Website op verschillende schermen | Open alle 6 pagina's op 375, 768 en 1440 px | Alles is leesbaar en bruikbaar, zonder horizontaal scrollen | | Nog niet uitgevoerd |
+| 24 | NFR-04 | Laadtijd | Zet in DevTools bij Network "Fast 4G" en "Disable cache" aan. Laad de homepage en de menupagina | Beide pagina's laden binnen 3 seconden | | Nog niet uitgevoerd |
+
+### Menu laden
+
+| Nr | Eis | Doel | Uit te voeren stappen | Verwacht resultaat | Werkelijk resultaat | Status |
+|---|---|---|---|---|---|---|
+| 25 | FR-01 | Menu kan niet laden op de menupagina | Blokkeer `menu-groep.json` in DevTools en vernieuw de menupagina | "Het menu kon niet worden geladen." verschijnt en er staan geen producten | | Nog niet uitgevoerd |
+| 26 | FR-04 | Menu kan niet laden op de bestelpagina | Blokkeer `menu-groep.json` in DevTools en vernieuw de bestelpagina | Bij het product staat "De producten konden niet worden geladen. Probeer de pagina opnieuw op te laden" en er is geen product te kiezen | | Nog niet uitgevoerd |
+| 27 | FR-01 en FR-04 | Producten met ontbrekende gegevens | Zet de inhoud van `testdata-menu-groep.json` tijdelijk in `menu-groep.json`. Open het menu en de bestelpagina | Er staat "35 producten geladen". De 2 producten zonder geldige naam staan er niet bij. De 3 producten zonder geldige prijs zijn niet te bestellen. Havermelk Latte en Americano staan bij "Overige producten" | | Nog niet uitgevoerd |
