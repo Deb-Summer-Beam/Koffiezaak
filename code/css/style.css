@@ -49,7 +49,10 @@ body {
 }
 
 /* De titels en de links in het menu gebruiken Optima. Met 400 zijn de letters normaal van dikte. */
-h1, h2, h3, nav a {
+h1,
+h2,
+h3,
+nav a {
   font-family: Optima, Candara, "Segoe UI", sans-serif;
   font-weight: 400;
 }
@@ -105,11 +108,11 @@ header {
     justify-self: center;
   }
 
-    @media (max-width: 480px) {
-    padding:10px 15px;
+  @media (max-width: 480px) {
+    padding: 10px 15px;
     font-size: 1rem;
     margin: 5px;
-}
+  }
 }
 
 header button {
@@ -123,13 +126,15 @@ header button {
   border-radius: 10px;
   padding: 25px 25px;
   margin: 15px;
+
   @media (max-width: 480px) {
-    padding:10px 15px;
+    padding: 10px 15px;
     font-size: 1rem;
     margin: 5px;
 
+  }
 }
-}
+
 header button:hover {
   background-color: var(--hover-achtergrond);
   color: var(--hover-tekst);
@@ -150,12 +155,12 @@ header button:hover {
     justify-self: center;
   }
 
-  @media (max-width: 480px) {  
+  @media (max-width: 480px) {
     gap: 5px;
     justify-content: space-between;
-   
 
-}
+
+  }
 }
 
 .logo {
@@ -297,6 +302,15 @@ footer {
   padding: 20px;
   background-color: var(--footer-knoppen);
   color: var(--tekst);
+
+  @media (max-width: 480px) {
+    font-size: 0.875rem;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding: 10px;
+  }
 }
 
 .footerInfo {
@@ -381,7 +395,7 @@ form button {
   font-weight: 700;
   color: var(--tekst);
   background-color: var(--footer-knoppen);
-  border: none;
+  border: 1px solid var(--rand);
   border-radius: 10px;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -466,12 +480,13 @@ form .button2:hover {
   }
 }
 
-.koffie-welkomsttekst h2 {
+.koffie-welkomsttekst h1 {
   /* De letters van de welkomsttitel worden groter als het venster breder wordt.
      4vw betekent 4% van de breedte van het venster.
      Bij een standaardlettergrootte van 16 pixels blijven de letters tussen 26 en 48 pixels groot. */
   font-size: clamp(1.625rem, 4vw, 3rem);
   margin-bottom: 15px;
+  padding: 10px 20px;
 }
 
 .koffie-welkomsttekst p {
@@ -505,9 +520,10 @@ form .button2:hover {
   @media (max-width: 768px) {
     font-size: 1.3rem;
   }
+
   @media (max-width: 480px) {
-  font-size: 1rem;
-}
+    font-size: 1rem;
+  }
 }
 
 .koffie-informatie p {
@@ -741,10 +757,11 @@ form .button2:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 24px;
-   @media (max-width: 480px) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  } 
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
 }
 
 .kaart {
@@ -801,6 +818,7 @@ form .button2:hover {
   color: var(--tekst);
   background-color: var(--footer-knoppen);
   border: none;
+  border-top: 1px solid var(--rand);
   padding: 12px;
   cursor: pointer;
   transition: background-color 0.2s ease;
