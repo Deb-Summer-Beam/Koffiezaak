@@ -107,6 +107,13 @@ Ook de [bestelpagina](code/bestelling.html) haalt de producten en prijzen uit de
 - **Sequentiediagram:** [verzoek, antwoord en foutafhandeling](docs/uml/week07-sequence.png).
 - **Let op:** open `menu.html` via Live Server. Via `file://` (dubbelklikken in de Verkenner) blokkeert de browser de `fetch`.
 
+## UML Week 9
+
+Het componentdiagram laat zien uit welke onderdelen de website bestaat, hoe deze met elkaar verbonden zijn en welke onderdelen afhankelijk zijn van andere onderdelen.
+
+- **Componentdiagram:** [Bekijk het componentdiagram](docs/uml/week09-component.png).
+- **Bewerkbaar bestand:** [Open het draw.io-bestand](docs/uml/week09-component.drawio).
+
 ## Projectdocumenten
 
 | Document | Link |
@@ -120,6 +127,7 @@ Ook de [bestelpagina](code/bestelling.html) haalt de producten en prijzen uit de
 | Use-case-diagram (week 3) | [docs/uml/week03-usecase-start.png](docs/uml/week03-usecase-start.png) |
 | Activiteitendiagram (week 5) | [docs/uml/week05-activity.png](docs/uml/week05-activity.png) |
 | Sequentiediagram (week 7) | [docs/uml/week07-sequence.png](docs/uml/week07-sequence.png) |
+| Componentdiagram (week 9) | [docs/uml/week09-component.png](docs/uml/week09-component.png) |
 | Testoverzicht deel 1 | [docs/testing/deel1-testoverzicht.md](docs/testing/deel1-testoverzicht.md) |
 | Activiteitendiagram bestelproces | [docs/uml/activity-bestelproces-volledig.png](docs/uml/activity-bestelproces-volledig.png) |
 | Plan van aanpak | [docs/project/Plan van aanpak - CozyBrew.docx](docs/project/Plan%20van%20aanpak%20-%20CozyBrew.docx) |
